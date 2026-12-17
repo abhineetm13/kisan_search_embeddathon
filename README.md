@@ -25,6 +25,34 @@ with Param 2 and builds the indexes and the classifier. Its results are files in
 each query, the server makes **one** Param 2 call to embed the query. Everything else is a lookup in the prepared
 files.
 
+### Topics and crops
+
+Every query and every document gets up to 3 **topics** and up to 3 **crops** from a fixed list in
+[`pipeline/taxonomy.json`](pipeline/taxonomy.json). The list is short and broad on purpose: it is used to nudge the
+ranking and to let the user filter, not as a fine-grained ontology. Adding a topic or crop means adding one entry
+(a description, or names in 5 scripts) and rebuilding the classifier; no documents need relabelling by hand.
+
+**10 topics.** Each has a description that is embedded as its prototype, and a mapping from the call centre's own
+query types, which gives the labelled training items:
+
+| id | Topic | Covers |
+|---|---|---|
+| `pests_diseases` | Pests and diseases | insects, caterpillars, borers, sucking pests, termites, fungal, bacterial and viral diseases, leaf spots, wilting and rotting, and how to control them with sprays or bio-pesticides. |
+| `weeds` | Weeds | controlling grasses and broad-leaf weeds, herbicides and weedicides, pre-emergence and post-emergence sprays, hand weeding. |
+| `nutrients_growth` | Nutrients, fertilisers and crop growth | fertiliser doses such as urea, DAP and potash, micronutrients like zinc and boron, nutrient deficiency, yellowing, poor growth, flowering and fruit setting, growth promoters, soil testing, manure, compost and organic farming. |
+| `seeds_sowing` | Seeds, varieties and sowing | improved and high-yielding varieties, where to get seed, seed rate, seed treatment, sowing and planting time, spacing, nursery raising, field preparation and planting material. |
+| `irrigation_care` | Irrigation and crop care | when and how much to water, drip and sprinkler irrigation, pruning and training of trees, intercultural operations, general crop management practices, mulching and farm machinery. |
+| `harvest_storage` | Harvest, storage and processing | when and how to harvest, drying, grading, storing grain safely, storage pests, cold storage, packaging, processing and value addition. |
+| `schemes` | Government schemes and subsidies | PM-Kisan instalments, registration and eKYC, subsidies on equipment, seeds and solar pumps, farmer registration portals, training programmes and how to apply. |
+| `credit_insurance` | Credit and insurance | crop insurance and claims (PMFBY), Kisan Credit Card, farm loans, loan waiver, bank interest and repayment. |
+| `market` | Market and prices | mandi rates, selling produce, minimum support price (MSP), government procurement centres, e-NAM and marketing. |
+| `livestock_allied` | Livestock, fisheries and allied activities | cows, buffaloes, goats, sheep and poultry, dairy, animal diseases, feed and breeding, fish farming and ponds, beekeeping and mushroom cultivation. |
+
+A query that fits none of these (for example about the weather) gets no topic.
+
+**60 crops**, common crops in the KCC logs, each named in English, Hindi, Roman Hindi, Marathi and Telugu:
+Paddy (Dhan), Wheat, Cotton (Kapas), Chillies, Bengal Gram (Gram/Chick Pea/Kabuli/Chana), Onion, Mustard, Tomato, Groundnut (pea nut/mung phalli), Brinjal, Mango, Sugarcane (Noble Cane), Potato, Maize (Makka), Cumin, Green Gram (Moong Bean/ Moong), Apple, Bhindi(Okra/Ladysfinger), Soybean (bhat), Garlic, Black Gram (urd bean), Pea (Vegetable), Pigeon pea (red gram/arhar/tur), Citrus, Coconut, Banana, Cucumber, Bottle Gourd, Sesame (Gingelly/Til)/Sesamum, Papaya, Bitter Gourd, Pearl Millet (Bajra/Bulrush Millet/Spiked Millet), Guava, Cauliflower, Watermelon, Coriander, Pomegranate, Lemon, Mentha, Guar, Castor (Rehri, Rendi, Arandi), Sorghum (Jowar/Great Millet), Pumpkin, Lentil (Masur), Turmeric, Barseem, Pointed Gourd, Ginger, Marigold, Cowpea (Vegetable), Mushroom, Ridge Gourd, Drum Stick, Radish, Orange, Cabbage, Jack Fruit, Beans, Capsicum, Jasmine. Questions about any other crop get "other crop", and general questions get "no crop".
+
 ### 1.1 Offline: build once (`pipeline/`)
 
 ```
@@ -74,8 +102,24 @@ files.
    similarity to each class prototype). A crop is assigned only if it beats "no crop" and "other crop" as the
    most likely class. A topic needs a minimum score calibrated on held-out questions. Up to 3 of each are kept
    ("fertilizer dose for wheat and mustard").
-3. **Retrieve and re-score.** FAISS returns the top 300 candidates, which are re-scored:
-   `score = similarity + 0.02 × [document's crop is among the query's crops] + 0.02 × [same for topic]`.
+3. **Retrieve and re-score.** FAISS returns the 300 most similar cards (and passages per language). Each gets a
+   small bonus when its topic or crop matches the query's:
+
+   ```
+   score(document) = cosine similarity(query, document)
+                   + 0.02 × w_crop(crop of the document)        # crop boost
+                   + 0.02 × w_topic(topic of the document)      # topic boost
+   ```
+
+   * Each document has one crop and one topic label (step 4 of 1.1), or none.
+   * `w_crop(c)` is the query's weight for crop `c`: **1** for the query's most likely crop; for a second or third
+     crop, its score divided by the first crop's score (between 0.5 and 1); **0** if `c` is not among the query's
+     crops or the document has no crop. `w_topic` is the same for topics.
+   * So a document can gain at most 0.04: the boost only reorders documents whose similarities are within 0.04 of
+     each other, favouring the right crop and topic among near-equal matches. It cannot lift a document above one
+     that is more than 0.04 more similar.
+   * 0.02 and 0.02 are the smallest weights within 0.002 MRR of the best on the dev split (`tune_boosts.py`).
+   * If the user picks topics or crops themselves (step 5), those replace the detected ones with weight 1.
 4. **Build the two panels.**
    * Call-centre panel: cards whose questions are near-identical (≥ 0.93), or that gave the same main answer, are
      folded into one card ("also asked as …").
