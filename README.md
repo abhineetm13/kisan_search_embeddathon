@@ -28,30 +28,18 @@ files.
 ### Topics and crops
 
 Every query and every document gets up to 3 **topics** and up to 3 **crops** from a fixed list in
-[`pipeline/taxonomy.json`](pipeline/taxonomy.json). The list is short and broad on purpose: it is used to nudge the
-ranking and to let the user filter, not as a fine-grained ontology. Adding a topic or crop means adding one entry
-(a description, or names in 5 scripts) and rebuilding the classifier; no documents need relabelling by hand.
-
-**10 topics.** Each has a description that is embedded as its prototype, and a mapping from the call centre's own
-query types, which gives the labelled training items:
-
-| id | Topic | Covers |
-|---|---|---|
-| `pests_diseases` | Pests and diseases | insects, caterpillars, borers, sucking pests, termites, fungal, bacterial and viral diseases, leaf spots, wilting and rotting, and how to control them with sprays or bio-pesticides. |
-| `weeds` | Weeds | controlling grasses and broad-leaf weeds, herbicides and weedicides, pre-emergence and post-emergence sprays, hand weeding. |
-| `nutrients_growth` | Nutrients, fertilisers and crop growth | fertiliser doses such as urea, DAP and potash, micronutrients like zinc and boron, nutrient deficiency, yellowing, poor growth, flowering and fruit setting, growth promoters, soil testing, manure, compost and organic farming. |
-| `seeds_sowing` | Seeds, varieties and sowing | improved and high-yielding varieties, where to get seed, seed rate, seed treatment, sowing and planting time, spacing, nursery raising, field preparation and planting material. |
-| `irrigation_care` | Irrigation and crop care | when and how much to water, drip and sprinkler irrigation, pruning and training of trees, intercultural operations, general crop management practices, mulching and farm machinery. |
-| `harvest_storage` | Harvest, storage and processing | when and how to harvest, drying, grading, storing grain safely, storage pests, cold storage, packaging, processing and value addition. |
-| `schemes` | Government schemes and subsidies | PM-Kisan instalments, registration and eKYC, subsidies on equipment, seeds and solar pumps, farmer registration portals, training programmes and how to apply. |
-| `credit_insurance` | Credit and insurance | crop insurance and claims (PMFBY), Kisan Credit Card, farm loans, loan waiver, bank interest and repayment. |
-| `market` | Market and prices | mandi rates, selling produce, minimum support price (MSP), government procurement centres, e-NAM and marketing. |
-| `livestock_allied` | Livestock, fisheries and allied activities | cows, buffaloes, goats, sheep and poultry, dairy, animal diseases, feed and breeding, fish farming and ponds, beekeeping and mushroom cultivation. |
-
-A query that fits none of these (for example about the weather) gets no topic.
-
-**60 crops**, common crops in the KCC logs, each named in English, Hindi, Roman Hindi, Marathi and Telugu:
-Paddy (Dhan), Wheat, Cotton (Kapas), Chillies, Bengal Gram (Gram/Chick Pea/Kabuli/Chana), Onion, Mustard, Tomato, Groundnut (pea nut/mung phalli), Brinjal, Mango, Sugarcane (Noble Cane), Potato, Maize (Makka), Cumin, Green Gram (Moong Bean/ Moong), Apple, Bhindi(Okra/Ladysfinger), Soybean (bhat), Garlic, Black Gram (urd bean), Pea (Vegetable), Pigeon pea (red gram/arhar/tur), Citrus, Coconut, Banana, Cucumber, Bottle Gourd, Sesame (Gingelly/Til)/Sesamum, Papaya, Bitter Gourd, Pearl Millet (Bajra/Bulrush Millet/Spiked Millet), Guava, Cauliflower, Watermelon, Coriander, Pomegranate, Lemon, Mentha, Guar, Castor (Rehri, Rendi, Arandi), Sorghum (Jowar/Great Millet), Pumpkin, Lentil (Masur), Turmeric, Barseem, Pointed Gourd, Ginger, Marigold, Cowpea (Vegetable), Mushroom, Ridge Gourd, Drum Stick, Radish, Orange, Cabbage, Jack Fruit, Beans, Capsicum, Jasmine. Questions about any other crop get "other crop", and general questions get "no crop".
+[`pipeline/taxonomy.json`](pipeline/taxonomy.json): 10 topics and 60 common KCC crops (named in English, Hindi, Roman
+Hindi, Marathi and Telugu). The 10 topics are pests and diseases, weeds, nutrients and fertilisers, seeds and
+sowing, irrigation and crop care, harvest and storage, market and prices, government schemes, credit and insurance,
+and livestock and allied activities. We built them by hand from the call centre's own query-type field (about 57
+types, many overlapping, such as "Fertilizer Use" and "Nutrient Management", or catch-alls such as "Cultural
+Practices"). Each type is merged into the topic that matches what the farmer is deciding along the crop cycle, plus
+support (schemes, credit) and allied work. Weather (44% of KCC calls, not farming advice) gets no topic. The list
+is short on purpose: few enough to show as chips, and broad enough that each topic has labelled KCC examples and
+can be told apart by embeddings (85% agreement with an independent judge, EVAL.md §4). It was not derived from
+clustering, and use is uneven: pests, nutrients and seeds cover 80% of the cards, while harvest and market are
+rare in our corpus. Adding a topic or crop means adding one entry and rebuilding the classifier; no documents need
+relabelling by hand.
 
 ### 1.1 Offline: build once (`pipeline/`)
 
