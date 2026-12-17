@@ -2,6 +2,17 @@
 
 Dec 16, 2026 · @abhi
 
+> **Status, 17 Dec:** the plan below is the original outline. The built system is described in
+> [README.md](README.md) and evaluated in [EVAL.md](EVAL.md). Main changes from this plan:
+> * no crop word list: topic groups and crops are recognised by Param 2 Embedding (kNN over labelled KCC items plus
+>   class prototypes);
+> * four languages (en, hi, mr, te) plus Roman Hindi;
+> * the reference panel shows the best passages in every language;
+> * duplicate call-centre cards are folded at display time;
+> * FAISS HNSW search;
+> * boosts chosen on a dev split;
+> * the deadline moved to 8 pm.
+
 ## Problem statement fit
 
 BharatGen Embeddathon 2026: a working product for users in India, with **Param 2 Embedding** ([`bharatgenai/Param2-Embedding-1.4B`](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B)) as the only AI model inside it. This is the "Farmer questions" sample statement.

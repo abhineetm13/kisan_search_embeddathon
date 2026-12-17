@@ -20,7 +20,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from search import Index, Weights  # noqa: E402
+from search import Index  # noqa: E402
 
 API_URL = os.environ.get("PARAM_API_URL", "https://api-3cf4b59f.bharatgen.com/v1/embeddings")
 INSTRUCTION = "Retrieve text based on user query."
@@ -67,8 +67,9 @@ def do_search(q, k=5, per_lang=2):
     v = np.asarray(embed_query(q), dtype=np.float32)
     t_embed = time.time() - t
     v /= np.linalg.norm(v)
-    res = idx.search(v, k=k, per_lang=per_lang, w=Weights(), query_text=q)
+    res = idx.search(v, k=k, per_lang=per_lang, query_text=q)       # dev-tuned boost weights (cls/boosts.json)
     res["group_name"] = GROUP_NAMES.get(res["group"]) if res["group"] else None
+    res["group_names"] = [GROUP_NAMES[g] for g in res["groups"] if g in GROUP_NAMES]
     res["timing_ms"] = dict(embed=round(t_embed * 1000), total=round((time.time() - t) * 1000))
     res["query"] = q
     return res

@@ -46,6 +46,9 @@
   .rfoot { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
   .rfoot a { color: var(--accent); }
   .flag { background: var(--warn-soft); color: var(--warn); border-radius: 4px; padding: 0 5px; font-size: 11.5px; }
+  .weak { background: #eee; color: var(--muted); border-radius: 4px; padding: 0 5px; font-size: 11.5px; margin-left: 4px; }
+  .ans.low { opacity: .6; }
+  .also { color: var(--muted); font-size: 12.5px; margin: 2px 0 6px; }
   .empty { color: var(--muted); padding: 20px 4px; }
   .error { background: #fde8e8; color: #8a1c1c; padding: 10px 14px; border-radius: 8px; }
   footer { color: var(--muted); font-size: 12.5px; padding: 0 24px 30px; max-width: 1100px; }
@@ -83,10 +86,13 @@
 <script>
 const EXAMPLES = [
   "stem borer attack in paddy, what to spray",
+  "fertilizer dose for wheat and mustard",
   "gehu me kharpatwar kaise roke",
   "टमाटर में झुलसा रोग का उपचार",
   "कापूस पिकावरील गुलाबी बोंडअळी नियंत्रण",
+  "कांदा लागवड कधी करावी",
   "మిరప తోటలో నల్లి నివారణ",
+  "వరిలో అగ్గి తెగులు నివారణ",
   "PM Kisan ka paisa nahi aaya",
   "buffalo not giving milk properly",
 ];
@@ -104,19 +110,25 @@ document.addEventListener("click", ev => {
 });
 
 function chips(r) {
-  const g = r.group_name ? `<span class="chip">Topic: ${esc(r.group_name.en)} · ${esc(r.group_name.hi)}</span>`
-                         : `<span class="chip unsure">Topic: not sure</span>`;
-  const c = r.crop ? `<span class="chip">Crop: ${esc(r.crop)}</span>` : `<span class="chip unsure">Crop: not detected</span>`;
-  return `${g}${c}<span>· ${r.timing_ms.total} ms</span>`;
+  const g = (r.group_names && r.group_names.length)
+    ? r.group_names.map(n => `<span class="chip">Topic: ${esc(n.en)} · ${esc(n.hi)}</span>`).join("")
+    : `<span class="chip unsure">Topic: not sure</span>`;
+  const crops = Object.keys(r.crops || {});
+  const c = crops.length ? crops.map(x => `<span class="chip">Crop: ${esc(x)}</span>`).join("")
+                         : `<span class="chip unsure">Crop: not detected</span>`;
+  return `${g}${c}<span title="Topic and crop come from Param 2 Embedding similarity to labelled call-centre questions; they slightly boost matching results.">ⓘ</span><span>· ${r.timing_ms.total} ms</span>`;
 }
 
 function kccCard(it, i) {
   const [first, ...rest] = it.answers;
   const meta = [it.crop, it.qtype, `${it.calls} calls`, it.states.slice(0, 3).join(", "), it.years].filter(Boolean).map(esc).join(" · ");
-  const ans = a => `<div class="ans${a === first ? "" : " more"}"><span class="lang">${esc(LANG[a.lang] || a.lang)}</span>${esc(a.text)}</div>`;
+  const ans = a => `<div class="ans${a === first ? "" : " more"}${a.informative ? "" : " low"}"><span class="lang">${esc(LANG[a.lang] || a.lang)}</span>${esc(a.text)}${a.informative ? "" : ` <span class="weak">no detailed advice</span>`}</div>`;
+  const also = it.similar_questions && it.similar_questions.length
+    ? `<div class="also">Also asked as: ${it.similar_questions.map(esc).join(" · ")}</div>` : "";
   const more = rest.length ? `<div id="m${i}" hidden>${rest.map(ans).join("")}</div>
       <span class="toggle" data-for="m${i}" data-more="Other answers (${rest.length})" data-less="Hide">Other answers (${rest.length})</span>` : "";
-  return `<div class="card"><div class="q">${esc(it.question)}</div><div class="meta">${meta}</div>${first ? ans(first) : ""}${more}</div>`;
+  const weak = it.weak ? `<span class="weak" title="No more similar than a random call-centre question usually is">weak match</span>` : "";
+  return `<div class="card"><div class="q">${esc(it.question)}${weak}</div>${also}<div class="meta">${meta}</div>${first ? ans(first) : ""}${more}</div>`;
 }
 
 function refCard(p, id) {
@@ -125,7 +137,8 @@ function refCard(p, id) {
       <span class="toggle" data-for="${id}" data-more="Read more" data-less="Show less">Read more</span>` : esc(p.text);
   const flag = p.auto_translated ? ` <span class="flag">machine-translated by the source</span>` : "";
   const upd = p.updated ? ` · updated ${esc(String(p.updated).slice(0, 10))}` : "";
-  return `<div class="card"><div class="rtitle">${esc(p.title)}</div>${p.section ? `<div class="rsec">${esc(p.section)}</div>` : ""}
+  const weak = p.weak ? `<span class="weak" title="No more similar than a random passage usually is">weak match</span>` : "";
+  return `<div class="card"><div class="rtitle">${esc(p.title)}${weak}</div>${p.section ? `<div class="rsec">${esc(p.section)}</div>` : ""}
     <div class="rtext">${body}</div>
     <div class="rfoot">${esc(p.source)}${upd} · <a href="${esc(p.url)}" target="_blank" rel="noopener">source</a>${flag}</div></div>`;
 }
