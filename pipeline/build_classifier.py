@@ -93,7 +93,7 @@ ev = pd.read_json(D / "eval_queries.jsonl", lines=True)
 kc = ev.kind.str.startswith("kcc").to_numpy()
 gold_g = np.array([group_label(q, q2g) for q in ev.qtype], dtype=object)
 gold_c = np.array([crop_label(x, crops) for x in ev.crop], dtype=object)
-hand = json.load(open(Path(__file__).parent / "cls_hand_labels.json", encoding="utf-8")).get("faq", {})
+hand = json.load(open(Path(__file__).parent / "eval" / "cls_hand_labels.json", encoding="utf-8")).get("faq", {})
 for i, q in enumerate(ev.qid_eval):
     if q in hand and hand[q]:
         hg, hc = hand[q]

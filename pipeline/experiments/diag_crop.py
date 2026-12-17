@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from classify import NO_CROP, OTHER_CROP, crop_label, load_taxonomy, softmax  # noqa: E402
 from search import Classifier, trunc  # noqa: E402
 

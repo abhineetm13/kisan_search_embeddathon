@@ -27,6 +27,8 @@ import pandas as pd
 
 from classify import UNASSIGNED, crop_label, group_label, load_taxonomy, softmax
 from textlang import lang_of, script_of
+from answer_quality import informative
+from relevance import norm_answer
 
 
 def trunc(X, dim=None):
@@ -62,6 +64,12 @@ class ANN:
             self.ix = ix
         self.ix.hnsw.efSearch = ef_search
         self.n = self.ix.ntotal
+
+    def vectors(self, ids):
+        """Stored vectors of the given ids (float16-decoded for faiss), for near-duplicate checks."""
+        if self.backend == "exact":
+            return self.X[np.asarray(ids)]
+        return np.vstack([self.ix.reconstruct(int(i)) for i in ids]) if len(ids) else np.zeros((0, self.ix.d), np.float32)
 
     def search(self, Q, k):
         Q = np.ascontiguousarray(np.atleast_2d(Q), dtype=np.float32)
@@ -210,6 +218,18 @@ class Index:
         assert len(rl) == len(self.refs), "rerun build_classifier.py with the same reference files"
         self.ref_crop = rl.crop.to_numpy(dtype=object)
         self.ref_group = rl.group.to_numpy(dtype=object)
+        # boost weights chosen on the dev split (tune_boosts.py); chance floors (chance_floor.py) only tag weak matches
+        bj = D / "cls" / "boosts.json"
+        self.weights = Weights(**{k: v for k, v in json.load(open(bj)).items() if k in ("crop_boost", "group_boost")}) if bj.exists() else Weights()
+        cf = D / "cls" / "chance_floor.json"
+        self.chance = json.load(open(cf))["floors"] if cf.exists() else {}
+        # usable-answer flags (answer_quality.py) per KCC group
+        self.kcc_informative = np.array([any(informative(a["text"]) for a in ans) for ans in self.kcc.answers])
+        self.kcc_main_answer = np.array([norm_answer(ans[0]["text"]) if len(ans) else "" for ans in self.kcc.answers], dtype=object)
+        self.ref_ann_lookup = {}
+        for L, ids in self.ref_ids.items():
+            for j, g in enumerate(ids):
+                self.ref_ann_lookup[int(g)] = (L, j)
         ci = {c: i for i, c in enumerate(self.clf.crops)}; gi = {g: i for i, g in enumerate(self.clf.groups)}
         self._idx = dict(kc=np.array([ci.get(x, -1) for x in self.kcc_crop]), kg=np.array([gi.get(x, -1) for x in self.kcc_group]),
                          rc=np.array([ci.get(x, -1) for x in self.ref_crop]), rg=np.array([gi.get(x, -1) for x in self.ref_group]))
@@ -265,33 +285,94 @@ class Index:
             out.append((L, top))
         return sorted(out, key=lambda t: -sr[t[1][0]])
 
-    def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = Weights(), query_text="", mode="multi"):
-        """query_text is used only to put answers in the query's language first (rule-based label, no model)."""
-        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode, script_of(query_text) if query_text else None)
-        o = np.argsort(-cks)[:k]
-        ki, kscore = cki[o], dict(zip(cki[o].tolist(), cks[o].tolist()))
+    DUP_SIM = 0.93          # call-centre cards / passages this similar to one already shown are folded into it
+
+    def ranked(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, mode="multi", script=None, exclude_refs=()):
+        """What is shown, in order (used by the app and by the evaluations):
+          kcc   [(group id, score, [folded duplicate ids])]: by boosted score; a card whose question is near-identical
+                (cosine >= DUP_SIM) to one already shown, or that gave the same main answer, is folded into it;
+                cards with no usable answer (answer_quality.py) go after all cards that have one
+          refs  [(lang, [passage ids])]: per language the best passages, at most one per document and none
+                near-identical to one already shown; languages ordered by their best score
+        """
+        w = w or self.weights
+        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode, script)
+        o = np.argsort(-cks)
+        cki, cks = cki[o], cks[o]
+        pool = cki[:max(4 * k, 40)]
+        vec = dict(zip(pool.tolist(), self.kcc_ann.vectors(pool)))
+        shown, folded, seen_ans = [], {}, {}
+        for i, sc in zip(cki[:len(pool)], cks[:len(pool)]):
+            i = int(i)
+            dup = next((j for j, _ in shown if float(vec[i] @ vec[j]) >= self.DUP_SIM), None)
+            if dup is None and self.kcc_main_answer[i] and self.kcc_main_answer[i] in seen_ans:
+                dup = seen_ans[self.kcc_main_answer[i]]
+            if dup is not None:
+                folded.setdefault(dup, []).append(i)
+                continue
+            shown.append((i, float(sc)))
+            seen_ans.setdefault(self.kcc_main_answer[i], i)
+        good = [x for x in shown if self.kcc_informative[x[0]]]
+        rest = [x for x in shown if not self.kcc_informative[x[0]]]
+        kcc = [(i, sc, folded.get(i, [])) for i, sc in (good + rest)[:k]]
+        refs = []
+        for L, (ids, sc) in cref.items():
+            o = np.argsort(-sc)
+            cand = ids[o][:max(10 * per_lang, 20)]
+            V = self.ref_ann[L].vectors([self.ref_ann_lookup[int(g)][1] for g in cand])
+            pick, docs = [], set()
+            for j, g in enumerate(cand):
+                d = self.refs.doc_id[int(g)]
+                if int(g) in exclude_refs or d in docs or any(float(V[j] @ V[m]) >= self.DUP_SIM for m in pick):
+                    continue
+                pick.append(j); docs.add(d)
+                if len(pick) == per_lang:
+                    break
+            refs.append((L, [int(cand[j]) for j in pick], float(sc[o][0])))
+        refs.sort(key=lambda t: -t[2])
+        info["ref_scores"] = {int(i): float(x) for ids, sc in cref.values() for i, x in zip(ids, sc)}
+        return kcc, [(L, ids) for L, ids, _ in refs], info
+
+    def weak(self, raw_sim, script, target):
+        """True when a result is no more similar than random documents typically are (chance_floor.py)."""
+        f = self.chance.get(script if script in self.chance else "latin", {}).get(target)
+        return f is not None and raw_sim < f
+
+    def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, query_text="", mode="multi"):
+        """query_text is used only for its script (confidence floors) and to put answers in the query's language
+        first (rule-based labels, no model)."""
+        script = script_of(query_text) if query_text else None
+        kranked, rranked, info = self.ranked(qvec, cvec, k, per_lang, w, mode, script)
+        ki, kscore = [i for i, _, _ in kranked], {i: sc for i, sc, _ in kranked}
+        q = trunc(qvec, self.dim)[0]
+        kv = dict(zip(ki, self.kcc_ann.vectors(ki))) if ki else {}
         qlang = lang_of(query_text)
         qlang = "hi" if qlang == "hi_roman" else qlang
 
         def answers(i):
             st = (list(self.kcc.states[i]) or [None])[0] if self.kcc.states[i] is not None else None
-            out = [dict(text=a["text"], calls=int(a["calls"]), script=a["script"], lang=lang_of(a["text"], st))
-                   for a in self.kcc.answers[i]]
-            return sorted(out, key=lambda a: (a["lang"] != qlang, -a["calls"]))
+            out = [dict(text=a["text"], calls=int(a["calls"]), script=a["script"], lang=lang_of(a["text"], st),
+                        informative=informative(a["text"])) for a in self.kcc.answers[i]]
+            return sorted(out, key=lambda a: (not a["informative"], a["lang"] != qlang, -a["calls"]))
+        fold = {i: f for i, _, f in kranked}
         kcc = [dict(kid=int(i), score=round(float(kscore[int(i)]), 3), question=display_question(self.kcc.text_clean[i]),
                     crop=self.kcc.crop[i], qtype=self.kcc.qtype[i], calls=int(self.kcc.n_calls[i]),
                     variants=int(self.kcc.n_variants[i]), states=list(self.kcc.states[i] if self.kcc.states[i] is not None else []),
-                    years=f"{self.kcc.first_year[i]}-{self.kcc.last_year[i]}", answers=answers(i))
+                    years=f"{self.kcc.first_year[i]}-{self.kcc.last_year[i]}", answers=answers(i),
+                    similar_questions=[display_question(self.kcc.text_clean[j]) for j in fold[i][:3]],
+                    weak=self.weak(float(kv[i] @ q), script, "kcc"))
                for i in ki]
 
-        rscore = {int(i): float(x) for ids, sc in cref.values() for i, x in zip(ids, sc)}
+        rscore = info["ref_scores"]
 
-        def ref(i):
-            return dict(cid=int(i), score=round(rscore[int(i)], 3), source=self.refs.source[i], lang=self.refs.lang[i],
+        def ref(i, raw):
+            return dict(cid=int(i), score=round(rscore[int(i)], 3), weak=self.weak(raw, script, self.refs.lang[i]),
+                        source=self.refs.source[i], lang=self.refs.lang[i],
                         title=self.refs.doc_title[i], section=self.refs.section[i], text=self.refs.text[i],
                         url=self.refs.url[i], updated=self.refs.updated[i], auto_translated=bool(self.refs.auto_translated[i]))
-        groups = [(L, ids[np.argsort(-sc)[:per_lang]]) for L, (ids, sc) in cref.items()]
-        groups.sort(key=lambda t: -rscore[int(t[1][0])])
-        refs = [dict(lang=L, passages=[ref(i) for i in ii]) for L, ii in groups]
+        refs = []
+        for L, ii in rranked:
+            V = self.ref_ann[L].vectors([self.ref_ann_lookup[i][1] for i in ii])
+            refs.append(dict(lang=L, passages=[ref(i, float(v @ q)) for i, v in zip(ii, V)]))
         return dict(group=info["group"], crop=info["crop"], groups=info["groups"], crops=info["crops"],
                     query_lang=qlang, kcc=kcc, refs=refs)

@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from classify import (KNN, NO_CROP, OTHER_CROP, OTHER_GROUP, UNASSIGNED, Prototypes, crop_label, group_label,  # noqa: E402
                       is_missing, load_taxonomy, softmax)
 

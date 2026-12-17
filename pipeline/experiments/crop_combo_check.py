@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from classify import NO_CROP, OTHER_CROP, Prototypes, crop_label, load_taxonomy, softmax  # noqa: E402
 from search import Classifier  # noqa: E402
 
@@ -16,7 +16,7 @@ tx, groups, q2g, crops, g_texts, c_texts = load_taxonomy()
 clf = Classifier(C)
 CC = clf.crops
 cp = Prototypes(crops, [c for c, _ in c_texts], np.load(C / "emb_protos_crop.npy"))
-hand = json.load(open(Path(__file__).parent / "cls_hand_labels.json", encoding="utf-8"))
+hand = json.load(open(Path(__file__).resolve().parent.parent / "eval" / "cls_hand_labels.json", encoding="utf-8"))
 
 
 def proto(X, how):

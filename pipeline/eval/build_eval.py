@@ -18,8 +18,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
-from search import CropDetector  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lexicon_judge import CropDetector  # noqa: E402  (evaluation-only crop-name judge)
+from relevance import relevant_kids  # noqa: E402
 
 D, DEMO = Path(sys.argv[1]), Path(sys.argv[2])
 rng = np.random.default_rng(11)
@@ -27,18 +28,8 @@ kcc = pd.read_parquet(DEMO / "kcc_demo.parquet")
 T = pd.read_parquet(DEMO / "test.parquet")
 det = CropDetector(DEMO / "crop_lexicon.json")
 
-# ------------------------------------------------ strict relevance: groups that gave the same answer text
-need = {int(a) for aids in kcc.aids for a in aids}
-ans = pd.read_parquet(D / "answers.parquet", columns=["aid", "text_clean"])
-ans = ans[ans.aid.isin(need)].set_index("aid").text_clean
-norm = lambda t: re.sub(r"[^\wऀ-෿]+", " ", t.lower()).strip()
-key2kids = {}
-for k, aids in zip(kcc.kid, kcc.aids):
-    for a in aids:
-        if a in ans.index:
-            key2kids.setdefault(norm(ans[a]), set()).add(int(k))
-T["relevant_kids"] = T.answer_keys.map(lambda ks: sorted({k for key in ks for k in key2kids.get(key, ())}))
-T = T[~T.near_dup_in_pool & (T.relevant_kids.map(len) <= 20)]          # no easy near-duplicates, no catch-all answers
+# ------------------------------------------------ strict relevance: groups that gave the same answer text (relevance.py)
+T = relevant_kids(D, kcc, T)
 
 HI_WORDS = r"\b(?:ki|ke|ka|mein|hai|hain|kya|kaise|kese|kare|karen|karna|kab|kitna|kitni|liye|lie|nahi|nhi|aur|dawa|fasal|kheti|jankari|batao|bataye|upay|rog|keet|kida|khad|beej|kisme|chahiye|raha|rahi|lagi|laga)\b"
 n_hi = T.text.str.lower().str.count(HI_WORDS)

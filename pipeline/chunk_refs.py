@@ -142,6 +142,8 @@ if WITH_TNAU:
         return t
 
     pages = {i: page_text(i) for i in range(12, len(doc))}
+    from tnau import chapter_by_page
+    crop_ctx = chapter_by_page(doc)                             # crop / chapter title (large type) in force per page
     entries_by_page = {}
     for lvl, t, p in toc:
         entries_by_page.setdefault(p, []).append((lvl, t))
@@ -185,7 +187,7 @@ if WITH_TNAU:
         for j, part in enumerate(split_long(body)):
             if len(re.sub(r"\W", "", part)) < 60:
                 continue
-            chapter_name = h.split(" — ")[0]
+            chapter_name = crop_ctx.get(pg) or h.split(" — ")[0]   # e.g. "Sorghum" instead of "Crop Management"
             rows.append(dict(source="TNAU Crop Production Guide 2020", lang="en", doc_title=chapter_name, section=h, breadcrumb="",
                              text=part, url=f"https://agritech.tnau.ac.in/pdf/AGRICULTURE.pdf#page={pg}", updated="2020",
                              auto_translated=False, page=pg, doc_id=f"tnau-agri-p{pg}", part=j))

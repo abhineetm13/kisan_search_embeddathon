@@ -1,0 +1,17 @@
+#!/bin/bash
+# Rebuild the classifier / calibration files and run every evaluation (no model calls: all vectors are precomputed;
+# query sets were embedded with embed_api.py beforehand). Slurm job on prajna; run from ~/work/kisan.
+#SBATCH -p l40 --qos=l40 -A 23b0923 -c 8 --mem=64G -t 02:00:00
+set -e
+cd ~/work/kisan && . ~/work/kcc_profile/venv/bin/activate
+TAG=${TAG:-v1}
+D=data/demo
+R="data/refs_chunks.parquet $D/emb_refs.npy data/refs_chunks_mrte.parquet $D/emb_refs_mrte.npy"
+export SEARCH_BACKEND=faiss
+echo "=== 1. classifier (bank, thresholds, reference passage labels)"; python -u build_classifier.py $D $R | grep -E "bank:|thresholds"
+echo "=== 2. boost weights on the dev split";                          python -u tune_boosts.py tune $D $R | tail -3
+echo "=== 3. chance floors (tags weak matches)";                       python -u chance_floor.py $D $R
+echo "=== 4. language-wise eval (translated KCC, real farmer questions)"; EVAL_TAG=$TAG python -u eval/eval_native.py eval $D $R
+echo "=== 5. 100-query eval (KCC en / Roman Hindi, Vikaspedia FAQ hi/mr/te)"; python -u eval/eval_demo.py $D $R
+echo "=== 6. judging pool for new panels";                              python -u eval/deep_pool.py $D _$TAG $R
+echo "=== 7. exact vs FAISS benchmark";                                 OMP_NUM_THREADS=1 python -u eval/bench_search.py $D $R
