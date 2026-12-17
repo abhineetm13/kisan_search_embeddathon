@@ -58,14 +58,19 @@ meta = dict(groups=G_CLS, crops=C_CLS, crop_proto_owner=[C_CLS.index(c) for c, _
 json.dump(meta, open(C / "clf_meta.json", "w"), indent=1)
 
 # thresholds from held-out test questions (excluding nothing: test questions are not in the bank)
-clf = Classifier(C)
+clf = Classifier(C, backend="exact")
 Sg, Sc = clf.scores(np.load(D / "emb_test.npy"))
 marg = lambda S: np.sort(S, 1)[:, -1] - np.sort(S, 1)[:, -2]
 meta["thr_group"] = float(np.quantile(marg(Sg), 0.2))
 meta["thr_crop"] = float(np.quantile(marg(Sc), 0.2))
+# multi mode: unsure when the best listed class scores below a quantile of its value on the same test questions
+# (floor_sweep.py: groups 30%, crops 40% keep accuracy ~0.83 / ~0.93 and leave most "fits nothing" items unassigned)
+listed = lambda S, cls: S[:, [i for i, x in enumerate(cls) if x not in (OTHER_GROUP, OTHER_CROP, NO_CROP)]].max(1)
+meta["floor_group"] = float(np.quantile(listed(Sg, G_CLS), 0.3))
+meta["floor_crop"] = float(np.quantile(listed(Sc, C_CLS), 0.4))
 json.dump(meta, open(C / "clf_meta.json", "w"), indent=1)
-clf = Classifier(C)
-print("thresholds", meta["thr_group"], meta["thr_crop"])
+clf = Classifier(C, backend="exact")
+print("thresholds", meta["thr_group"], meta["thr_crop"], "floors", meta["floor_group"], meta["floor_crop"])
 
 # label the reference passages (document vectors, no instruction)
 Er = np.concatenate([np.load(e) for _, e in ref_pairs])

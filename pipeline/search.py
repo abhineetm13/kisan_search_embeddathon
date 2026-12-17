@@ -2,19 +2,24 @@
 
 The only model is Param 2 Embedding, which produces the query vector (embed_api.py / the app).
 Everything here is vector arithmetic and rules:
-  - similarity = dot product of L2-normalised vectors
-  - the query is classified into a topic group and a crop with the same vector (Classifier below:
+  - similarity = dot product of L2-normalised vectors, optionally truncated to `dim` dimensions (Param 2 vectors are
+    Matryoshka-style: 2048 -> 1024 / 512 keep most of the quality)
+  - nearest-neighbour search: backend "faiss" (HNSW graph, vectors stored as float16; index files cached in
+    DEMO_DIR/faiss/) or "exact" (brute force). With faiss only the top candidates are scored and boosted
+  - the query is classified into topic groups and crops with the same vector (Classifier below:
     kNN vote over labelled KCC questions/answers + similarity to group descriptions / crop names in 5 scripts);
     either may be left unassigned when unsure or when it fits none of the fixed classes
-  - KCC score       = sim(query, question group) + crop_boost  if the group's KCC crop = the query's crop
-                                                 + group_boost if its KCC query type maps to the query's group
+  - KCC score       = sim(query, question group) + crop_boost  x weight of the group's KCC crop among the query's crops
+                                                 + group_boost x weight of its query type's group among the query's groups
   - reference score = sim(query, passage)        + the same boosts against the passage's precomputed labels
   - reference panel: the best passages of each language (per_lang slots), so a query in one language also
     shows relevant Hindi / Marathi / Telugu / English material; languages ordered by their best score
 No word lists: crop and topic recognition work across scripts, transliteration and typos as far as the embeddings do.
+Defaults for backend / dim can be set with $SEARCH_BACKEND (faiss|exact) and $SEARCH_DIM.
 """
-import json
+import json, os
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +27,52 @@ import pandas as pd
 
 from classify import UNASSIGNED, crop_label, group_label, load_taxonomy, softmax
 from textlang import lang_of
+
+
+def trunc(X, dim=None):
+    """Truncate to the first `dim` dimensions and re-normalise (no-op for dim None / full size)."""
+    X = np.atleast_2d(np.asarray(X, dtype=np.float32))
+    if dim and dim < X.shape[1]:
+        X = X[:, :dim]
+    return np.ascontiguousarray(X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-9))
+
+
+class ANN:
+    """Nearest-neighbour search over one set of vectors. faiss: HNSW (M=32) with float16 storage, built once and
+    cached on disk (load() is only called when the cache is missing); exact: brute-force dot products."""
+
+    def __init__(self, load, path, backend="faiss", ef_search=256):
+        self.backend = backend
+        if backend == "exact":
+            self.X = load()
+            self.n = len(self.X)
+            return
+        import faiss
+        path = Path(path)
+        if path.exists():
+            self.ix = faiss.read_index(str(path))
+        else:
+            X = load()
+            ix = faiss.IndexHNSWSQ(X.shape[1], faiss.ScalarQuantizer.QT_fp16, 32, faiss.METRIC_INNER_PRODUCT)
+            ix.hnsw.efConstruction = 200
+            ix.train(X)
+            ix.add(X)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            faiss.write_index(ix, str(path))
+            self.ix = ix
+        self.ix.hnsw.efSearch = ef_search
+        self.n = self.ix.ntotal
+
+    def search(self, Q, k):
+        Q = np.ascontiguousarray(np.atleast_2d(Q), dtype=np.float32)
+        k = min(k, self.n)
+        if self.backend == "exact":
+            S = Q @ self.X.T
+            I = np.argpartition(-S, k - 1, axis=1)[:, :k] if k < self.n else np.tile(np.arange(self.n), (len(Q), 1))
+            V = np.take_along_axis(S, I, axis=1)
+            o = np.argsort(-V, axis=1)
+            return np.take_along_axis(V, o, 1), np.take_along_axis(I, o, 1)
+        return self.ix.search(Q, k)
 
 
 @dataclass
@@ -38,32 +89,37 @@ def display_question(text_clean: str) -> str:
 class Classifier:
     """Topic group and crop for any vectors: kNN vote + prototype softmax for each; files from build_classifier.py."""
 
-    def __init__(self, cls_dir):
+    def __init__(self, cls_dir, backend=None, dim=None):
         C = Path(cls_dir)
+        backend = backend or os.environ.get("SEARCH_BACKEND", "faiss")
+        dim = dim or (int(os.environ["SEARCH_DIM"]) if os.environ.get("SEARCH_DIM") else None)
+        self.dim = dim
         m = json.load(open(C / "clf_meta.json"))
         self.groups, self.crops, self.k = m["groups"], m["crops"], m["k"]
         self.temp, self.w_knn, self.thr_g, self.thr_c = m["temp"], m["w_knn"], m["thr_group"], m["thr_crop"]
-        self.B = np.load(C / "clf_bank.npy").astype(np.float32)   # stored float16, normalised
+        self.floor_g, self.floor_c = m.get("floor_group", 0.2), m.get("floor_crop", 0.2)
         lab = pd.read_parquet(C / "clf_bank_labels.parquet")
+        tag = f"{dim or 'full'}_{len(lab)}"
+        self.bank = ANN(lambda: trunc(np.load(C / "clf_bank.npy"), dim), C.parent / "faiss" / f"clf_bank_{tag}.index", backend)
+        assert len(lab) == self.bank.n
         self.yg = np.array([self.groups.index(x) for x in lab.group])
         self.yc = np.array([self.crops.index(x) for x in lab.crop])
-        self.Pg = np.load(C / "clf_group_means.npy")
-        self.Pc = np.load(C / "clf_crop_protos.npy")
+        self.Pg = trunc(np.load(C / "clf_group_means.npy"), dim)
+        self.Pc = trunc(np.load(C / "clf_crop_protos.npy"), dim)
         self.pc_owner = np.array(m["crop_proto_owner"])
 
     def scores(self, X, chunk=1024):
-        X = np.atleast_2d(np.asarray(X, dtype=np.float32))
-        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        X = trunc(X, self.dim)
         Sg = np.zeros((len(X), len(self.groups)), np.float32)
         Sc = np.zeros((len(X), len(self.crops)), np.float32)
         for s in range(0, len(X), chunk):
-            S = X[s:s + chunk] @ self.B.T
-            nn = np.argpartition(-S, self.k, axis=1)[:, :self.k]
-            w = np.maximum(np.take_along_axis(S, nn, axis=1), 0)
+            V, nn = self.bank.search(X[s:s + chunk], self.k)
+            w = np.maximum(V, 0)
             w = w / np.maximum(w.sum(1, keepdims=True), 1e-9)
             for r in range(len(nn)):
-                np.add.at(Sg[s + r], self.yg[nn[r]], w[r])
-                np.add.at(Sc[s + r], self.yc[nn[r]], w[r])
+                ok = nn[r] >= 0
+                np.add.at(Sg[s + r], self.yg[nn[r][ok]], w[r][ok])
+                np.add.at(Sc[s + r], self.yc[nn[r][ok]], w[r][ok])
         Sg = self.w_knn * Sg + (1 - self.w_knn) * softmax(X @ self.Pg.T, self.temp)
         # crop prototypes: max similarity over each crop's name texts; "other"/"no crop" only come from the kNN vote
         Sp = np.full((len(X), len(self.crops)), -1.0, np.float32)
@@ -80,9 +136,10 @@ class Classifier:
         return [classes[i] if (m >= thr and classes[i] not in UNASSIGNED) else None for i, m in zip(o[:, 0], margin)]
 
     @staticmethod
-    def _multi(S, classes, rel=0.5, floor=0.2, max_k=3):
+    def _multi(S, classes, floor, rel=0.5, max_k=3):
         """Up to max_k listed classes scoring >= max(floor, rel * best score), weighted by score / best listed score.
-        For queries about two or three crops / topics; empty when the 'other' classes dominate."""
+        For queries about two or three crops / topics; empty when unsure (best listed class below `floor`, the
+        20% quantile of held-out KCC questions) or when the 'other' classes dominate."""
         out = []
         for row in S:
             top = row.max()
@@ -101,20 +158,36 @@ class Classifier:
         """single: one class or None per row (margin rule). multi: {class: weight} per row (see _multi)."""
         Sg, Sc = self.scores(X)
         if mode == "multi":
-            return self._multi(Sg, self.groups), self._multi(Sc, self.crops)
+            return self._multi(Sg, self.groups, self.floor_g), self._multi(Sc, self.crops, self.floor_c)
         g, c = self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
         return [{x: 1.0} if x else {} for x in g], [{x: 1.0} if x else {} for x in c]
 
 
 class Index:
-    def __init__(self, demo_dir, ref_files):
+    def __init__(self, demo_dir, ref_files, backend=None, dim=None, n_cand=300):
         D = Path(demo_dir)
+        self.backend = backend or os.environ.get("SEARCH_BACKEND", "faiss")
+        self.dim = dim or (int(os.environ["SEARCH_DIM"]) if os.environ.get("SEARCH_DIM") else None)
+        self.n_cand = n_cand
+        tag = f"{self.dim or 'full'}"
+        F = D / "faiss"
         self.kcc = pd.read_parquet(D / "kcc_demo.parquet")
-        self.Eq = np.load(D / "emb_kcc_q.npy").astype(np.float32)
         self.refs = pd.concat([pd.read_parquet(p) for p, _ in ref_files], ignore_index=True)
-        self.Er = np.concatenate([np.load(e).astype(np.float32) for _, e in ref_files])
-        assert len(self.refs) == len(self.Er) and len(self.kcc) == len(self.Eq)
-        self.clf = Classifier(D / "cls")
+        self.kcc_ann = ANN(lambda: trunc(np.load(D / "emb_kcc_q.npy"), self.dim), F / f"kcc_q_{tag}.index", self.backend)
+        assert self.kcc_ann.n == len(self.kcc)
+        self.ref_lang = self.refs.lang.to_numpy(dtype=object)
+        self.langs = sorted(set(self.ref_lang))
+
+        @lru_cache(maxsize=1)
+        def all_refs():
+            E = np.concatenate([np.load(e) for _, e in ref_files])
+            assert len(E) == len(self.refs)
+            return trunc(E, self.dim)
+        self.ref_ids = {L: np.flatnonzero(self.ref_lang == L) for L in self.langs}
+        self.ref_ann = {L: ANN(lambda L=L: all_refs()[self.ref_ids[L]], F / f"refs_{L}_{tag}.index", self.backend)
+                        for L in self.langs}
+        all_refs.cache_clear()
+        self.clf = Classifier(D / "cls", self.backend, self.dim)
         _, _, q2g, crops, _, _ = load_taxonomy()
         # KCC items carry their own call-centre labels, mapped onto the fixed groups / crop list
         self.kcc_crop = np.array([crop_label(c, crops) for c in self.kcc.crop], dtype=object)
@@ -123,8 +196,6 @@ class Index:
         assert len(rl) == len(self.refs), "rerun build_classifier.py with the same reference files"
         self.ref_crop = rl.crop.to_numpy(dtype=object)
         self.ref_group = rl.group.to_numpy(dtype=object)
-        self.ref_lang = self.refs.lang.to_numpy(dtype=object)
-        self.langs = sorted(set(self.ref_lang))
         ci = {c: i for i, c in enumerate(self.clf.crops)}; gi = {g: i for i, g in enumerate(self.clf.groups)}
         self._idx = dict(kc=np.array([ci.get(x, -1) for x in self.kcc_crop]), kg=np.array([gi.get(x, -1) for x in self.kcc_group]),
                          rc=np.array([ci.get(x, -1) for x in self.ref_crop]), rg=np.array([gi.get(x, -1) for x in self.ref_group]))
@@ -139,36 +210,52 @@ class Index:
             wv[classes.index(c)] = x
         return wv[idx]
 
-    def score(self, qvec, cvec=None, w: Weights = Weights(), mode="multi"):
-        """qvec: query vector (with the retrieval instruction); cvec: vector used for classification (default qvec).
-        mode single: boost documents of the one predicted crop / group. multi: boost the top 2-3 crops / groups,
-        each in proportion to its classifier score (queries that touch several crops or topics)."""
+    def candidates(self, qvec, cvec=None, w: Weights = Weights(), mode="multi"):
+        """Top candidates with boosted scores: (kcc_ids, kcc_scores, {lang: (ref_ids, ref_scores)}, info).
+        Boosts are at most crop_boost + group_boost, so re-ranking the top n_cand by similarity is safe."""
         gw, cw = self.classify(qvec if cvec is None else cvec, mode)
-        sk = self.Eq @ qvec
-        sr = self.Er @ qvec
+        q = trunc(qvec, self.dim)
         C, G, I = self.clf.crops, self.clf.groups, self._idx
-        if cw:
-            sk = sk + w.crop_boost * self._boost(cw, C, I["kc"])
-            sr = sr + w.crop_boost * self._boost(cw, C, I["rc"])
-        if gw:
-            sk = sk + w.group_boost * self._boost(gw, G, I["kg"])
-            sr = sr + w.group_boost * self._boost(gw, G, I["rg"])
+
+        def boosted(ids, s, kc, kg):
+            if cw:
+                s = s + w.crop_boost * self._boost(cw, C, I[kc][ids])
+            if gw:
+                s = s + w.group_boost * self._boost(gw, G, I[kg][ids])
+            return s
+        V, ids = self.kcc_ann.search(q, self.n_cand)
+        kcc = (ids[0], boosted(ids[0], V[0], "kc", "kg"))
+        refs = {}
+        for L, ann in self.ref_ann.items():
+            V, loc = ann.search(q, self.n_cand)
+            gid = self.ref_ids[L][loc[0]]
+            refs[L] = (gid, boosted(gid, V[0], "rc", "rg"))
         top = lambda d: max(d, key=d.get) if d else None
-        return sk, sr, dict(group=top(gw), crop=top(cw), groups=gw, crops=cw)
+        return kcc, refs, dict(group=top(gw), crop=top(cw), groups=gw, crops=cw)
+
+    def score(self, qvec, cvec=None, w: Weights = Weights(), mode="multi"):
+        """Full-length score arrays for evaluation (-inf outside the candidates). The app uses candidates()."""
+        (ki, ks), refs, info = self.candidates(qvec, cvec, w, mode)
+        sk = np.full(len(self.kcc), -np.inf, np.float32); sk[ki] = ks
+        sr = np.full(len(self.refs), -np.inf, np.float32)
+        for ids, sc in refs.values():
+            sr[ids] = sc
+        return sk, sr, info
 
     def refs_by_language(self, sr, per_lang=2):
         """[(lang, [passage indices])], best passages of every language, languages ordered by their best score."""
         out = []
         for L in self.langs:
-            ii = np.flatnonzero(self.ref_lang == L)
+            ii = self.ref_ids[L]
             top = ii[np.argsort(-sr[ii])[:per_lang]]
             out.append((L, top))
         return sorted(out, key=lambda t: -sr[t[1][0]])
 
     def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = Weights(), query_text="", mode="multi"):
         """query_text is used only to put answers in the query's language first (rule-based label, no model)."""
-        sk, sr, info = self.score(qvec, cvec, w, mode)
-        ki = np.argsort(-sk)[:k]
+        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode)
+        o = np.argsort(-cks)[:k]
+        ki, kscore = cki[o], dict(zip(cki[o].tolist(), cks[o].tolist()))
         qlang = lang_of(query_text)
         qlang = "hi" if qlang == "hi_roman" else qlang
 
@@ -177,16 +264,20 @@ class Index:
             out = [dict(text=a["text"], calls=int(a["calls"]), script=a["script"], lang=lang_of(a["text"], st))
                    for a in self.kcc.answers[i]]
             return sorted(out, key=lambda a: (a["lang"] != qlang, -a["calls"]))
-        kcc = [dict(kid=int(i), score=round(float(sk[i]), 3), question=display_question(self.kcc.text_clean[i]),
+        kcc = [dict(kid=int(i), score=round(float(kscore[int(i)]), 3), question=display_question(self.kcc.text_clean[i]),
                     crop=self.kcc.crop[i], qtype=self.kcc.qtype[i], calls=int(self.kcc.n_calls[i]),
                     variants=int(self.kcc.n_variants[i]), states=list(self.kcc.states[i] if self.kcc.states[i] is not None else []),
                     years=f"{self.kcc.first_year[i]}-{self.kcc.last_year[i]}", answers=answers(i))
                for i in ki]
 
+        rscore = {int(i): float(x) for ids, sc in cref.values() for i, x in zip(ids, sc)}
+
         def ref(i):
-            return dict(cid=int(i), score=round(float(sr[i]), 3), source=self.refs.source[i], lang=self.refs.lang[i],
+            return dict(cid=int(i), score=round(rscore[int(i)], 3), source=self.refs.source[i], lang=self.refs.lang[i],
                         title=self.refs.doc_title[i], section=self.refs.section[i], text=self.refs.text[i],
                         url=self.refs.url[i], updated=self.refs.updated[i], auto_translated=bool(self.refs.auto_translated[i]))
-        refs = [dict(lang=L, passages=[ref(i) for i in ii]) for L, ii in self.refs_by_language(sr, per_lang)]
+        groups = [(L, ids[np.argsort(-sc)[:per_lang]]) for L, (ids, sc) in cref.items()]
+        groups.sort(key=lambda t: -rscore[int(t[1][0])])
+        refs = [dict(lang=L, passages=[ref(i) for i in ii]) for L, ii in groups]
         return dict(group=info["group"], crop=info["crop"], groups=info["groups"], crops=info["crops"],
                     query_lang=qlang, kcc=kcc, refs=refs)

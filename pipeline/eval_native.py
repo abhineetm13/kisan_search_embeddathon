@@ -25,6 +25,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 
 D = Path(sys.argv[2]); N = D / "native"
+import os
+SFX = "_" + os.environ["EVAL_TAG"] if os.environ.get("EVAL_TAG") else ""      # e.g. faiss_1024
 
 
 def prep():
@@ -111,7 +113,7 @@ def evaluate(pairs):
         report[cname] = out
         print(f"\n== {cname}\n{out.to_string()}")
     json.dump({c: {f"{a}/{b}": v for (a, b), v in df.to_dict("index").items()} for c, df in report.items()},
-              open(N / "native_report.json", "w"), indent=1, default=float)
+              open(N / f"native_report{SFX}.json", "w"), indent=1, default=float)
 
     # judging pool: 20 queries per language (real farmer questions where we have them), panel passages of two configs
     rng = np.random.RandomState(11)
@@ -123,7 +125,7 @@ def evaluate(pairs):
     pool, seen = [], set()
     for qid in pick:
         r = Q[Q.qid == qid].iloc[0]
-        for cname in ("single/none", "multi/mid"):
+        for cname in ("single/none", "multi/mid", "multi/big"):
             for c in res[(cname, qid)]["panel"]:
                 if (qid, int(c)) in seen:
                     continue
@@ -132,9 +134,9 @@ def evaluate(pairs):
                                  query_en_gloss=gloss.get(r.base) if r.set == "stt" else None,
                                  passage_lang=idx.ref_lang[c], title=idx.refs.doc_title[c], section=idx.refs.section[c],
                                  text=str(idx.refs.text[c])[:700]))
-    pd.DataFrame(pool).to_json(N / "pool.jsonl", orient="records", lines=True, force_ascii=False)
-    panels = {f"{c}|{q}": [int(x) for x in res[(c, q)]["panel"]] for q in pick for c in ("single/none", "multi/mid")}
-    json.dump(panels, open(N / "pool_panels.json", "w"))
+    pd.DataFrame(pool).to_json(N / f"pool{SFX}.jsonl", orient="records", lines=True, force_ascii=False)
+    panels = {f"{c}|{q}": [int(x) for x in res[(c, q)]["panel"]] for q in pick for c in ("single/none", "multi/mid", "multi/big")}
+    json.dump(panels, open(N / f"pool_panels{SFX}.json", "w"))
     print("\njudging pool:", len(pool), "pairs for", len(pick), "queries")
 
 
