@@ -10,7 +10,7 @@ Relevance
   FAQ queries: source_cid = the passage the heading belongs to (excluded when scoring the reference panel, since the
                heading is part of that passage's embedded text); crop = crop label detected in the heading by the lexicon.
 
-Usage: python build_eval.py INDEX_DIR DEMO_DIR
+Usage: python pipeline/eval/build_eval.py INDEX_DIR DEMO_DIR
 """
 import sys
 from pathlib import Path
@@ -55,7 +55,7 @@ for kind, part in (("kcc_en", en), ("kcc_roman_hi", rh)):
                          crop=r.crop, qtype=r.qtype, relevant_kids=[int(x) for x in r.relevant_kids], source_cid=None, source_doc=None))
 
 # ------------------------------------------------ native-script FAQ headings from Vikaspedia
-refs = pd.concat([pd.read_parquet(DEMO.parent / "refs_chunks.parquet"), pd.read_parquet(DEMO.parent / "refs_chunks_mrte.parquet")],
+refs = pd.concat([pd.read_parquet(DEMO / "refs_chunks.parquet"), pd.read_parquet(DEMO / "refs_chunks_mrte.parquet")],
                  keys=["a", "b"]).reset_index(level=0).reset_index(drop=True)
 refs["gcid"] = range(len(refs))                                       # position in the concatenated reference index
 QWORDS = {"hi": r"क्या|कैसे|कब|कौन|कितन", "mr": r"काय|कसे|कशी|केव्हा|कोणत|किती", "te": r"ఏమిటి|ఎలా|ఎప్పుడు|ఏ |ఎంత|ఎందుకు"}

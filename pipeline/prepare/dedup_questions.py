@@ -6,7 +6,7 @@ leader has cosine similarity >= THR and a compatible crop label, otherwise it st
   --inspect        print sample pairs per similarity band and group counts per threshold (to choose THR)
   --thr X          merge at threshold X and write groups.parquet (+ test near-duplicate flags)
 
-Usage: python dedup_questions.py DEMO_DIR (--inspect | --thr 0.93)
+Usage: python pipeline/prepare/dedup_questions.py DEMO_DIR (--inspect | --thr 0.93)
 """
 import json, sys
 from pathlib import Path

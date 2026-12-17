@@ -13,8 +13,8 @@ Configs: "plain" (similarity only) and "tuned" (crop / topic boosts chosen on th
 measure exactly what the app shows (Index.ranked: duplicate cards folded, one passage per document per language).
 
 Usage:
-  python eval_native.py prep DEMO_DIR            -> native/native_queries.jsonl (then embed -> native/emb_native.npy)
-  python eval_native.py eval DEMO_DIR PARQUET EMB [PARQUET EMB ...]   -> native/native_report.json, native/pool.jsonl
+  python pipeline/eval/eval_native.py prep DEMO_DIR            -> native/native_queries.jsonl (then embed -> native/emb_native.npy)
+  python pipeline/eval/eval_native.py eval DEMO_DIR PARQUET EMB [PARQUET EMB ...]   -> native/native_report.json, native/pool.jsonl
 """
 import json, re, sys
 from pathlib import Path

@@ -2,7 +2,7 @@
 
 Every number below measures **what the app shows**, using `Index.ranked()` in `pipeline/search.py`. That means
 duplicate cards are already folded and the reference panel already has at most one passage per document per
-language. Everything can be re-run with `pipeline/run_eval.sh`; no model calls are made, because all vectors are
+language. Everything can be re-run with `pipeline/eval/run_eval.sh`; no model calls are made, because all vectors are
 precomputed with Param 2 Embedding.
 
 Two configurations are compared:

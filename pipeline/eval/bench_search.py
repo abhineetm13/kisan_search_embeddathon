@@ -1,6 +1,6 @@
 """Exact vs FAISS (HNSW, float16) at full / truncated dimensions: latency, memory, index size and agreement with
 exact full-dimension search (top-5 KCC results, reference panel, predicted crop / group). No model calls.
-Usage: python bench_search.py DEMO_DIR PARQUET EMB [PARQUET EMB ...]
+Usage: python pipeline/eval/bench_search.py DEMO_DIR PARQUET EMB [PARQUET EMB ...]
 """
 import resource, sys, time
 from pathlib import Path

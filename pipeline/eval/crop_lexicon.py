@@ -6,7 +6,7 @@ Two sources:
   2. A small hand-written table of common Hindi / Roman / Marathi / Telugu crop names (CURATED below), as a safety net.
 
 Output: crop_lexicon.json  {crop_label: [names...]}  used by search.py to detect the crop in a query.
-Usage: python crop_lexicon.py INDEX_DIR OUT_JSON
+Usage: python pipeline/eval/crop_lexicon.py INDEX_DIR OUT_JSON
 """
 import json, re, sys
 from collections import Counter, defaultdict

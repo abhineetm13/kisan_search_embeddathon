@@ -15,7 +15,7 @@ Query sets (from build_eval.py, all taken from real data):
 Settings: classification mode single (one crop / group) / multi (top 2-3, weighted) x boosts.
 (The crop-name lexicon is used here only as a judge of whether a passage mentions a crop; search does not use it.)
 
-Usage: python eval_demo.py DEMO_DIR REFS_PARQUET REFS_NPY [REFS_PARQUET REFS_NPY ...]
+Usage: python pipeline/eval/eval_demo.py DEMO_DIR REFS_PARQUET REFS_NPY [REFS_PARQUET REFS_NPY ...]
 """
 import json, re, sys
 from pathlib import Path

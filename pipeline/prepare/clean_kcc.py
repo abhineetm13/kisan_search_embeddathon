@@ -12,7 +12,7 @@ Output (in OUT_DIR):
   clean_stats.json   counts at every step
 
 No model is used here: only rules, regular expressions and counting.
-Usage: python clean_kcc.py RAW_DIR OUT_DIR [--sample N_FILES]
+Usage: python pipeline/prepare/clean_kcc.py RAW_DIR OUT_DIR [--sample N_FILES]
 """
 import glob, json, re, sys, time
 from pathlib import Path
@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.dataset as ds
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/: shared modules
 from privacy import MOBILE  # mobile-number mask, shared with the one-off pass over released text
 
 RAW, OUT = Path(sys.argv[1]), Path(sys.argv[2])

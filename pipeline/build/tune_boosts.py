@@ -4,8 +4,8 @@ Dev split = held-out KCC test questions whose own answer is in the demo index (s
 minus every question used as an evaluation query. Metric: MRR of the known answer in the call-centre panel
 (classification mode "multi", as in the app). The same weights are used for the reference panel.
 Usage:
-  python tune_boosts.py prep INDEX_DIR DEMO_DIR   -> DEMO_DIR/dev_queries.jsonl  (then embed with --query -> emb_dev.npy)
-  python tune_boosts.py tune DEMO_DIR PARQUET EMB [PARQUET EMB ...]
+  python pipeline/build/tune_boosts.py prep INDEX_DIR DEMO_DIR   -> DEMO_DIR/dev_queries.jsonl  (then embed with --query -> emb_dev.npy)
+  python pipeline/build/tune_boosts.py tune DEMO_DIR PARQUET EMB [PARQUET EMB ...]
 User-selected crops / topics are evaluated separately (eval/eval_selection.py).
 """
 import json, sys
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/: shared modules
 
 if sys.argv[1] == "prep":
     from relevance import relevant_kids

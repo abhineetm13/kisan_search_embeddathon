@@ -2,7 +2,7 @@
 calls they answered (majority label). Answers given to held-out test questions are left out.
 Hindi vs Marathi (both Devanagari) by textlang.lang_of: Marathi-only / Hindi-only function words, ties broken by the
 callers' state.
-No model calls. Usage: python add_bank_answers.py INDEX_DIR DEMO_DIR [PER_LANG=10000]
+No model calls. Usage: python pipeline/prepare/add_bank_answers.py INDEX_DIR DEMO_DIR [PER_LANG=10000]
 Writes DEMO_DIR/cls/bank_native.jsonl (text, lang, crop, qtype, n_calls)
 """
 import sys
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/: shared modules
 from textlang import lang_of  # noqa: E402
 
 I, D = Path(sys.argv[1]), Path(sys.argv[2])

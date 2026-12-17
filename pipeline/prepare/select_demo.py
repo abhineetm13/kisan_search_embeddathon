@@ -7,7 +7,7 @@ Evaluation queries:
                 Split into 'novel' (no near-duplicate in the pool, the honest case) and 'near_dup' (easy case).
   handwritten   English / Hindi / Roman-script Hindi farmer queries labelled with crop and query type.
 
-Usage: python select_demo.py INDEX_DIR DEMO_DIR HANDWRITTEN_JSON [N]
+Usage: python pipeline/prepare/select_demo.py INDEX_DIR DEMO_DIR HANDWRITTEN_JSON [N]
 """
 import json, re, sys
 from pathlib import Path

@@ -4,7 +4,7 @@ Keeps questions asked at least twice whose main answer is in Hindi (Devanagari) 
 answers outside scheme questions, and takes the most-asked N (default 40,000). The pool is then embedded and its
 near-duplicates merged (dedup_questions.py).
 
-Usage: python make_pool.py INDEX_DIR OUT_DIR [N]
+Usage: python pipeline/prepare/make_pool.py INDEX_DIR OUT_DIR [N]
 """
 import sys
 from pathlib import Path

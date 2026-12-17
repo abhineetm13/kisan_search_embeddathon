@@ -5,7 +5,7 @@ Model calls made here (list these in the README):
   POST {API_URL}  {"model": "param2-embedding", "input": [...], "instruction": INSTRUCTION}     queries
 
 Resumable: finished batches are cached in OUT.parts/, so a rerun only sends what is missing.
-Usage: python embed_api.py IN_PARQUET_OR_JSONL TEXT_COLUMN OUT_NPY [--query] [--instruction TEXT]
+Usage: python pipeline/embed/embed_api.py IN_PARQUET_OR_JSONL TEXT_COLUMN OUT_NPY [--query] [--instruction TEXT]
 Key: $PARAM_API_KEY, or the file named by $PARAM_KEY_FILE (default ./bharatgen_param2_embed); never printed.
 """
 import json, os, sys, time, urllib.error, urllib.request
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/: shared modules
 from apikey import load_key  # noqa: E402
 
 API_URL = os.environ.get("PARAM_API_URL", "https://api-3cf4b59f.bharatgen.com/v1/embeddings")

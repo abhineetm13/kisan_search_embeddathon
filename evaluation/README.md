@@ -7,7 +7,7 @@ All results are for the **final product configuration**:
 * duplicate cards folded, and one passage per document per language.
 
 The outputs are produced by the same `Index.search()` the app uses. Everything was regenerated with
-`pipeline/run_eval.sh` (log: `results/run_eval_log.txt`). Methods and discussion are in [../EVAL.md](../EVAL.md).
+`pipeline/eval/run_eval.sh` (log: `results/run_eval_log.txt`). Methods and discussion are in [../EVAL.md](../EVAL.md).
 
 ## Contents
 

@@ -3,7 +3,7 @@ The product itself uses no model other than Param 2 Embedding; this script only 
 versions of evaluation queries.
 
 Usage (GPU node, offline, venv with transformers 4.x):
-  python translate_it2.py IN_JSONL TEXT_COL SRC_LANG TGT_LANG[,TGT_LANG...] OUT_JSONL
+  python pipeline/eval/translate_it2.py IN_JSONL TEXT_COL SRC_LANG TGT_LANG[,TGT_LANG...] OUT_JSONL
   languages: en hi mr te   -> adds columns  <TEXT_COL>_<tgt>
 """
 import os, sys

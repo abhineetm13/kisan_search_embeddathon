@@ -4,7 +4,7 @@
          greetings / very short or long utterances dropped; N per language   -> native/stt_queries.jsonl
   Set B  the 40 held-out English KCC eval queries (known answers), to be machine-translated to hi / mr / te
                                                                                -> native/kcc_en_src.jsonl
-Usage: python native_eval_prep.py DEMO_DIR STT_DIR [N=100]
+Usage: python pipeline/eval/native_eval_prep.py DEMO_DIR STT_DIR [N=100]
 """
 import re, sys
 from pathlib import Path

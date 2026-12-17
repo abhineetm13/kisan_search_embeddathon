@@ -2,7 +2,7 @@
   fill  panel passages shown by the configs of eval tag SFX that are not judged yet
   deep  for queries with no passage graded 2 so far: passages ranked 3-6 in every language (plain similarity and
         multi/mid boosts), to tell "the corpus has no relevant passage" (unanswerable) from retrieval misses
-Usage: python deep_pool.py DEMO_DIR SFX PARQUET EMB [PARQUET EMB ...]     (SFX e.g. _faiss_full)
+Usage: python pipeline/eval/deep_pool.py DEMO_DIR SFX PARQUET EMB [PARQUET EMB ...]     (SFX e.g. _faiss_full)
 Reads native/judge/*.jsonl (all judgments so far); writes native/pool_deep.jsonl
 """
 import json, sys

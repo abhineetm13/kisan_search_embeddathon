@@ -134,7 +134,7 @@ Paddy (Dhan), Wheat, Cotton (Kapas), Chillies, Bengal Gram (Gram/Chick Pea/Kabul
 ## 2. Every model call
 
 All calls go to `POST https://api-3cf4b59f.bharatgen.com/v1/embeddings` with `{"model": "param2-embedding", ...}`,
-in batches of 64 (`pipeline/embed_api.py`). *Documents* are sent without an instruction. *Queries* are sent with
+in batches of 64 (`pipeline/embed/embed_api.py`). *Documents* are sent without an instruction. *Queries* are sent with
 `"instruction": "Retrieve text based on user query."`.
 
 | What | Texts | Instruction | Used for |
@@ -229,7 +229,7 @@ passages, the classifier's labelled texts and prototypes, the document labels an
 (~430 MB) are not in the repository. Compute them once with the API (~95k texts, CPU only, resumable):
 
 ```bash
-bash pipeline/embed_all.sh     # embeds the texts, then builds the classifier (data/demo/*.npy, data/demo/cls/*.npy)
+bash pipeline/embed/embed_all.sh     # embeds the texts, then builds the classifier (data/demo/*.npy, data/demo/cls/*.npy)
 ```
 
 ### 4.4 Run the demo
@@ -252,28 +252,28 @@ The text in `data/demo/` was produced by these steps, in order. KCC raw data: Hu
 
 | Stage | Command |
 |---|---|
-| crawl Vikaspedia, one language per process | `cd data/refs_raw && python ../../pipeline/vk_crawl.py en` (also `hi`, `mr`, `te`); TNAU PDF saved as `data/refs_raw/tnau_agriculture.pdf` |
-| chunk reference passages | `python pipeline/chunk_refs.py data/refs_raw data/demo/refs_chunks.parquet`; `python pipeline/chunk_refs.py data/refs_raw data/demo/refs_chunks_mrte.parquet --langs mr,te --no-tnau` |
-| clean KCC, hold out test questions | `python pipeline/clean_kcc.py data/raw_kcc data/index` |
-| demo-sized candidate pool | `python pipeline/make_pool.py data/index data/demo 40000` |
-| embed pool and test questions | `python pipeline/embed_api.py data/demo/pool.parquet text_clean data/demo/emb_pool.npy` (same for `test.parquet` → `emb_test.npy`) |
-| near-duplicate merge | `python pipeline/dedup_questions.py data/demo --thr 0.96` |
-| pick the demo corpus | `python pipeline/select_demo.py data/index data/demo experiments/handwritten_queries.json 10000` |
-| classifier texts | `python pipeline/prep_classify.py data/raw_kcc data/demo`; `python pipeline/add_bank_answers.py data/index data/demo` |
-| embed the rest, build the classifier | `bash pipeline/embed_all.sh` |
-| boost weights (dev split), chance floors | `python pipeline/tune_boosts.py prep data/index data/demo`, then `RETUNE=1 bash pipeline/embed_all.sh` |
-| all evaluations | `bash pipeline/run_eval.sh` (needs the evaluation query vectors; scripts in `pipeline/eval/`) |
+| crawl Vikaspedia, one language per process | `cd data/refs_raw && python ../../pipeline/prepare/vk_crawl.py en` (also `hi`, `mr`, `te`); TNAU PDF saved as `data/refs_raw/tnau_agriculture.pdf` |
+| chunk reference passages | `python pipeline/prepare/chunk_refs.py data/refs_raw data/demo/refs_chunks.parquet`; `python pipeline/prepare/chunk_refs.py data/refs_raw data/demo/refs_chunks_mrte.parquet --langs mr,te --no-tnau` |
+| clean KCC, hold out test questions | `python pipeline/prepare/clean_kcc.py data/raw_kcc data/index` |
+| demo-sized candidate pool | `python pipeline/prepare/make_pool.py data/index data/demo 40000` |
+| embed pool and test questions | `python pipeline/embed/embed_api.py data/demo/pool.parquet text_clean data/demo/emb_pool.npy` (same for `test.parquet` → `emb_test.npy`) |
+| near-duplicate merge | `python pipeline/prepare/dedup_questions.py data/demo --thr 0.96` |
+| pick the demo corpus | `python pipeline/prepare/select_demo.py data/index data/demo experiments/handwritten_queries.json 10000` |
+| classifier texts | `python pipeline/prepare/prep_classify.py data/raw_kcc data/demo`; `python pipeline/prepare/add_bank_answers.py data/index data/demo` |
+| embed the rest, build the classifier | `bash pipeline/embed/embed_all.sh` |
+| boost weights (dev split), chance floors | `python pipeline/build/tune_boosts.py prep data/index data/demo`, then `RETUNE=1 bash pipeline/embed/embed_all.sh` |
+| all evaluations | `bash pipeline/eval/run_eval.sh` (needs the evaluation query vectors; scripts in `pipeline/eval/`) |
 
 ## 5. Repository layout
 
 | Path | What |
 |---|---|
 | `app/server.py`, `app/static/index.html` | demo server (Python standard library + the search core) and the search page |
-| `pipeline/search.py` | search core: FAISS indexes, classifier, boosts, folding duplicates, panels |
-| `pipeline/classify.py`, `build_classifier.py`, `taxonomy.json` | topic and crop classifier; the 10 topics and 60 crops |
-| `pipeline/embed_api.py`, `embed_all.sh`, `apikey.py` | the only model use: Param 2 Embedding calls |
-| `pipeline/*.py` (others) | data cleaning (`privacy.py`: mobile-number mask), deduplication, crawling, chunking, tuning, calibration |
-| `pipeline/eval/` | evaluation scripts |
+| `pipeline/` | shared modules used by the app and the steps below: `search.py` (search core: FAISS indexes, classifier, boosts, folding duplicates, panels), `classify.py`, `taxonomy.json` (10 topics, 60 crops), `textlang.py`, `answer_quality.py`, `relevance.py`, `privacy.py` (mobile-number mask), `tnau.py`, `apikey.py` |
+| `pipeline/prepare/` | offline data steps: crawl, chunk, clean, candidate pool, near-duplicate merge, demo corpus, classifier texts |
+| `pipeline/embed/` | the only model use: Param 2 Embedding calls (`embed_api.py`), and `embed_all.sh` for all demo vectors |
+| `pipeline/build/` | classifier and document labels, boost weights (dev split), chance floors |
+| `pipeline/eval/` | evaluation scripts and `run_eval.sh` |
 | `data/demo/` | text data for the demo (vectors are computed locally) |
 | `evaluation/` | test queries, product outputs, accuracy results, relevance judgments |
 | `EVAL.md` | evaluation methods, full tables, negative results, disclosures |

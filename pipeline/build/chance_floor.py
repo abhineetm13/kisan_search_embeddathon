@@ -4,7 +4,7 @@ For unlabelled real queries of each script (calibration queries, never evaluatio
 documents, similarities are almost always unrelated pairs. The 99th percentile of that distribution, per query script
 and per target (KCC questions, reference passages of each language), is the floor a result must beat to be shown:
 below it, a result is no more similar than a random document typically is. Scores differ by script, so floors do too.
-Usage: python chance_floor.py DEMO_DIR PARQUET EMB [PARQUET EMB ...]   -> DEMO_DIR/cls/chance_floor.json
+Usage: python pipeline/build/chance_floor.py DEMO_DIR PARQUET EMB [PARQUET EMB ...]   -> DEMO_DIR/cls/chance_floor.json
 """
 import json, sys
 from pathlib import Path
@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/: shared modules
 from search import trunc  # noqa: E402
 
 D = Path(sys.argv[1]); pairs = list(zip(sys.argv[2::2], sys.argv[3::2]))

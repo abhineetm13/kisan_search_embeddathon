@@ -1,6 +1,6 @@
 """Polite crawler for Vikaspedia's agriculture section, one language per process.
 Walks folders via the page's embedded __NEXT_DATA__ (ssrContentList) and saves each document's page data as JSONL.
-Usage: python vk_crawl.py <lang> [root_path]
+Usage: python pipeline/prepare/vk_crawl.py <lang> [root_path]
 """
 import json, re, sys, time, urllib.parse, urllib.request, urllib.robotparser
 from collections import deque

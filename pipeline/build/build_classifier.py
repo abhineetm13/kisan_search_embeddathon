@@ -12,7 +12,7 @@ Documents get one topic and one crop (or none when unsure: top class "other", or
   of held-out KCC test questions). Call-centre cards are classified from question + answer, with their own bank
   entries left out of the kNN vote; reference passages from their text.
 
-Usage: python build_classifier.py DEMO_DIR REFS_PARQUET REFS_NPY [REFS_PARQUET REFS_NPY ...]
+Usage: python pipeline/build/build_classifier.py DEMO_DIR REFS_PARQUET REFS_NPY [REFS_PARQUET REFS_NPY ...]
 Writes DEMO_DIR/cls/: clf_meta.json, clf_bank.npy (float16), clf_bank_labels.parquet, clf_group_means.npy,
                       clf_crop_protos.npy, kcc_labels.parquet (cards), ref_labels.parquet (passages, argument order)
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/: shared modules
 from classify import NO_CROP, OTHER_CROP, OTHER_GROUP, Prototypes, crop_label, group_label, load_taxonomy, norm  # noqa: E402
 from search import Classifier  # noqa: E402
 

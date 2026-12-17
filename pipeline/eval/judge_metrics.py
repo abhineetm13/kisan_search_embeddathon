@@ -11,7 +11,7 @@ under two configs (single/none = plain similarity; multi/mid = multi-label crop 
   answerable: queries for which ANY judged passage (panel or deep pool: ranks 3-6 per language) is graded 2;
             metrics are reported for all queries and for answerable ones; the rest are likely corpus gaps
   by passage language: P_rel of the slots of each passage language
-Usage: python judge_metrics.py NATIVE_DIR [PREFIX=full] [POOL_SUFFIX]   (reads judge/PREFIX_*.jsonl)
+Usage: python pipeline/eval/judge_metrics.py NATIVE_DIR [PREFIX=full] [POOL_SUFFIX]   (reads judge/PREFIX_*.jsonl)
 """
 import json, sys
 from pathlib import Path

@@ -8,9 +8,9 @@ language B is a known relevant result. We measure whether it is found:
 and the language mix of the top 10 for every query (does the panel only show the query's own language?).
 
 Usage:
-  python xling_eval.py prep DEMO_DIR REFS_RAW_DIR PARQUET...        -> DEMO_DIR/xling_queries.jsonl
-  (embed: python embed_api.py DEMO_DIR/xling_queries.jsonl query DEMO_DIR/emb_xling.npy --query)
-  python xling_eval.py eval DEMO_DIR PARQUET EMB [PARQUET EMB ...]  -> DEMO_DIR/xling_report.json
+  python pipeline/eval/xling_eval.py prep DEMO_DIR REFS_RAW_DIR PARQUET...        -> DEMO_DIR/xling_queries.jsonl
+  (embed: python pipeline/embed/embed_api.py DEMO_DIR/xling_queries.jsonl query DEMO_DIR/emb_xling.npy --query)
+  python pipeline/eval/xling_eval.py eval DEMO_DIR PARQUET EMB [PARQUET EMB ...]  -> DEMO_DIR/xling_report.json
 No model calls here; queries are embedded with embed_api.py (one POST per 64 queries, with instruction).
 """
 import json, sys

@@ -6,7 +6,7 @@ Sources:
 Passages follow the documents' own headings and are kept to about MAX_CHARS characters.
 No model is used here.
 
-Usage: python chunk_refs.py REFS_RAW_DIR OUT_PARQUET
+Usage: python pipeline/prepare/chunk_refs.py REFS_RAW_DIR OUT_PARQUET
 """
 import html, json, re, sys
 from pathlib import Path
@@ -142,6 +142,7 @@ if WITH_TNAU:
         return t
 
     pages = {i: page_text(i) for i in range(12, len(doc))}
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/tnau.py
     from tnau import chapter_by_page
     crop_ctx = chapter_by_page(doc)                             # crop / chapter title (large type) in force per page
     entries_by_page = {}
