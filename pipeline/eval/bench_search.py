@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from search import Index, Weights  # noqa: E402
+from search import Index  # noqa: E402
 
 D = Path(sys.argv[1]); pairs = list(zip(sys.argv[2::2], sys.argv[3::2]))
 Q = np.load(D / "native" / "emb_native.npy").astype(np.float32)
@@ -22,7 +22,7 @@ for backend, dim in (("exact", None), ("faiss", None), ("faiss", 1024), ("faiss"
     out, lat = [], []
     for q in Q:
         t = time.perf_counter()
-        (ki, ks), refs, info = idx.candidates(q, None, Weights(0.05, 0.03), "multi")
+        (ki, ks), refs, info = idx.candidates(q)
         lat.append(time.perf_counter() - t)
         top5 = set(ki[np.argsort(-ks)[:5]].tolist())
         panel = set(int(i) for ids, sc in refs.values() for i in ids[np.argsort(-sc)[:2]])

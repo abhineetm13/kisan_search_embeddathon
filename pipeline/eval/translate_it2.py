@@ -6,7 +6,7 @@ Usage (GPU node, offline, venv with transformers 4.x):
   python translate_it2.py IN_JSONL TEXT_COL SRC_LANG TGT_LANG[,TGT_LANG...] OUT_JSONL
   languages: en hi mr te   -> adds columns  <TEXT_COL>_<tgt>
 """
-import json, os, sys
+import os, sys
 
 import pandas as pd
 import torch

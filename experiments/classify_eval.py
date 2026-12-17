@@ -22,9 +22,46 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from classify import (KNN, NO_CROP, OTHER_CROP, OTHER_GROUP, UNASSIGNED, Prototypes, crop_label, group_label,  # noqa: E402
-                      is_missing, load_taxonomy, softmax)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+from classify import (NO_CROP, OTHER_CROP, OTHER_GROUP, UNASSIGNED, Prototypes, crop_label, group_label,  # noqa: E402
+                      is_missing, load_taxonomy, norm, softmax)
+
+
+# kNN and margin decision used in this comparison (the product's version is search.Classifier)
+class KNN:
+    def __init__(self, classes, bank_vecs, bank_labels, k=30):
+        self.classes = list(classes)
+        self.B = norm(bank_vecs)
+        idx = {c: i for i, c in enumerate(self.classes)}
+        self.y = np.array([idx.get(l, -1) for l in bank_labels])
+        assert (self.y >= 0).all(), "every bank item needs a class (use the 'other' classes)"
+        self.k = k
+
+    def scores(self, X, exclude=None, chunk=2048):
+        X = norm(X)
+        out = np.zeros((len(X), len(self.classes)), dtype=np.float32)
+        for s in range(0, len(X), chunk):
+            S = X[s:s + chunk] @ self.B.T
+            if exclude is not None:
+                for r, ex in enumerate(exclude[s:s + chunk]):
+                    if ex is not None and len(ex):
+                        S[r, ex] = -9
+            nn = np.argpartition(-S, self.k, axis=1)[:, :self.k]
+            w = np.maximum(np.take_along_axis(S, nn, axis=1), 0)
+            for r in range(len(nn)):
+                np.add.at(out[s + r], self.y[nn[r]], w[r])
+            out[s:s + chunk] /= np.maximum(w.sum(1), 1e-9)[:, None]
+        return out
+
+
+def decide(S, classes, min_margin):
+    """Top class per row, or None when it is an 'other' class or its margin over the runner-up is below min_margin."""
+    o = np.argsort(-S, axis=1)
+    top, second = S[np.arange(len(S)), o[:, 0]], S[np.arange(len(S)), o[:, 1]]
+    margin = top - second
+    pred = [classes[i] if (m >= min_margin and classes[i] not in UNASSIGNED) else None for i, m in zip(o[:, 0], margin)]
+    return pred, margin
+
 
 D = Path(sys.argv[1]); C = D / "cls"
 tx, groups, q2g, crops, g_texts, c_texts = load_taxonomy()
@@ -32,7 +69,7 @@ G_CLS = groups + [OTHER_GROUP]
 C_CLS = crops + [OTHER_CROP, NO_CROP]
 gp = Prototypes(G_CLS, [g for g, _ in g_texts], np.load(C / "emb_protos_group.npy"))
 cp = Prototypes(crops, [c for c, _ in c_texts], np.load(C / "emb_protos_crop.npy"))
-hand = json.load(open(Path(__file__).parent / "cls_hand_labels.json"))
+hand = json.load(open(Path(__file__).resolve().parent.parent / "pipeline" / "eval" / "cls_hand_labels.json"))
 
 # ------------------------------------------------ banks
 pool = pd.read_parquet(D / "pool.parquet", columns=["pid", "qid", "crop", "qtype"])

@@ -141,7 +141,8 @@ The pipeline, in order (paths relative to the work directory; heavy steps ran as
 | chance floors | `pipeline/chance_floor.py` |
 | all evaluations | `pipeline/run_eval.sh` (scripts in `pipeline/eval/`) |
 
-`pipeline/experiments/` holds one-off analyses, including negative results reported in EVAL.md.
+`experiments/` holds one-off analyses, including negative results reported in EVAL.md (see its README).
+The KCC data profile is in `docs/data_profile.md`; the original plan in `experiments/original_outline.md`.
 
 ## 5. Data and licences
 

@@ -9,9 +9,11 @@ Everything here is vector arithmetic and rules:
   - the query is classified into topic groups and crops with the same vector (Classifier below:
     kNN vote over labelled KCC questions/answers + similarity to group descriptions / crop names in 5 scripts);
     either may be left unassigned when unsure or when it fits none of the fixed classes
-  - KCC score       = sim(query, question group) + crop_boost  x weight of the group's KCC crop among the query's crops
-                                                 + group_boost x weight of its query type's group among the query's groups
-  - reference score = sim(query, passage)        + the same boosts against the passage's precomputed labels
+  - documents (call-centre cards and reference passages) carry topic / crop labels from the same classifier
+  - score = sim(query, document) + crop_boost  x weight of the document's crop among the query's crops
+                                 + group_boost x weight of the document's topic among the query's topics
+    (weights chosen on a dev split, tune_boosts.py); a user-selected crop lists its documents first
+  - display: near-duplicate cards folded, cards without a usable answer last, one passage per document
   - reference panel: the best passages of each language (per_lang slots), so a query in one language also
     shows relevant Hindi / Marathi / Telugu / English material; languages ordered by their best score
 No word lists: crop and topic recognition work across scripts, transliteration and typos as far as the embeddings do.
@@ -25,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from classify import UNASSIGNED, crop_label, group_label, load_taxonomy, softmax
+from classify import UNASSIGNED, norm, softmax
 from textlang import lang_of, script_of
 from answer_quality import informative
 from relevance import norm_answer
@@ -34,9 +36,7 @@ from relevance import norm_answer
 def trunc(X, dim=None):
     """Truncate to the first `dim` dimensions and re-normalise (no-op for dim None / full size)."""
     X = np.atleast_2d(np.asarray(X, dtype=np.float32))
-    if dim and dim < X.shape[1]:
-        X = X[:, :dim]
-    return np.ascontiguousarray(X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-9))
+    return np.ascontiguousarray(norm(X[:, :dim] if dim and dim < X.shape[1] else X))
 
 
 class ANN:
@@ -105,8 +105,7 @@ class Classifier:
         m = json.load(open(C / "clf_meta.json"))
         self.groups, self.crops, self.k = m["groups"], m["crops"], m["k"]
         self.temp, self.w_knn, self.thr_g, self.thr_c = m["temp"], m["w_knn"], m["thr_group"], m["thr_crop"]
-        self.floor_g, self.floor_c = m.get("floor_group", 0.2), m.get("floor_crop", 0.2)
-        self.floor_g_s, self.floor_c_s = m.get("floor_group_by_script", {}), m.get("floor_crop_by_script", {})
+        self.floor_g = m["floor_group"]
         lab = pd.read_parquet(C / "clf_bank_labels.parquet")
         tag = f"{dim or 'full'}_{len(lab)}"
         self.bank = ANN(lambda: trunc(np.load(C / "clf_bank.npy"), dim), C.parent / "faiss" / f"clf_bank_{tag}.index", backend)
@@ -175,17 +174,10 @@ class Classifier:
         Sg, Sc = self.scores(X)
         return self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
 
-    def classify(self, X, mode="single", scripts=None):
-        """single: one class or None per row (margin rule). multi: {class: weight} per row (see _multi), with the
-        confidence floor of each row's script (latin / devanagari / telugu) when `scripts` is given."""
+    def classify(self, X):
+        """{class: weight} per row for topics (floor rule) and crops ("most likely class" rule); see _multi."""
         Sg, Sc = self.scores(X)
-        if mode == "multi":
-            scripts = scripts or [None] * len(Sg)
-            g = [self._multi(Sg[i:i + 1], self.groups, self.floor_g_s.get(sc, self.floor_g))[0] for i, sc in enumerate(scripts)]
-            c = self._multi(Sc, self.crops)                 # crops: "most likely class" rule, no floor
-            return g, c
-        g, c = self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
-        return [{x: 1.0} if x else {} for x in g], [{x: 1.0} if x else {} for x in c]
+        return self._multi(Sg, self.groups, self.floor_g), self._multi(Sc, self.crops)
 
 
 class Index:
@@ -213,23 +205,12 @@ class Index:
                         for L in self.langs}
         all_refs.cache_clear()
         self.clf = Classifier(D / "cls", self.backend, self.dim)
-        _, _, q2g, crops, _, _ = load_taxonomy()
-        # KCC items carry their own call-centre labels, mapped onto the fixed groups / crop list
-        self.kcc_crop = np.array([crop_label(c, crops) for c in self.kcc.crop], dtype=object)
-        self.kcc_crop_kcc = self.kcc_crop                     # the call centre's own crop field (kept for evaluation)
-        # card topics: from the embedding classifier (question + answer, own entries left out; build_classifier.py),
-        # which agrees better with independent judgments than the KCC query type (eval/topic_label_check.py)
-        # document labels from embeddings (doc_labels="embedding", default): card topics AND crops come from the
-        # classifier on question + answer (build_classifier.py), as for reference passages, so new documents need no
-        # metadata. doc_labels="kcc" uses the call centre's own fields instead (for comparison).
-        kl = D / "cls" / "kcc_labels.parquet"
-        self.doc_labels = os.environ.get("DOC_LABELS", "embedding")
-        if kl.exists() and self.doc_labels == "embedding":
-            L_ = pd.read_parquet(kl)
-            self.kcc_group = L_.group.fillna("").to_numpy(dtype=object)
-            self.kcc_crop = L_.crop.fillna("").to_numpy(dtype=object)
-        else:
-            self.kcc_group = np.array([group_label(q, q2g) for q in self.kcc.qtype], dtype=object)
+        # document labels from embeddings: card topics and crops come from the classifier on the card's question +
+        # answer (build_classifier.py), as for reference passages, so documents need no metadata. (They agree better
+        # with independent judgments than the call centre's own query types: eval/topic_label_check.py.)
+        L_ = pd.read_parquet(D / "cls" / "kcc_labels.parquet")
+        self.kcc_group = L_.group.fillna("").to_numpy(dtype=object)
+        self.kcc_crop = L_.crop.fillna("").to_numpy(dtype=object)
         rl = pd.read_parquet(D / "cls" / "ref_labels.parquet")
         assert len(rl) == len(self.refs), "rerun build_classifier.py with the same reference files"
         self.ref_crop = rl.crop.to_numpy(dtype=object)
@@ -251,8 +232,8 @@ class Index:
         self._idx = dict(kc=np.array([ci.get(x, -1) for x in self.kcc_crop]), kg=np.array([gi.get(x, -1) for x in self.kcc_group]),
                          rc=np.array([ci.get(x, -1) for x in self.ref_crop]), rg=np.array([gi.get(x, -1) for x in self.ref_group]))
 
-    def classify(self, cvec, mode="single", script=None):
-        g, c = self.clf.classify(cvec, mode, [script])
+    def classify(self, qvec):
+        g, c = self.clf.classify(qvec)
         return g[0], c[0]
 
     def _boost(self, weights, classes, idx):
@@ -261,7 +242,7 @@ class Index:
             wv[classes.index(c)] = x
         return wv[idx]
 
-    def candidates(self, qvec, cvec=None, w: Weights = Weights(), mode="multi", script=None, selected=None):
+    def candidates(self, qvec, w: Weights = None, selected=None):
         """Top candidates with boosted scores: (kcc_ids, kcc_scores, {lang: (ref_ids, ref_scores)}, info).
         Boosts are at most crop_boost + group_boost, so re-ranking the top n_cand by similarity is safe.
         selected: optional {"groups": [...], "crops": [...]} chosen by the user; replaces the classifier's guesses
@@ -270,7 +251,8 @@ class Index:
             gw = {g: 1.0 for g in selected.get("groups", []) if g in self.clf.groups}
             cw = {c: 1.0 for c in selected.get("crops", []) if c in self.clf.crops}
         else:
-            gw, cw = self.classify(qvec if cvec is None else cvec, mode, script)
+            gw, cw = self.classify(qvec)
+        w = w or self.weights
         q = trunc(qvec, self.dim)
         C, G, I = self.clf.crops, self.clf.groups, self._idx
 
@@ -290,28 +272,9 @@ class Index:
         top = lambda d: max(d, key=d.get) if d else None
         return kcc, refs, dict(group=top(gw), crop=top(cw), groups=gw, crops=cw, user_selected=selected is not None)
 
-    def score(self, qvec, cvec=None, w: Weights = Weights(), mode="multi", script=None):
-        """Full-length score arrays for evaluation (-inf outside the candidates). The app uses candidates()."""
-        (ki, ks), refs, info = self.candidates(qvec, cvec, w, mode, script)
-        sk = np.full(len(self.kcc), -np.inf, np.float32); sk[ki] = ks
-        sr = np.full(len(self.refs), -np.inf, np.float32)
-        for ids, sc in refs.values():
-            sr[ids] = sc
-        return sk, sr, info
-
-    def refs_by_language(self, sr, per_lang=2):
-        """[(lang, [passage indices])], best passages of every language, languages ordered by their best score."""
-        out = []
-        for L in self.langs:
-            ii = self.ref_ids[L]
-            top = ii[np.argsort(-sr[ii])[:per_lang]]
-            out.append((L, top))
-        return sorted(out, key=lambda t: -sr[t[1][0]])
-
     DUP_SIM = 0.93          # call-centre cards / passages this similar to one already shown are folded into it
 
-    def ranked(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, mode="multi", script=None, exclude_refs=(),
-               selected=None):
+    def ranked(self, qvec, k=5, per_lang=2, w: Weights = None, selected=None, exclude_refs=()):
         """What is shown, in order (used by the app and by the evaluations):
           kcc   [(group id, score, [folded duplicate ids])]: by boosted score; a card whose question is near-identical
                 (cosine >= DUP_SIM) to one already shown, or that gave the same main answer, is folded into it;
@@ -319,8 +282,7 @@ class Index:
           refs  [(lang, [passage ids])]: per language the best passages, at most one per document and none
                 near-identical to one already shown; languages ordered by their best score
         """
-        w = w or self.weights
-        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode, script, selected)
+        (cki, cks), cref, info = self.candidates(qvec, w, selected)
         o = self._order(cki, cks, selected, self.kcc_crop, self.kcc_group)
         cki, cks = cki[o], cks[o]
         pool = cki[:max(4 * k, 40)]
@@ -373,11 +335,11 @@ class Index:
         f = self.chance.get(script if script in self.chance else "latin", {}).get(target)
         return f is not None and raw_sim < f
 
-    def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, query_text="", mode="multi", selected=None):
+    def search(self, qvec, k=5, per_lang=2, query_text="", selected=None):
         """query_text is used only for its script (confidence floors) and to put answers in the query's language
         first (rule-based labels, no model)."""
         script = script_of(query_text) if query_text else None
-        kranked, rranked, info = self.ranked(qvec, cvec, k, per_lang, w, mode, script, selected=selected)
+        kranked, rranked, info = self.ranked(qvec, k, per_lang, selected=selected)
         ki, kscore = [i for i, _, _ in kranked], {i: sc for i, sc, _ in kranked}
         q = trunc(qvec, self.dim)[0]
         kv = dict(zip(ki, self.kcc_ann.vectors(ki))) if ki else {}

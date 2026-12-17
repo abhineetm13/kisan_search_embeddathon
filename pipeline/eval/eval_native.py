@@ -17,7 +17,6 @@ Usage:
   python eval_native.py eval DEMO_DIR PARQUET EMB [PARQUET EMB ...]   -> native/native_report.json, native/pool.jsonl
 """
 import json, re, sys
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -54,7 +53,6 @@ def prep():
 def evaluate(pairs):
     from classify import crop_label, group_label, load_taxonomy
     from search import Index, Weights
-    from textlang import script_of
     idx = Index(D, pairs)
     Q = pd.read_json(N / "native_queries.jsonl", lines=True)
     E = np.load(N / "emb_native.npy").astype(np.float32)
@@ -65,11 +63,11 @@ def evaluate(pairs):
     ref_text = (idx.refs.doc_title.fillna("") + " " + idx.refs.section.fillna("") + " " + idx.refs.text.fillna("")).str.lower().to_numpy(dtype=object)
     kcrop = idx.kcc.crop.fillna("").to_numpy(dtype=object); kqt = idx.kcc.qtype.fillna("").to_numpy(dtype=object)
     # what the app shows (Index.ranked): plain similarity vs the dev-tuned crop / topic boosts
-    configs = {"plain": ("multi", Weights(0, 0)), "tuned": ("multi", idx.weights)}
+    configs = {"plain": Weights(0, 0), "tuned": idx.weights}
     res = {}          # (config, qid) -> dict
-    for cname, (mode, w) in configs.items():
+    for cname, w in configs.items():
         for i, r in Q.iterrows():
-            kr, rr, info = idx.ranked(E[i], None, 10, 2, w, mode, script_of(r.query))
+            kr, rr, info = idx.ranked(E[i], 10, 2, w)
             top = np.array([k for k, _, _ in kr])
             cards = [{k, *f} for k, _, f in kr]                   # a card covers the questions folded into it
             panel = np.array([c for _, ids in rr for c in ids])

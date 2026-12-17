@@ -48,7 +48,7 @@ n_fill = len(rows)
 no_hit = [q for q in qids if not any(g == 2 for p, g in judged.items() if p.startswith(q + "|"))]
 for q in no_hit:
     for w in (Weights(0, 0), Weights(0.05, 0.03)):
-        (_, _), refs, _ = idx.candidates(E[pos[q]], None, w, "multi")
+        (_, _), refs, _ = idx.candidates(E[pos[q]], w)
         for L, (ids, sc) in refs.items():
             for c in ids[np.argsort(-sc)[2:6]]:
                 add(q, c, "deep")

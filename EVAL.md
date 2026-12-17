@@ -91,7 +91,7 @@ when assigned (true crop among those predicted) en 0.73, hi 0.67, mr 0.48, te 0.
 questions: 84% get the right crop, 11% a wrong one, and 62% of questions about no crop are left without one.
 Topic groups on KCC queries: assigned 75–80%, correct 0.90–0.97 when assigned.
 
-What we tried for native-script crops (`pipeline/experiments/`), kept as **negative results**:
+What we tried for native-script crops (`experiments/`), kept as **negative results**:
 
 | Attempt | Outcome |
 |---|---|

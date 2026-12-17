@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 from classify import NO_CROP, OTHER_CROP, crop_label, load_taxonomy  # noqa: E402
 from search import Classifier  # noqa: E402
 

@@ -12,7 +12,7 @@ Relevance
 
 Usage: python build_eval.py INDEX_DIR DEMO_DIR
 """
-import re, sys
+import sys
 from pathlib import Path
 
 import numpy as np

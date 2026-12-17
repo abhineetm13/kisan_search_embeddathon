@@ -1,18 +1,20 @@
-"""Build the topic-group / crop classifier used by search.py, and label every reference passage with it.
+"""Build the topic / crop classifier used by search.py, and label every document with it (no model calls: all inputs
+are stored Param 2 Embedding vectors).
 
-Chosen methods (classify_eval.py):
-  group = 0.5 * kNN vote + 0.5 * softmax(similarity to group prototype means / 0.02)     ("comboB")
-  crop  = 0.5 * kNN vote + 0.5 * softmax(max similarity to the crop's name prototypes / 0.02)
-          (names in English, Hindi, Roman Hindi, Marathi, Telugu; crop_combo_check.py: better than kNN alone on native script)
-  kNN bank = 40k KCC pool questions + real weather questions ("other") + 10k demo KCC answers (native scripts)
-  unassigned when the top class is an "other" class or its margin is below the 20% margin quantile of the
-  held-out KCC test questions (re-estimated every time this runs, so it follows changes to classes or bank).
-No model calls here: all inputs are stored Param 2 Embedding vectors.
+Classifier (scores per class, for any vector):
+  topic = 0.5 x kNN vote + 0.5 x softmax(similarity to the topic's prototype mean / 0.02)
+  crop  = 0.5 x kNN vote + 0.5 x softmax(max similarity to the crop's names in 5 scripts / 0.02)
+  kNN bank (k = 30) = 40k KCC pool questions + real weather questions ("other") + 10k demo KCC answers
+                      + 10k Telugu and 10k Marathi KCC answers; labels = KCC crop / query type mapped to taxonomy.json
+Queries (search.Classifier.classify): up to 3 topics above a floor (30% quantile of held-out KCC test questions) and
+  up to 3 crops by the "most likely class" rule.
+Documents get one topic and one crop (or none when unsure: top class "other", or margin below the 20% margin quantile
+  of held-out KCC test questions). Call-centre cards are classified from question + answer, with their own bank
+  entries left out of the kNN vote; reference passages from their text.
 
 Usage: python build_classifier.py DEMO_DIR REFS_PARQUET REFS_NPY [REFS_PARQUET REFS_NPY ...]
 Writes DEMO_DIR/cls/: clf_meta.json, clf_bank.npy (float16), clf_bank_labels.parquet, clf_group_means.npy,
-                      clf_crop_protos.npy,
-                      ref_labels.parquet (one row per reference passage, in the order of the arguments)
+                      clf_crop_protos.npy, kcc_labels.parquet (cards), ref_labels.parquet (passages, argument order)
 """
 import json, sys
 from pathlib import Path
@@ -63,18 +65,13 @@ Sg, Sc = clf.scores(np.load(D / "emb_test.npy"))
 marg = lambda S: np.sort(S, 1)[:, -1] - np.sort(S, 1)[:, -2]
 meta["thr_group"] = float(np.quantile(marg(Sg), 0.2))
 meta["thr_crop"] = float(np.quantile(marg(Sc), 0.2))
-# multi mode: unsure when the best listed class scores below a quantile of its value on the same test questions
-# (floor_sweep.py: groups 30%, crops 30% keep accuracy ~0.83 / ~0.91 and leave most "fits nothing" items unassigned)
+# topics of queries: unsure when the best listed topic scores below the 30% quantile of that score on the same test
+# questions. (Crops of queries need no threshold: "most likely class" rule, see search.Classifier._multi.)
 listed = lambda S, cls: S[:, [i for i, x in enumerate(cls) if x not in (OTHER_GROUP, OTHER_CROP, NO_CROP)]].max(1)
 meta["floor_group"] = float(np.quantile(listed(Sg, G_CLS), 0.3))
-meta["floor_crop"] = float(np.quantile(listed(Sc, C_CLS), 0.3))   # single mode / reference only: multi mode assigns
-# crops by the "most likely class" rule (crop_rule_compare.py), which needs no threshold
-# (Per-script floors were tried -- quantiles of unlabelled real queries per script, and precision-targeted floors on
-#  labelled KCC answers per script -- and did not improve native-script crop matching: see diag_crop.py / EVAL notes.
-#  One floor per class type, calibrated on held-out KCC questions, is kept for simplicity.)
 json.dump(meta, open(C / "clf_meta.json", "w"), indent=1)
 clf = Classifier(C, backend="exact")
-print("thresholds", meta["thr_group"], meta["thr_crop"], "floors", meta["floor_group"], meta["floor_crop"])
+print("thresholds", meta["thr_group"], meta["thr_crop"], "topic floor", meta["floor_group"])
 
 # topic of every demo KCC card from its question + answer vectors (scores averaged); the card's own question variants
 # and answer are left out of the kNN vote. (The KCC query type, e.g. the catch-all "Cultural Practices", agreed less
@@ -112,25 +109,3 @@ print("reference passages:", len(out))
 print("group assigned:", refs.group.notna().groupby(refs.lang).mean().round(2).to_dict())
 print("crop assigned: ", refs.crop.notna().groupby(refs.lang).mean().round(2).to_dict())
 print(out.group.value_counts(dropna=False).to_string())
-
-# classify eval queries with and without the retrieval instruction (does one query vector suffice?)
-ev = pd.read_json(D / "eval_queries.jsonl", lines=True)
-kc = ev.kind.str.startswith("kcc").to_numpy()
-gold_g = np.array([group_label(q, q2g) for q in ev.qtype], dtype=object)
-gold_c = np.array([crop_label(x, crops) for x in ev.crop], dtype=object)
-hand = json.load(open(Path(__file__).parent / "eval" / "cls_hand_labels.json", encoding="utf-8")).get("faq", {})
-for i, q in enumerate(ev.qid_eval):
-    if q in hand and hand[q]:
-        hg, hc = hand[q]
-        gold_g[i] = hg if hg not in (None, "?", "none") else (OTHER_GROUP if hg == "none" else None)
-        gold_c[i] = hc if hc not in (None, "?", "none") else (NO_CROP if hc == "none" else None)
-for variant in ("noinstr", "instr"):
-    g, c = clf.labels(np.load(D / f"emb_eval_{variant}.npy"))
-    for name, m in (("kcc", kc), ("faq", ~kc)):
-        res = {}
-        for what, pred, gold in (("group", g, gold_g), ("crop", c, gold_c)):
-            pred = np.array(pred, dtype=object)
-            lab = m & np.array([x is not None and x not in (OTHER_GROUP, OTHER_CROP, NO_CROP) for x in gold])
-            asg = lab & np.array([p is not None for p in pred])
-            res[what] = f"acc {np.mean(pred[asg] == gold[asg]):.2f} on {asg.sum()}/{lab.sum()} assigned"
-        print(f"eval queries {variant:8s} {name}: {res}")

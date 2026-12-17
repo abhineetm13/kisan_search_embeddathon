@@ -3,9 +3,7 @@
 Methods (all vector arithmetic on stored embeddings; no other model):
   proto_max   score(class) = max cosine similarity to the class's prototype texts (description + example phrases)
   proto_mean  score(class) = cosine similarity to the mean of the class's prototype vectors
-  knn         the K nearest labelled bank items (KCC questions, optionally KCC answers, real weather questions) vote,
-              weighted by similarity; their KCC labels are first mapped onto the fixed groups / crop list
-  combo       (groups) average of softmax(proto_mean / T) and the knn vote shares
+  knn / combo the kNN vote and its combination with prototypes are implemented in search.Classifier (FAISS-backed)
 "Other" classes: bank items that fit no fixed class keep a label of their own (OTHER_CROP, NO_CROP, OTHER_GROUP), so a
 query surrounded by them is assigned to "other" (= unassigned) instead of being forced into the nearest listed class.
 """
@@ -48,8 +46,9 @@ def crop_label(crop, crops):
 
 
 def norm(E):
-    E = np.asarray(E, dtype=np.float32)
-    return E / np.linalg.norm(E, axis=1, keepdims=True)
+    """L2-normalise rows."""
+    E = np.atleast_2d(np.asarray(E, dtype=np.float32))
+    return E / np.maximum(np.linalg.norm(E, axis=1, keepdims=True), 1e-9)
 
 
 class Prototypes:
@@ -70,42 +69,7 @@ class Prototypes:
         return out
 
 
-class KNN:
-    def __init__(self, classes, bank_vecs, bank_labels, k=30):
-        self.classes = list(classes)
-        self.B = norm(bank_vecs)
-        idx = {c: i for i, c in enumerate(self.classes)}
-        self.y = np.array([idx.get(l, -1) for l in bank_labels])
-        assert (self.y >= 0).all(), "every bank item needs a class (use the 'other' classes)"
-        self.k = k
-
-    def scores(self, X, exclude=None, chunk=2048):
-        X = norm(X)
-        out = np.zeros((len(X), len(self.classes)), dtype=np.float32)
-        for s in range(0, len(X), chunk):
-            S = X[s:s + chunk] @ self.B.T
-            if exclude is not None:
-                for r, ex in enumerate(exclude[s:s + chunk]):
-                    if ex is not None and len(ex):
-                        S[r, ex] = -9
-            nn = np.argpartition(-S, self.k, axis=1)[:, :self.k]
-            w = np.maximum(np.take_along_axis(S, nn, axis=1), 0)
-            for r in range(len(nn)):
-                np.add.at(out[s + r], self.y[nn[r]], w[r])
-            out[s:s + chunk] /= np.maximum(w.sum(1), 1e-9)[:, None]
-        return out
-
-
 def softmax(S, T):
     Z = (S - S.max(1, keepdims=True)) / T
     P = np.exp(Z)
     return P / P.sum(1, keepdims=True)
-
-
-def decide(S, classes, min_margin):
-    """Top class per row, or None when it is an 'other' class or its margin over the runner-up is below min_margin."""
-    o = np.argsort(-S, axis=1)
-    top, second = S[np.arange(len(S)), o[:, 0]], S[np.arange(len(S)), o[:, 1]]
-    margin = top - second
-    pred = [classes[i] if (m >= min_margin and classes[i] not in UNASSIGNED) else None for i, m in zip(o[:, 0], margin)]
-    return pred, margin

@@ -33,7 +33,7 @@ def fetch(path):
             m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S)
             time.sleep(DELAY)
             return json.loads(m.group(1))["props"]["pageProps"] if m else None
-        except Exception as e:
+        except Exception:
             time.sleep(5 * (i + 1))
     print("FAIL", path, flush=True)
     return None

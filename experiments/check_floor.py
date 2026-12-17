@@ -3,7 +3,7 @@ Usage: python check_floor.py DEMO_DIR PARQUET EMB [PARQUET EMB ...]"""
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 from search import trunc
 from textlang import script_of
 D = Path(sys.argv[1]); pairs = list(zip(sys.argv[2::2], sys.argv[3::2]))
