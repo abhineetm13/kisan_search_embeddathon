@@ -12,7 +12,7 @@ Query sets (from build_eval.py, all taken from real data):
   reference panel as shown (2 best passages per language, 8 in all): ref_crop@panel, ref_samedoc@panel;
   ref_nlang@5 = number of languages among the plain top 5 (what a mixed list would show)
   grp_ok / crop_ok: the query's predicted group / crop equals its KCC label (kcc sets), when assigned
-Settings: classification vector with / without the retrieval instruction x boosts.
+Settings: classification mode single (one crop / group) / multi (top 2-3, weighted) x boosts.
 (The crop-name lexicon is used here only as a judge of whether a passage mentions a crop; search does not use it.)
 
 Usage: python eval_demo.py DEMO_DIR REFS_PARQUET REFS_NPY [REFS_PARQUET REFS_NPY ...]
@@ -48,11 +48,11 @@ settings = {"no_boost": Weights(0, 0), "crop_only": Weights(0.05, 0), "group_onl
 Qi = np.load(D / "emb_eval_instr.npy").astype(np.float32)
 Qn = np.load(D / "emb_eval_noinstr.npy").astype(np.float32)
 report, examples = {}, []
-for variant, QC in (("cls_noinstr", Qn), ("cls_instr", Qi)):
+for variant in ("single", "multi"):
     for sname, w in settings.items():
         rows = []
         for i, r in ev.iterrows():
-            sk, sr, info = idx.score(Qi[i], QC[i], w)
+            sk, sr, info = idx.score(Qi[i], None, w, variant)
             if pd.notna(r.source_cid):
                 sr = sr.copy(); sr[int(r.source_cid)] = -9               # leave out the FAQ's own passage
             top, rtop = np.argsort(-sk)[:10], np.argsort(-sr)[:5]
@@ -60,10 +60,10 @@ for variant, QC in (("cls_noinstr", Qn), ("cls_instr", Qi)):
             row = dict(kind=r.kind, grp_assigned=info["group"] is not None, crop_assigned=info["crop"] is not None)
             if r.kind.startswith("kcc"):
                 gg, gc = group_label(r.qtype, q2g), crop_label(r.crop, crops_list)
-                if info["group"]:
-                    row["grp_ok"] = info["group"] == gg
-                if info["crop"]:
-                    row["crop_ok"] = info["crop"] == gc
+                if info["groups"]:
+                    row["grp_ok"] = gg in info["groups"] if variant == "multi" else info["group"] == gg
+                if info["crops"]:
+                    row["crop_ok"] = gc in info["crops"] if variant == "multi" else info["crop"] == gc
             if r.relevant_kids:
                 rel = set(r.relevant_kids)
                 f = next((j for j, k in enumerate(top) if k in rel), None)
@@ -84,7 +84,7 @@ for variant, QC in (("cls_noinstr", Qn), ("cls_instr", Qi)):
                 row["ref_samedoc@5"] = float(any(idx.refs.doc_id[c] == r.source_doc for c in rtop))
                 row["ref_samedoc@panel"] = float(any(idx.refs.doc_id[c] == r.source_doc for c in panel))
             rows.append(row)
-            if variant == "cls_noinstr" and sname == "both_mid":
+            if variant == "multi" and sname == "both_mid":
                 examples.append((r, info, top[:3], panel, sk, sr))
         R = pd.DataFrame(rows)
         cols = [c for c in ["R@1", "R@5", "R@10", "MRR", "crop@5", "qtype@5", "ref_crop@5", "ref_crop@panel", "ref_samedoc@5",

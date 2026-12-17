@@ -79,9 +79,31 @@ class Classifier:
         margin = S[np.arange(len(S)), o[:, 0]] - S[np.arange(len(S)), o[:, 1]]
         return [classes[i] if (m >= thr and classes[i] not in UNASSIGNED) else None for i, m in zip(o[:, 0], margin)]
 
-    def classify(self, X):
+    @staticmethod
+    def _multi(S, classes, rel=0.5, floor=0.2, max_k=3):
+        """Up to max_k listed classes scoring >= max(floor, rel * best score), weighted by score / best listed score.
+        For queries about two or three crops / topics; empty when the 'other' classes dominate."""
+        out = []
+        for row in S:
+            top = row.max()
+            o = [i for i in np.argsort(-row) if classes[i] not in UNASSIGNED][:max_k]
+            keep = [i for i in o if row[i] >= max(floor, rel * top)]
+            m = row[keep[0]] if keep else 1.0
+            out.append({classes[i]: round(float(row[i] / m), 3) for i in keep})
+        return out
+
+    def labels(self, X):
+        """One group / crop label (or None) per row, margin rule; used to label documents."""
         Sg, Sc = self.scores(X)
         return self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
+
+    def classify(self, X, mode="single"):
+        """single: one class or None per row (margin rule). multi: {class: weight} per row (see _multi)."""
+        Sg, Sc = self.scores(X)
+        if mode == "multi":
+            return self._multi(Sg, self.groups), self._multi(Sc, self.crops)
+        g, c = self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
+        return [{x: 1.0} if x else {} for x in g], [{x: 1.0} if x else {} for x in c]
 
 
 class Index:
@@ -103,23 +125,36 @@ class Index:
         self.ref_group = rl.group.to_numpy(dtype=object)
         self.ref_lang = self.refs.lang.to_numpy(dtype=object)
         self.langs = sorted(set(self.ref_lang))
+        ci = {c: i for i, c in enumerate(self.clf.crops)}; gi = {g: i for i, g in enumerate(self.clf.groups)}
+        self._idx = dict(kc=np.array([ci.get(x, -1) for x in self.kcc_crop]), kg=np.array([gi.get(x, -1) for x in self.kcc_group]),
+                         rc=np.array([ci.get(x, -1) for x in self.ref_crop]), rg=np.array([gi.get(x, -1) for x in self.ref_group]))
 
-    def classify(self, cvec):
-        g, c = self.clf.classify(cvec)
+    def classify(self, cvec, mode="single"):
+        g, c = self.clf.classify(cvec, mode)
         return g[0], c[0]
 
-    def score(self, qvec, cvec=None, w: Weights = Weights()):
-        """qvec: query vector (with the retrieval instruction); cvec: vector used for classification (default qvec)."""
-        group, crop = self.classify(qvec if cvec is None else cvec)
+    def _boost(self, weights, classes, idx):
+        wv = np.zeros(len(classes) + 1, np.float32)      # last slot: documents without a listed class
+        for c, x in weights.items():
+            wv[classes.index(c)] = x
+        return wv[idx]
+
+    def score(self, qvec, cvec=None, w: Weights = Weights(), mode="multi"):
+        """qvec: query vector (with the retrieval instruction); cvec: vector used for classification (default qvec).
+        mode single: boost documents of the one predicted crop / group. multi: boost the top 2-3 crops / groups,
+        each in proportion to its classifier score (queries that touch several crops or topics)."""
+        gw, cw = self.classify(qvec if cvec is None else cvec, mode)
         sk = self.Eq @ qvec
         sr = self.Er @ qvec
-        if crop:
-            sk = sk + w.crop_boost * (self.kcc_crop == crop)
-            sr = sr + w.crop_boost * (self.ref_crop == crop)
-        if group:
-            sk = sk + w.group_boost * (self.kcc_group == group)
-            sr = sr + w.group_boost * (self.ref_group == group)
-        return sk, sr, dict(group=group, crop=crop)
+        C, G, I = self.clf.crops, self.clf.groups, self._idx
+        if cw:
+            sk = sk + w.crop_boost * self._boost(cw, C, I["kc"])
+            sr = sr + w.crop_boost * self._boost(cw, C, I["rc"])
+        if gw:
+            sk = sk + w.group_boost * self._boost(gw, G, I["kg"])
+            sr = sr + w.group_boost * self._boost(gw, G, I["rg"])
+        top = lambda d: max(d, key=d.get) if d else None
+        return sk, sr, dict(group=top(gw), crop=top(cw), groups=gw, crops=cw)
 
     def refs_by_language(self, sr, per_lang=2):
         """[(lang, [passage indices])], best passages of every language, languages ordered by their best score."""
@@ -130,9 +165,9 @@ class Index:
             out.append((L, top))
         return sorted(out, key=lambda t: -sr[t[1][0]])
 
-    def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = Weights(), query_text=""):
+    def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = Weights(), query_text="", mode="multi"):
         """query_text is used only to put answers in the query's language first (rule-based label, no model)."""
-        sk, sr, info = self.score(qvec, cvec, w)
+        sk, sr, info = self.score(qvec, cvec, w, mode)
         ki = np.argsort(-sk)[:k]
         qlang = lang_of(query_text)
         qlang = "hi" if qlang == "hi_roman" else qlang
@@ -153,4 +188,5 @@ class Index:
                         title=self.refs.doc_title[i], section=self.refs.section[i], text=self.refs.text[i],
                         url=self.refs.url[i], updated=self.refs.updated[i], auto_translated=bool(self.refs.auto_translated[i]))
         refs = [dict(lang=L, passages=[ref(i) for i in ii]) for L, ii in self.refs_by_language(sr, per_lang)]
-        return dict(group=info["group"], crop=info["crop"], query_lang=qlang, kcc=kcc, refs=refs)
+        return dict(group=info["group"], crop=info["crop"], groups=info["groups"], crops=info["crops"],
+                    query_lang=qlang, kcc=kcc, refs=refs)

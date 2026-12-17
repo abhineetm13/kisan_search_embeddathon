@@ -25,18 +25,26 @@ from classify import NO_CROP, OTHER_CROP, OTHER_GROUP, Prototypes, crop_label, g
 from search import Classifier  # noqa: E402
 
 D = Path(sys.argv[1]); C = D / "cls"
-ref_pairs = list(zip(sys.argv[2::2], sys.argv[3::2]))
+ref_pairs = list(zip([a for a in sys.argv[2:] if not a.startswith("--")][0::2], [a for a in sys.argv[2:] if not a.startswith("--")][1::2]))
 tx, groups, q2g, crops, g_texts, c_texts = load_taxonomy()
 G_CLS, C_CLS = groups + [OTHER_GROUP], crops + [OTHER_CROP, NO_CROP]
 
 pool = pd.read_parquet(D / "pool.parquet", columns=["qtype", "crop"])
 K = pd.read_parquet(D / "kcc_demo.parquet", columns=["qtype", "crop"])
 Ew = np.load(C / "emb_bank_weather.npy")
-bank = np.concatenate([np.load(D / "emb_pool.npy"), Ew, np.load(D / "emb_kcc_a.npy")])
+# native-script KCC answers (Telugu, Marathi; add_bank_answers.py), if built
+NAT = C / "bank_native.jsonl"
+nat = pd.read_json(NAT, lines=True) if NAT.exists() and "--no-native" not in sys.argv else pd.DataFrame(columns=["qtype", "crop", "lang"])
+En = np.load(C / "emb_bank_native.npy") if len(nat) else np.zeros((0, Ew.shape[1]), Ew.dtype)
+bank = np.concatenate([np.load(D / "emb_pool.npy"), Ew, np.load(D / "emb_kcc_a.npy"), En])
 labels = pd.DataFrame(dict(
-    group=[group_label(q, q2g) for q in pool.qtype] + [OTHER_GROUP] * len(Ew) + [group_label(q, q2g) for q in K.qtype],
-    crop=[crop_label(c, crops) for c in pool.crop] + [NO_CROP] * len(Ew) + [crop_label(c, crops) for c in K.crop],
-    source=["kcc_question"] * len(pool) + ["weather_question"] * len(Ew) + ["kcc_answer"] * len(K)))
+    group=[group_label(q, q2g) for q in pool.qtype] + [OTHER_GROUP] * len(Ew) + [group_label(q, q2g) for q in K.qtype]
+          + [group_label(q, q2g) for q in nat.qtype],
+    crop=[crop_label(c, crops) for c in pool.crop] + [NO_CROP] * len(Ew) + [crop_label(c, crops) for c in K.crop]
+         + [crop_label(c, crops) for c in nat.crop],
+    source=["kcc_question"] * len(pool) + ["weather_question"] * len(Ew) + ["kcc_answer"] * len(K)
+           + [f"kcc_answer_{l}" for l in nat.lang]))
+print("bank:", labels.source.value_counts().to_dict())
 gp = Prototypes(G_CLS, [g for g, _ in g_texts], np.load(C / "emb_protos_group.npy"))
 cp = Prototypes(crops, [c for c, _ in c_texts], np.load(C / "emb_protos_crop.npy"))
 np.save(C / "clf_crop_protos.npy", cp.P.astype(np.float32))
@@ -62,7 +70,7 @@ print("thresholds", meta["thr_group"], meta["thr_crop"])
 # label the reference passages (document vectors, no instruction)
 Er = np.concatenate([np.load(e) for _, e in ref_pairs])
 refs = pd.concat([pd.read_parquet(p, columns=["lang", "doc_id"]) for p, _ in ref_pairs], ignore_index=True)
-g, c = clf.classify(Er)
+g, c = clf.labels(Er)
 out = pd.DataFrame(dict(group=g, crop=c))
 out.to_parquet(C / "ref_labels.parquet")
 refs = pd.concat([refs, out], axis=1)
@@ -83,7 +91,7 @@ for i, q in enumerate(ev.qid_eval):
         gold_g[i] = hg if hg not in (None, "?", "none") else (OTHER_GROUP if hg == "none" else None)
         gold_c[i] = hc if hc not in (None, "?", "none") else (NO_CROP if hc == "none" else None)
 for variant in ("noinstr", "instr"):
-    g, c = clf.classify(np.load(D / f"emb_eval_{variant}.npy"))
+    g, c = clf.labels(np.load(D / f"emb_eval_{variant}.npy"))
     for name, m in (("kcc", kc), ("faq", ~kc)):
         res = {}
         for what, pred, gold in (("group", g, gold_g), ("crop", c, gold_c)):
