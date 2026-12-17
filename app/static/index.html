@@ -13,7 +13,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; }
-  header { background: var(--accent); color: #fff; padding: 18px 24px 22px; }
+  header { position: relative; background: var(--accent); color: #fff; padding: 18px 24px 22px; }
   header h1 { margin: 0 0 2px; font-size: 22px; font-weight: 650; }
   header p { margin: 0 0 14px; opacity: .85; font-size: 14px; }
   form { display: flex; gap: 8px; max-width: 900px; }
@@ -60,10 +60,19 @@
   .empty { color: var(--muted); padding: 20px 4px; }
   .error { background: #fde8e8; color: #8a1c1c; padding: 10px 14px; border-radius: 8px; }
   footer { color: var(--muted); font-size: 12.5px; padding: 0 24px 30px; max-width: 1100px; }
+  .rec { position: absolute; top: 16px; right: 24px; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .rec button { background: rgba(255,255,255,.15); color: #fff; padding: 6px 14px; font-weight: 600; }
+  .rec button:hover { background: rgba(255,255,255,.28); }
+  .rec button.on { background: #c0392b; }
+  .rec .msg { opacity: .85; max-width: 260px; }
 </style>
 </head>
 <body>
 <header>
+  <div class="rec" id="rec" hidden>
+    <span class="msg" id="recMsg"></span>
+    <button type="button" id="recBtn" title="Record this tab (or a window / screen) to a video file">● Record demo</button>
+  </div>
   <h1>Kisan Search · किसान खोज</h1>
   <p>Ask a farming question in English, हिन्दी, मराठी, తెలుగు or Roman Hindi.</p>
   <form id="f">
@@ -206,6 +215,55 @@ async function run(refine = false) {
 }
 const q0 = new URLSearchParams(location.search).get("q");
 if (q0) { $("q").value = q0; run(false); }
+
+// ---- demo recording (video only): the browser's own screen capture + MediaRecorder; nothing leaves this computer ----
+(() => {
+  const box = document.getElementById("rec"), btn = document.getElementById("recBtn"),
+        msg = document.getElementById("recMsg");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder) {
+    box.hidden = false; btn.disabled = true;
+    msg.textContent = "Recording needs a recent Chrome, Edge or Firefox, opened at http://localhost or over https.";
+    return;
+  }
+  box.hidden = false;
+  let rec = null, streams = [], chunks = [], t0 = 0, timer = null;
+  const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  const stopAll = () => { streams.forEach(st => st.getTracks().forEach(t => t.stop())); streams = []; };
+  async function start() {
+    msg.textContent = "";
+    let screen;
+    try {
+      screen = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: 30 }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" });
+    } catch (e) { msg.textContent = "Recording cancelled."; return; }
+    streams = [screen];
+    const tracks = screen.getVideoTracks();                          // video only, no audio
+    const type = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+    rec = new MediaRecorder(new MediaStream(tracks), type ? { mimeType: type } : {});
+    chunks = [];
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = save;
+    screen.getVideoTracks()[0].addEventListener("ended", stop);   // "Stop sharing" in the browser bar
+    rec.start(1000);
+    t0 = Date.now(); btn.classList.add("on");
+    const tick = () => { btn.textContent = `■ Stop recording ${fmt(Math.round((Date.now() - t0) / 1000))}`; };
+    tick(); timer = setInterval(tick, 1000);
+  }
+  function stop() { if (rec && rec.state !== "inactive") rec.stop(); }
+  function save() {
+    clearInterval(timer); stopAll();
+    btn.classList.remove("on"); btn.textContent = "● Record demo";
+    const blob = new Blob(chunks, { type: "video/webm" });
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    const name = `kisan-search-demo-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.webm`;
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    msg.textContent = `Saved ${name} (${(blob.size / 1e6).toFixed(1)} MB) to your downloads.`;
+    rec = null;
+  }
+  btn.addEventListener("click", () => (rec ? stop() : start()));
+})();
 </script>
 </body>
 </html>
