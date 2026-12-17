@@ -14,5 +14,6 @@ echo "=== 3. chance floors (tags weak matches)";                       python -u
 echo "=== 4. language-wise eval (translated KCC, real farmer questions)"; EVAL_TAG=$TAG python -u eval/eval_native.py eval $D $R
 echo "=== 5. 100-query eval (KCC en / Roman Hindi, Vikaspedia FAQ hi/mr/te)"; python -u eval/eval_demo.py $D $R
 echo "=== 5b. user topic / crop selection (dev split)";                 python -u eval/eval_selection.py $D $R
+echo "=== 5c. product outputs for every evaluation query";            python -u eval/dump_outputs.py $D ${OUT:-evaluation_out} $R
 echo "=== 6. judging pool for new panels";                              python -u eval/deep_pool.py $D _$TAG $R
 echo "=== 7. exact vs FAISS benchmark";                                 OMP_NUM_THREADS=1 python -u eval/bench_search.py $D $R

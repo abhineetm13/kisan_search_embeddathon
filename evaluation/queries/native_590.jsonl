@@ -1,0 +1,590 @@
+{"qid":"kcc_en-2653:en","base":"kcc_en-2653","set":"kcc_mt","lang":"en","query":"Farmer want to information about seed germination in gram crop ?","relevant_kids":[85,152,1502,2681,3170],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Seeds"}
+{"qid":"kcc_en-2653:hi","base":"kcc_en-2653","set":"kcc_mt","lang":"hi","query":"किसान चना की फसल में बीज अंकुरण के बारे में जानकारी चाहते हैं?","relevant_kids":[85,152,1502,2681,3170],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Seeds"}
+{"qid":"kcc_en-2653:mr","base":"kcc_en-2653","set":"kcc_mt","lang":"mr","query":"शेतकऱ्याला चण्याच्या पिकातील बियाणांच्या अंकुरणाची माहिती हवी आहे का?","relevant_kids":[85,152,1502,2681,3170],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Seeds"}
+{"qid":"kcc_en-2653:te","base":"kcc_en-2653","set":"kcc_mt","lang":"te","query":"రైతుకు సెనగ పంటలో విత్తనాలు మొలకెత్తడం గురించి సమాచారం కావాలా?","relevant_kids":[85,152,1502,2681,3170],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Seeds"}
+{"qid":"kcc_en-2970:en","base":"kcc_en-2970","set":"kcc_mt","lang":"en","query":"Yellow leaf and insect problem in Colocasia....?","relevant_kids":[114,151,1604,8927],"crop":"Colocasia (Arvi, Arbi)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2970:hi","base":"kcc_en-2970","set":"kcc_mt","lang":"hi","query":"कोलोकेशिया में पीले पत्ते और कीटों की समस्या....?","relevant_kids":[114,151,1604,8927],"crop":"Colocasia (Arvi, Arbi)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2970:mr","base":"kcc_en-2970","set":"kcc_mt","lang":"mr","query":"कोलोकेशियामध्ये पिवळी पाने आणि कीटकांची समस्या....?","relevant_kids":[114,151,1604,8927],"crop":"Colocasia (Arvi, Arbi)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2970:te","base":"kcc_en-2970","set":"kcc_mt","lang":"te","query":"కొలోకాసియాలో పసుపు ఆకు మరియు పురుగుల సమస్య....?","relevant_kids":[114,151,1604,8927],"crop":"Colocasia (Arvi, Arbi)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2528:en","base":"kcc_en-2528","set":"kcc_mt","lang":"en","query":"Sucking cantrol of Paddy Crop  ? \nSir, you should spray imidacloprid 17.8% SL in 1.25ml \/ liter of water.","relevant_kids":[530,5001,8829],"crop":"Paddy (Dhan)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-2528:hi","base":"kcc_en-2528","set":"kcc_mt","lang":"hi","query":"सर, आपको 1.25ml\/लीटर पानी में इमिडाक्लोप्रिड 17.8% SL का छिड़काव करना चाहिए।","relevant_kids":[530,5001,8829],"crop":"Paddy (Dhan)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-2528:mr","base":"kcc_en-2528","set":"kcc_mt","lang":"mr","query":"भाताच्या पिकाचे कॅन्ट्रोल शोषणे? सर, तुम्ही 1.25ml\/लिटर पाण्यात इमिडाक्लोप्रिड 17.8% एस. एल. फवारणी करावी.","relevant_kids":[530,5001,8829],"crop":"Paddy (Dhan)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-2528:te","base":"kcc_en-2528","set":"kcc_mt","lang":"te","query":"వరి పంటను పీల్చే కాంట్రోల్? సర్, మీరు 1.25ml\/లీటరు నీటిలో ఇమిడాక్లోప్రిడ్ 17.8% SL స్ప్రే చేయాలి.","relevant_kids":[530,5001,8829],"crop":"Paddy (Dhan)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-1014:en","base":"kcc_en-1014","set":"kcc_mt","lang":"en","query":"flower development nutrients for cashew ?","relevant_kids":[4,142,3425],"crop":"Cashew","qtype":"Nutrient Management"}
+{"qid":"kcc_en-1014:hi","base":"kcc_en-1014","set":"kcc_mt","lang":"hi","query":"काजू के लिए फूल विकास पोषक तत्व?","relevant_kids":[4,142,3425],"crop":"Cashew","qtype":"Nutrient Management"}
+{"qid":"kcc_en-1014:mr","base":"kcc_en-1014","set":"kcc_mt","lang":"mr","query":"काजूसाठी फुलांच्या विकासासाठी पोषक तत्वे?","relevant_kids":[4,142,3425],"crop":"Cashew","qtype":"Nutrient Management"}
+{"qid":"kcc_en-1014:te","base":"kcc_en-1014","set":"kcc_mt","lang":"te","query":"జీడిపప్పుకు పూల అభివృద్ధి పోషకాలు?","relevant_kids":[4,142,3425],"crop":"Cashew","qtype":"Nutrient Management"}
+{"qid":"kcc_en-2536:en","base":"kcc_en-2536","set":"kcc_mt","lang":"en","query":"Ask about sucking pest in coriender","relevant_kids":[5574],"crop":"Coriander","qtype":"Plant Protection"}
+{"qid":"kcc_en-2536:hi","base":"kcc_en-2536","set":"kcc_mt","lang":"hi","query":"धनिया में चूसने वाले कीट के बारे में पूछें","relevant_kids":[5574],"crop":"Coriander","qtype":"Plant Protection"}
+{"qid":"kcc_en-2536:mr","base":"kcc_en-2536","set":"kcc_mt","lang":"mr","query":"धण्यामध्ये कीटक शोषण्याबद्दल विचारा","relevant_kids":[5574],"crop":"Coriander","qtype":"Plant Protection"}
+{"qid":"kcc_en-2536:te","base":"kcc_en-2536","set":"kcc_mt","lang":"te","query":"కొత్తిమీరలో తెగుళ్ళను పీల్చడం గురించి అడగండి","relevant_kids":[5574],"crop":"Coriander","qtype":"Plant Protection"}
+{"qid":"kcc_en-2287:en","base":"kcc_en-2287","set":"kcc_mt","lang":"en","query":"rythu bandhu scheme information","relevant_kids":[0,3,5,14,17,23,32,38,64,72,87,116,208,569,1056,1963,4693],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2287:hi","base":"kcc_en-2287","set":"kcc_mt","lang":"hi","query":"ऋथु बंधु योजना की जानकारी","relevant_kids":[0,3,5,14,17,23,32,38,64,72,87,116,208,569,1056,1963,4693],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2287:mr","base":"kcc_en-2287","set":"kcc_mt","lang":"mr","query":"ऋथू बंधू योजनेची माहिती","relevant_kids":[0,3,5,14,17,23,32,38,64,72,87,116,208,569,1056,1963,4693],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2287:te","base":"kcc_en-2287","set":"kcc_mt","lang":"te","query":"రైతు బంధు పథకం సమాచారం","relevant_kids":[0,3,5,14,17,23,32,38,64,72,87,116,208,569,1056,1963,4693],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1197:en","base":"kcc_en-1197","set":"kcc_mt","lang":"en","query":"Ask about Govt.scheme for godaun","relevant_kids":[14,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1197:hi","base":"kcc_en-1197","set":"kcc_mt","lang":"hi","query":"गोडौन के लिए Govt.scheme के बारे में पूछें","relevant_kids":[14,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1197:mr","base":"kcc_en-1197","set":"kcc_mt","lang":"mr","query":"गोडौनसाठी Govt.scheme बद्दल विचारा","relevant_kids":[14,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1197:te","base":"kcc_en-1197","set":"kcc_mt","lang":"te","query":"గోడౌన్ కోసం Govt.scheme గురించి అడగండి","relevant_kids":[14,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-96:en","base":"kcc_en-96","set":"kcc_mt","lang":"en","query":"Information about apply the plant growth  in pea crop ?","relevant_kids":[118,159,163,657,1666],"crop":"Pea (Vegetable)","qtype":"Nutrient Management"}
+{"qid":"kcc_en-96:hi","base":"kcc_en-96","set":"kcc_mt","lang":"hi","query":"मटर की फसल में पौधे की वृद्धि को लागू करने के बारे में जानकारी?","relevant_kids":[118,159,163,657,1666],"crop":"Pea (Vegetable)","qtype":"Nutrient Management"}
+{"qid":"kcc_en-96:mr","base":"kcc_en-96","set":"kcc_mt","lang":"mr","query":"वाटाण्याच्या पिकात वनस्पतीच्या वाढीचा वापर करण्याबाबत माहिती?","relevant_kids":[118,159,163,657,1666],"crop":"Pea (Vegetable)","qtype":"Nutrient Management"}
+{"qid":"kcc_en-96:te","base":"kcc_en-96","set":"kcc_mt","lang":"te","query":"బఠానీ పంటలో మొక్కల పెరుగుదలను వర్తింపజేయడం గురించి సమాచారం?","relevant_kids":[118,159,163,657,1666],"crop":"Pea (Vegetable)","qtype":"Nutrient Management"}
+{"qid":"kcc_en-1311:en","base":"kcc_en-1311","set":"kcc_mt","lang":"en","query":"Farmer wants to know how to control flower drop in  beans crop?","relevant_kids":[152,281,3051,6368,9137],"crop":"Beans","qtype":"Plant Protection"}
+{"qid":"kcc_en-1311:hi","base":"kcc_en-1311","set":"kcc_mt","lang":"hi","query":"किसान जानना चाहता है कि सेम की फसल में फूलों की गिरावट को कैसे नियंत्रित किया जाए?","relevant_kids":[152,281,3051,6368,9137],"crop":"Beans","qtype":"Plant Protection"}
+{"qid":"kcc_en-1311:mr","base":"kcc_en-1311","set":"kcc_mt","lang":"mr","query":"सोयाबीनच्या पिकातील फुलांच्या थेंबावर नियंत्रण कसे ठेवायचे हे शेतकऱ्याला जाणून घ्यायचे आहे का?","relevant_kids":[152,281,3051,6368,9137],"crop":"Beans","qtype":"Plant Protection"}
+{"qid":"kcc_en-1311:te","base":"kcc_en-1311","set":"kcc_mt","lang":"te","query":"బీన్స్ పంటలో పూలు పడిపోవడాన్ని ఎలా నియంత్రించాలో రైతు తెలుసుకోవాలనుకుంటున్నారా?","relevant_kids":[152,281,3051,6368,9137],"crop":"Beans","qtype":"Plant Protection"}
+{"qid":"kcc_en-2013:en","base":"kcc_en-2013","set":"kcc_mt","lang":"en","query":"Information regarding planting material of Marigold?","relevant_kids":[584],"crop":"Marigold","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-2013:hi","base":"kcc_en-2013","set":"kcc_mt","lang":"hi","query":"गेंदे की रोपण सामग्री के बारे में जानकारी?","relevant_kids":[584],"crop":"Marigold","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-2013:mr","base":"kcc_en-2013","set":"kcc_mt","lang":"mr","query":"झेंडू लागवडीच्या साहित्याबाबत माहिती?","relevant_kids":[584],"crop":"Marigold","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-2013:te","base":"kcc_en-2013","set":"kcc_mt","lang":"te","query":"చెరకు నాటడానికి ఉపయోగించే పదార్థాలకు సంబంధించిన సమాచారం?","relevant_kids":[584],"crop":"Marigold","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-1480:en","base":"kcc_en-1480","set":"kcc_mt","lang":"en","query":"Insect in potato","relevant_kids":[381,1496,1609,2018,2038,2319,2498],"crop":"Potato","qtype":"Plant Protection"}
+{"qid":"kcc_en-1480:hi","base":"kcc_en-1480","set":"kcc_mt","lang":"hi","query":"आलू में कीट","relevant_kids":[381,1496,1609,2018,2038,2319,2498],"crop":"Potato","qtype":"Plant Protection"}
+{"qid":"kcc_en-1480:mr","base":"kcc_en-1480","set":"kcc_mt","lang":"mr","query":"बटाट्यातील कीटक","relevant_kids":[381,1496,1609,2018,2038,2319,2498],"crop":"Potato","qtype":"Plant Protection"}
+{"qid":"kcc_en-1480:te","base":"kcc_en-1480","set":"kcc_mt","lang":"te","query":"బంగాళాదుంపలలో కీటకాలు","relevant_kids":[381,1496,1609,2018,2038,2319,2498],"crop":"Potato","qtype":"Plant Protection"}
+{"qid":"kcc_en-2699:en","base":"kcc_en-2699","set":"kcc_mt","lang":"en","query":"training for mushroom and strawberry production","relevant_kids":[360,367,495,8435],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2699:hi","base":"kcc_en-2699","set":"kcc_mt","lang":"hi","query":"मशरूम और स्ट्रॉबेरी उत्पादन के लिए प्रशिक्षण","relevant_kids":[360,367,495,8435],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2699:mr","base":"kcc_en-2699","set":"kcc_mt","lang":"mr","query":"मशरूम आणि स्ट्रॉबेरी उत्पादनासाठी प्रशिक्षण","relevant_kids":[360,367,495,8435],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2699:te","base":"kcc_en-2699","set":"kcc_mt","lang":"te","query":"పుట్టగొడుగులు మరియు స్ట్రాబెర్రీ ఉత్పత్తికి శిక్షణ","relevant_kids":[360,367,495,8435],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2498:en","base":"kcc_en-2498","set":"kcc_mt","lang":"en","query":"Information about stem rotting problem in Cauliflower...?","relevant_kids":[198,2325,8510],"crop":"Cauliflower","qtype":"Plant Protection"}
+{"qid":"kcc_en-2498:hi","base":"kcc_en-2498","set":"kcc_mt","lang":"hi","query":"फूलगोभी में तना सड़ने की समस्या के बारे में जानकारी...?","relevant_kids":[198,2325,8510],"crop":"Cauliflower","qtype":"Plant Protection"}
+{"qid":"kcc_en-2498:mr","base":"kcc_en-2498","set":"kcc_mt","lang":"mr","query":"फुलकोबीतील खोड सडण्यासंबंधीची माहिती...?","relevant_kids":[198,2325,8510],"crop":"Cauliflower","qtype":"Plant Protection"}
+{"qid":"kcc_en-2498:te","base":"kcc_en-2498","set":"kcc_mt","lang":"te","query":"కాలీఫ్లవర్లో కాండం కుళ్ళిపోయే సమస్య గురించి సమాచారం...?","relevant_kids":[198,2325,8510],"crop":"Cauliflower","qtype":"Plant Protection"}
+{"qid":"kcc_en-1423:en","base":"kcc_en-1423","set":"kcc_mt","lang":"en","query":"Information regarding improved growth in LONG MELON?","relevant_kids":[45,269,2650,3767,8500],"crop":"Long Melon","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-1423:hi","base":"kcc_en-1423","set":"kcc_mt","lang":"hi","query":"लंबे समय तक मेलन में बेहतर विकास के बारे में जानकारी?","relevant_kids":[45,269,2650,3767,8500],"crop":"Long Melon","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-1423:mr","base":"kcc_en-1423","set":"kcc_mt","lang":"mr","query":"दीर्घकाळ चाललेल्या खरबूजातील वाढीबाबतची माहिती?","relevant_kids":[45,269,2650,3767,8500],"crop":"Long Melon","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-1423:te","base":"kcc_en-1423","set":"kcc_mt","lang":"te","query":"సుదీర్ఘ కాలంలో మెరుగైన వృద్ధికి సంబంధించిన సమాచారం?","relevant_kids":[45,269,2650,3767,8500],"crop":"Long Melon","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-907:en","base":"kcc_en-907","set":"kcc_mt","lang":"en","query":"Farmer asked about fencing scheme ( i khedut  )","relevant_kids":[3,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-907:hi","base":"kcc_en-907","set":"kcc_mt","lang":"hi","query":"किसान ने बाड़ लगाने की योजना के बारे में पूछा (i खेडुत)","relevant_kids":[3,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-907:mr","base":"kcc_en-907","set":"kcc_mt","lang":"mr","query":"शेतकऱ्याला कुंपण योजनेबद्दल विचारले (i खेडूत)","relevant_kids":[3,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-907:te","base":"kcc_en-907","set":"kcc_mt","lang":"te","query":"ఫెన్సింగ్ పథకం (ఐ ఖేదుత్) గురించి అడిగిన రైతు","relevant_kids":[3,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-677:en","base":"kcc_en-677","set":"kcc_mt","lang":"en","query":"Asking about Crop insurance claim information (for paddy)","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Paddy (Dhan)","qtype":"Crop Insurance"}
+{"qid":"kcc_en-677:hi","base":"kcc_en-677","set":"kcc_mt","lang":"hi","query":"फसल बीमा दावे की जानकारी के बारे में पूछना (धान के लिए)","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Paddy (Dhan)","qtype":"Crop Insurance"}
+{"qid":"kcc_en-677:mr","base":"kcc_en-677","set":"kcc_mt","lang":"mr","query":"पीक विमा दाव्याची माहिती विचारणे (भातासाठी)","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Paddy (Dhan)","qtype":"Crop Insurance"}
+{"qid":"kcc_en-677:te","base":"kcc_en-677","set":"kcc_mt","lang":"te","query":"పంట బీమా క్లెయిమ్ సమాచారం గురించి అడగడం (వరి కోసం)","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Paddy (Dhan)","qtype":"Crop Insurance"}
+{"qid":"kcc_en-38:en","base":"kcc_en-38","set":"kcc_mt","lang":"en","query":"Asking about  Agricultural schemes subsidy details","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-38:hi","base":"kcc_en-38","set":"kcc_mt","lang":"hi","query":"कृषि योजनाओं के बारे में पूछने पर सब्सिडी का विवरण","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-38:mr","base":"kcc_en-38","set":"kcc_mt","lang":"mr","query":"कृषी योजनांच्या अनुदानाचा तपशील विचारणे","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-38:te","base":"kcc_en-38","set":"kcc_mt","lang":"te","query":"వ్యవసాయ పథకాల సబ్సిడీ వివరాల గురించి అడగడం","relevant_kids":[0,23,27,5414,8790,9432],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2120:en","base":"kcc_en-2120","set":"kcc_mt","lang":"en","query":"PRADHAN MANTRI SAMMAN NIDHI YOJNA RELATED QUERY","relevant_kids":[0,1],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2120:hi","base":"kcc_en-2120","set":"kcc_mt","lang":"hi","query":"प्रधान मंत्री सम्मान निधि योगना संबंधित प्रश्न","relevant_kids":[0,1],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2120:mr","base":"kcc_en-2120","set":"kcc_mt","lang":"mr","query":"प्रधान मंत्री सन्मान निधी योगना संबंधित प्रश्न","relevant_kids":[0,1],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-2120:te","base":"kcc_en-2120","set":"kcc_mt","lang":"te","query":"ప్రధాన్ మంత్రి సమ్మాన్ నిధి యోజన సంబంధిత ప్రశ్న","relevant_kids":[0,1],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-654:en","base":"kcc_en-654","set":"kcc_mt","lang":"en","query":"Corm weevil MANAGEMENT","relevant_kids":[381],"crop":"Banana","qtype":"Plant Protection"}
+{"qid":"kcc_en-654:hi","base":"kcc_en-654","set":"kcc_mt","lang":"hi","query":"कृमि घुन प्रबंधन","relevant_kids":[381],"crop":"Banana","qtype":"Plant Protection"}
+{"qid":"kcc_en-654:mr","base":"kcc_en-654","set":"kcc_mt","lang":"mr","query":"कॉर्म वीविल व्यवस्थापन","relevant_kids":[381],"crop":"Banana","qtype":"Plant Protection"}
+{"qid":"kcc_en-654:te","base":"kcc_en-654","set":"kcc_mt","lang":"te","query":"కార్మ్ వీవిల్ మేనేజ్మెంట్","relevant_kids":[381],"crop":"Banana","qtype":"Plant Protection"}
+{"qid":"kcc_en-842:en","base":"kcc_en-842","set":"kcc_mt","lang":"en","query":"TELL EM ABOUT GROUNDNUT CULTIVATION","relevant_kids":[2072],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-842:hi","base":"kcc_en-842","set":"kcc_mt","lang":"hi","query":"ग्राउंडनट कल्टीवेशन के बारे में उन्हें बताएं","relevant_kids":[2072],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-842:mr","base":"kcc_en-842","set":"kcc_mt","lang":"mr","query":"ग्राउंडनट संवर्धनाबद्दल त्यांना सांगा","relevant_kids":[2072],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-842:te","base":"kcc_en-842","set":"kcc_mt","lang":"te","query":"గ్రౌండ్ నట్ కల్టివేషన్ గురించి వారికి చెప్పండి","relevant_kids":[2072],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Cultural Practices"}
+{"qid":"kcc_en-1939:en","base":"kcc_en-1939","set":"kcc_mt","lang":"en","query":"PALLA PROBLEM IN BEAN","relevant_kids":[776],"crop":"Faba Bean (Horse Bean\/windsor Bean)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1939:hi","base":"kcc_en-1939","set":"kcc_mt","lang":"hi","query":"बीएन में पल्ला समस्या","relevant_kids":[776],"crop":"Faba Bean (Horse Bean\/windsor Bean)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1939:mr","base":"kcc_en-1939","set":"kcc_mt","lang":"mr","query":"बीनमधील पल्ला समस्या","relevant_kids":[776],"crop":"Faba Bean (Horse Bean\/windsor Bean)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1939:te","base":"kcc_en-1939","set":"kcc_mt","lang":"te","query":"బీన్ లో పల్లా సమస్య","relevant_kids":[776],"crop":"Faba Bean (Horse Bean\/windsor Bean)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1827:en","base":"kcc_en-1827","set":"kcc_mt","lang":"en","query":"number of animal husbandry and fishery","relevant_kids":[0,3,11,12,14,40,626,1027,2872],"crop":"Bovine(Cow,Buffalo)","qtype":"Dairy Production"}
+{"qid":"kcc_en-1827:hi","base":"kcc_en-1827","set":"kcc_mt","lang":"hi","query":"पशुपालन और मत्स्य पालन की संख्या","relevant_kids":[0,3,11,12,14,40,626,1027,2872],"crop":"Bovine(Cow,Buffalo)","qtype":"Dairy Production"}
+{"qid":"kcc_en-1827:mr","base":"kcc_en-1827","set":"kcc_mt","lang":"mr","query":"पशुसंवर्धन आणि मत्स्यपालनाची संख्या","relevant_kids":[0,3,11,12,14,40,626,1027,2872],"crop":"Bovine(Cow,Buffalo)","qtype":"Dairy Production"}
+{"qid":"kcc_en-1827:te","base":"kcc_en-1827","set":"kcc_mt","lang":"te","query":"పశుసంవర్ధక మరియు చేపల పెంపకం సంఖ్య","relevant_kids":[0,3,11,12,14,40,626,1027,2872],"crop":"Bovine(Cow,Buffalo)","qtype":"Dairy Production"}
+{"qid":"kcc_en-2857:en","base":"kcc_en-2857","set":"kcc_mt","lang":"en","query":"TELL ME WEED CONTROL IN BAR SEEM ?","relevant_kids":[11,62,156,335,603,899,910,2095,2723,2736,3209,3475,4932,6870,9614],"crop":"Barseem","qtype":"Weed Management"}
+{"qid":"kcc_en-2857:hi","base":"kcc_en-2857","set":"kcc_mt","lang":"hi","query":"मुझे बार सी. ई. एम. में खरपतवार नियंत्रण के बारे में बताएँ?","relevant_kids":[11,62,156,335,603,899,910,2095,2723,2736,3209,3475,4932,6870,9614],"crop":"Barseem","qtype":"Weed Management"}
+{"qid":"kcc_en-2857:mr","base":"kcc_en-2857","set":"kcc_mt","lang":"mr","query":"मला बारमधील तण नियंत्रण सांगा?","relevant_kids":[11,62,156,335,603,899,910,2095,2723,2736,3209,3475,4932,6870,9614],"crop":"Barseem","qtype":"Weed Management"}
+{"qid":"kcc_en-2857:te","base":"kcc_en-2857","set":"kcc_mt","lang":"te","query":"బార్ సీమ్లో వెడ్ కంట్రోల్ గురించి నాకు చెప్పండి?","relevant_kids":[11,62,156,335,603,899,910,2095,2723,2736,3209,3475,4932,6870,9614],"crop":"Barseem","qtype":"Weed Management"}
+{"qid":"kcc_en-2530:en","base":"kcc_en-2530","set":"kcc_mt","lang":"en","query":"SUCKING EST MANAGEMENT IN PADDY","relevant_kids":[186,249,679,680,746,787,1646,3864,6119,6807],"crop":"Paddy (Dhan)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2530:hi","base":"kcc_en-2530","set":"kcc_mt","lang":"hi","query":"पी. ए. डी. डी. में चूसने का प्रबंधन","relevant_kids":[186,249,679,680,746,787,1646,3864,6119,6807],"crop":"Paddy (Dhan)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2530:mr","base":"kcc_en-2530","set":"kcc_mt","lang":"mr","query":"पी. ए. डी. डी. मध्ये शोषक ए. एस. टी. व्यवस्थापन","relevant_kids":[186,249,679,680,746,787,1646,3864,6119,6807],"crop":"Paddy (Dhan)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2530:te","base":"kcc_en-2530","set":"kcc_mt","lang":"te","query":"PADDY లో ఉక్కిరిబిక్కిరి చేసే ఎస్ట్ మేనేజ్మెంట్","relevant_kids":[186,249,679,680,746,787,1646,3864,6119,6807],"crop":"Paddy (Dhan)","qtype":"Plant Protection"}
+{"qid":"kcc_en-879:en","base":"kcc_en-879","set":"kcc_mt","lang":"en","query":"-Farmer asked pradhanmantri kisan samman nidhi yojna  payment information","relevant_kids":[2,5,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-879:hi","base":"kcc_en-879","set":"kcc_mt","lang":"hi","query":"- किसान ने प्रधानमंत्री किसान सम्मान निधि योजना के भुगतान की जानकारी मांगी।","relevant_kids":[2,5,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-879:mr","base":"kcc_en-879","set":"kcc_mt","lang":"mr","query":"- शेतकऱ्याने प्रधान मंत्री किसान सन्मान निधी योजनेची देयक माहिती विचारली","relevant_kids":[2,5,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-879:te","base":"kcc_en-879","set":"kcc_mt","lang":"te","query":"- రైతు ప్రధాన్ మంత్రి కిసాన్ సమ్మాన్ నిధి యోజన చెల్లింపు సమాచారం అడిగాడు","relevant_kids":[2,5,29],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-48:en","base":"kcc_en-48","set":"kcc_mt","lang":"en","query":"Aloe vere details","relevant_kids":[0,3,5,17,116,208,4533,5735,8853],"crop":"Aloe Vera","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-48:hi","base":"kcc_en-48","set":"kcc_mt","lang":"hi","query":"एलो वेर का विवरण","relevant_kids":[0,3,5,17,116,208,4533,5735,8853],"crop":"Aloe Vera","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-48:mr","base":"kcc_en-48","set":"kcc_mt","lang":"mr","query":"कोरफडीचा तपशील","relevant_kids":[0,3,5,17,116,208,4533,5735,8853],"crop":"Aloe Vera","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-48:te","base":"kcc_en-48","set":"kcc_mt","lang":"te","query":"అలోవెరా వివరాలు","relevant_kids":[0,3,5,17,116,208,4533,5735,8853],"crop":"Aloe Vera","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-1889:en","base":"kcc_en-1889","set":"kcc_mt","lang":"en","query":"Farmer needs information regarding onion variety for kharif ?","relevant_kids":[1454],"crop":"Onion","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-1889:hi","base":"kcc_en-1889","set":"kcc_mt","lang":"hi","query":"किसान को खरिफ के लिए प्याज की किस्म के बारे में जानकारी चाहिए?","relevant_kids":[1454],"crop":"Onion","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-1889:mr","base":"kcc_en-1889","set":"kcc_mt","lang":"mr","query":"खरीप हंगामासाठी शेतकऱ्यांना कांद्याच्या जातीबाबत माहिती हवी आहे का?","relevant_kids":[1454],"crop":"Onion","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-1889:te","base":"kcc_en-1889","set":"kcc_mt","lang":"te","query":"ఖరీఫ్ కోసం ఉల్లి రకానికి సంబంధించి రైతులకు సమాచారం కావాలా?","relevant_kids":[1454],"crop":"Onion","qtype":"Seeds and Planting Material"}
+{"qid":"kcc_en-1487:en","base":"kcc_en-1487","set":"kcc_mt","lang":"en","query":"ASKING ABOUT THE INSECT PROBLEM OF INDIAN BEAN","relevant_kids":[1609],"crop":"Indian Bean (Vegetable)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1487:hi","base":"kcc_en-1487","set":"kcc_mt","lang":"hi","query":"भारतीय बीन की असंबद्ध समस्या के बारे में पूछना","relevant_kids":[1609],"crop":"Indian Bean (Vegetable)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1487:mr","base":"kcc_en-1487","set":"kcc_mt","lang":"mr","query":"भारतीय बीनच्या गुंतागुंतीच्या समस्येबद्दल विचारणे","relevant_kids":[1609],"crop":"Indian Bean (Vegetable)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1487:te","base":"kcc_en-1487","set":"kcc_mt","lang":"te","query":"భారతీయ బీన్ యొక్క అసంబద్ధ సమస్య గురించి అడగడం","relevant_kids":[1609],"crop":"Indian Bean (Vegetable)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2286:en","base":"kcc_en-2286","set":"kcc_mt","lang":"en","query":"Asking about Rust control management in Groundnut","relevant_kids":[87,4152],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2286:hi","base":"kcc_en-2286","set":"kcc_mt","lang":"hi","query":"मूंगफली में जंग नियंत्रण प्रबंधन के बारे में पूछना","relevant_kids":[87,4152],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2286:mr","base":"kcc_en-2286","set":"kcc_mt","lang":"mr","query":"भुईमूगातील गंज नियंत्रण व्यवस्थापनाबाबत विचारणा","relevant_kids":[87,4152],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2286:te","base":"kcc_en-2286","set":"kcc_mt","lang":"te","query":"వేరుశెనగలో తుప్పు నియంత్రణ నిర్వహణ గురించి అడగడం","relevant_kids":[87,4152],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Plant Protection"}
+{"qid":"kcc_en-876:en","base":"kcc_en-876","set":"kcc_mt","lang":"en","query":"FARMER ABOUT INCEST CONTROL IN MUSTARD ?","relevant_kids":[339],"crop":"Mustard","qtype":"Plant Protection"}
+{"qid":"kcc_en-876:hi","base":"kcc_en-876","set":"kcc_mt","lang":"hi","query":"किसान को अनिवार्य रूप से अपने ऊपर नियंत्रण रखने की आवश्यकता है?","relevant_kids":[339],"crop":"Mustard","qtype":"Plant Protection"}
+{"qid":"kcc_en-876:mr","base":"kcc_en-876","set":"kcc_mt","lang":"mr","query":"शेतकऱ्याचे आधीपासूनचे नियंत्रण घेणे आवश्यक आहे का?","relevant_kids":[339],"crop":"Mustard","qtype":"Plant Protection"}
+{"qid":"kcc_en-876:te","base":"kcc_en-876","set":"kcc_mt","lang":"te","query":"ఇన్సెస్ట్ కంట్రోల్ గురించి రైతు తప్పక తెలుసుకోవాలి?","relevant_kids":[339],"crop":"Mustard","qtype":"Plant Protection"}
+{"qid":"kcc_en-1124:en","base":"kcc_en-1124","set":"kcc_mt","lang":"en","query":"To know about fruit setting of kinnow contact Dr. Jaswinder Singh-99158-33793","relevant_kids":[216,2724,3133],"crop":"Citrus","qtype":"Plant Protection"}
+{"qid":"kcc_en-1124:hi","base":"kcc_en-1124","set":"kcc_mt","lang":"hi","query":"किन्नू के फलों की सेटिंग के बारे में जानने के लिए डॉ. जसविंदर सिंह से संपर्क करें-99158-33793","relevant_kids":[216,2724,3133],"crop":"Citrus","qtype":"Plant Protection"}
+{"qid":"kcc_en-1124:mr","base":"kcc_en-1124","set":"kcc_mt","lang":"mr","query":"किन्नूच्या फळांच्या मांडणीबद्दल जाणून घेण्यासाठी डॉ. जसविंदर सिंग यांच्याशी संपर्क साधा-99158-33793","relevant_kids":[216,2724,3133],"crop":"Citrus","qtype":"Plant Protection"}
+{"qid":"kcc_en-1124:te","base":"kcc_en-1124","set":"kcc_mt","lang":"te","query":"కిన్నో పండ్ల అమరిక గురించి తెలుసుకోవడానికి డాక్టర్ జస్వీందర్ సింగ్ను సంప్రదించండి-99158-33793","relevant_kids":[216,2724,3133],"crop":"Citrus","qtype":"Plant Protection"}
+{"qid":"kcc_en-1033:en","base":"kcc_en-1033","set":"kcc_mt","lang":"en","query":"Ask about flowering problem in drum stick crop","relevant_kids":[1353,1674,2748],"crop":"Drum Stick","qtype":"Plant Protection"}
+{"qid":"kcc_en-1033:hi","base":"kcc_en-1033","set":"kcc_mt","lang":"hi","query":"ड्रम स्टिक फसल में फूलों की समस्या के बारे में पूछें","relevant_kids":[1353,1674,2748],"crop":"Drum Stick","qtype":"Plant Protection"}
+{"qid":"kcc_en-1033:mr","base":"kcc_en-1033","set":"kcc_mt","lang":"mr","query":"ड्रम स्टिकच्या पिकातील फुलांच्या समस्येबद्दल विचारा","relevant_kids":[1353,1674,2748],"crop":"Drum Stick","qtype":"Plant Protection"}
+{"qid":"kcc_en-1033:te","base":"kcc_en-1033","set":"kcc_mt","lang":"te","query":"డ్రమ్ స్టిక్ పంటలో పుష్పించే సమస్య గురించి అడగండి","relevant_kids":[1353,1674,2748],"crop":"Drum Stick","qtype":"Plant Protection"}
+{"qid":"kcc_en-2219:en","base":"kcc_en-2219","set":"kcc_mt","lang":"en","query":"red gram mite management","relevant_kids":[53,62,569,679,2405],"crop":"Pigeon pea (red gram\/arhar\/tur)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2219:hi","base":"kcc_en-2219","set":"kcc_mt","lang":"hi","query":"लाल चना माइट प्रबंधन","relevant_kids":[53,62,569,679,2405],"crop":"Pigeon pea (red gram\/arhar\/tur)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2219:mr","base":"kcc_en-2219","set":"kcc_mt","lang":"mr","query":"लाल चण्याच्या माइटचे व्यवस्थापन","relevant_kids":[53,62,569,679,2405],"crop":"Pigeon pea (red gram\/arhar\/tur)","qtype":"Plant Protection"}
+{"qid":"kcc_en-2219:te","base":"kcc_en-2219","set":"kcc_mt","lang":"te","query":"ఎర్ర సెనగ పురుగు నిర్వహణ","relevant_kids":[53,62,569,679,2405],"crop":"Pigeon pea (red gram\/arhar\/tur)","qtype":"Plant Protection"}
+{"qid":"kcc_en-1268:en","base":"kcc_en-1268","set":"kcc_mt","lang":"en","query":"TELL ME HELPLINE NUMBER OF  AGRICULTURE INSURANCE COMPANY ?","relevant_kids":[1099],"crop":"Others","qtype":"Crop Insurance"}
+{"qid":"kcc_en-1268:hi","base":"kcc_en-1268","set":"kcc_mt","lang":"hi","query":"मुझे कृषि बीमा कंपनी की सहायता संख्या बताएँ?","relevant_kids":[1099],"crop":"Others","qtype":"Crop Insurance"}
+{"qid":"kcc_en-1268:mr","base":"kcc_en-1268","set":"kcc_mt","lang":"mr","query":"मला कृषी विमा कंपनीची हेल्पलाईन संख्या सांगा?","relevant_kids":[1099],"crop":"Others","qtype":"Crop Insurance"}
+{"qid":"kcc_en-1268:te","base":"kcc_en-1268","set":"kcc_mt","lang":"te","query":"వ్యవసాయ బీమా కంపెనీ హెల్ప్లైన్ సంఖ్య నాకు చెప్పండి?","relevant_kids":[1099],"crop":"Others","qtype":"Crop Insurance"}
+{"qid":"kcc_en-1036:en","base":"kcc_en-1036","set":"kcc_mt","lang":"en","query":"QUERY ABOUT FLOWET DROPPING OF BRINJAL","relevant_kids":[148,151,225,434,527,638,731,752,756,761,790,829,1219,1533,1890,2005,3814,5581,7260],"crop":"Brinjal","qtype":"Plant Protection"}
+{"qid":"kcc_en-1036:hi","base":"kcc_en-1036","set":"kcc_mt","lang":"hi","query":"बंजल के नीचे गिरने के बारे में सवाल","relevant_kids":[148,151,225,434,527,638,731,752,756,761,790,829,1219,1533,1890,2005,3814,5581,7260],"crop":"Brinjal","qtype":"Plant Protection"}
+{"qid":"kcc_en-1036:mr","base":"kcc_en-1036","set":"kcc_mt","lang":"mr","query":"ब्रिन्जलच्या फ्लोवेट ड्रॉपिंगबद्दल प्रश्न","relevant_kids":[148,151,225,434,527,638,731,752,756,761,790,829,1219,1533,1890,2005,3814,5581,7260],"crop":"Brinjal","qtype":"Plant Protection"}
+{"qid":"kcc_en-1036:te","base":"kcc_en-1036","set":"kcc_mt","lang":"te","query":"బ్రిన్జల్ యొక్క ఫ్లోవేట్ డ్రాపింగ్ గురించి ప్రశ్న","relevant_kids":[148,151,225,434,527,638,731,752,756,761,790,829,1219,1533,1890,2005,3814,5581,7260],"crop":"Brinjal","qtype":"Plant Protection"}
+{"qid":"kcc_en-1563:en","base":"kcc_en-1563","set":"kcc_mt","lang":"en","query":"KISAN CREDIT CARD RECOMMENDED SCHEMES RECOMMENDED","relevant_kids":[5],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1563:hi","base":"kcc_en-1563","set":"kcc_mt","lang":"hi","query":"किसान क्रेडिट कार्ड की सिफारिश की गई योजनाएं","relevant_kids":[5],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1563:mr","base":"kcc_en-1563","set":"kcc_mt","lang":"mr","query":"किसान क्रेडिट कार्डच्या शिफारस केलेल्या योजनांची शिफारस करण्यात आली","relevant_kids":[5],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1563:te","base":"kcc_en-1563","set":"kcc_mt","lang":"te","query":"కిసాన్ క్రెడిట్ కార్డు సిఫార్సు చేసిన పథకాలు సిఫార్సు చేయబడ్డాయి","relevant_kids":[5],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_en-1238:en","base":"kcc_en-1238","set":"kcc_mt","lang":"en","query":"Ask about growth problem in in pea nut","relevant_kids":[513,803,977,1083,1406,1525,2031,2056,3017,3734],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-1238:hi","base":"kcc_en-1238","set":"kcc_mt","lang":"hi","query":"मटर में वृद्धि की समस्या के बारे में पूछें","relevant_kids":[513,803,977,1083,1406,1525,2031,2056,3017,3734],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-1238:mr","base":"kcc_en-1238","set":"kcc_mt","lang":"mr","query":"वाटाण्याच्या वाढीच्या समस्येबद्दल विचारा","relevant_kids":[513,803,977,1083,1406,1525,2031,2056,3017,3734],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-1238:te","base":"kcc_en-1238","set":"kcc_mt","lang":"te","query":"బఠానీలో పెరుగుదల సమస్య గురించి అడగండి","relevant_kids":[513,803,977,1083,1406,1525,2031,2056,3017,3734],"crop":"Groundnut (pea nut\/mung phalli)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-123:en","base":"kcc_en-123","set":"kcc_mt","lang":"en","query":"ASKING FERTILIZER SPRAY ON GRAM ?","relevant_kids":[509],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-123:hi","base":"kcc_en-123","set":"kcc_mt","lang":"hi","query":"ग्राम पर फर्टिलिज़र से प्रार्थना करना?","relevant_kids":[509],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-123:mr","base":"kcc_en-123","set":"kcc_mt","lang":"mr","query":"ग्रॅमवर फर्टिलिझरची प्रार्थना विचारत आहात?","relevant_kids":[509],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-123:te","base":"kcc_en-123","set":"kcc_mt","lang":"te","query":"గ్రామ్లో ఫెర్టిలైజర్ ప్రార్థన అడుగుతున్నారా?","relevant_kids":[509],"crop":"Bengal Gram (Gram\/Chick Pea\/Kabuli\/Chana)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_en-2715:en","base":"kcc_en-2715","set":"kcc_mt","lang":"en","query":"Asking about tuberose growth regulator information","relevant_kids":[162],"crop":"Tuberose","qtype":"Nutrient Management"}
+{"qid":"kcc_en-2715:hi","base":"kcc_en-2715","set":"kcc_mt","lang":"hi","query":"ट्यूबरोज वृद्धि नियामक जानकारी के बारे में पूछना","relevant_kids":[162],"crop":"Tuberose","qtype":"Nutrient Management"}
+{"qid":"kcc_en-2715:mr","base":"kcc_en-2715","set":"kcc_mt","lang":"mr","query":"क्षयरोगाच्या वाढीच्या नियामक माहितीबद्दल विचारणे","relevant_kids":[162],"crop":"Tuberose","qtype":"Nutrient Management"}
+{"qid":"kcc_en-2715:te","base":"kcc_en-2715","set":"kcc_mt","lang":"te","query":"క్షయ పెరుగుదల నియంత్రకం సమాచారం గురించి అడగడం","relevant_kids":[162],"crop":"Tuberose","qtype":"Nutrient Management"}
+{"qid":"kcc_en-880:en","base":"kcc_en-880","set":"kcc_mt","lang":"en","query":"Asked about farmer id card application information","relevant_kids":[0,23,36,64],"crop":"Others","qtype":"Training and Exposure Visits"}
+{"qid":"kcc_en-880:hi","base":"kcc_en-880","set":"kcc_mt","lang":"hi","query":"किसान पहचान पत्र आवेदन की जानकारी के बारे में पूछा गया","relevant_kids":[0,23,36,64],"crop":"Others","qtype":"Training and Exposure Visits"}
+{"qid":"kcc_en-880:mr","base":"kcc_en-880","set":"kcc_mt","lang":"mr","query":"शेतकरी ओळखपत्र अर्जाच्या माहितीबद्दल विचारले","relevant_kids":[0,23,36,64],"crop":"Others","qtype":"Training and Exposure Visits"}
+{"qid":"kcc_en-880:te","base":"kcc_en-880","set":"kcc_mt","lang":"te","query":"రైతు గుర్తింపు కార్డు దరఖాస్తు సమాచారం గురించి అడిగారు","relevant_kids":[0,23,36,64],"crop":"Others","qtype":"Training and Exposure Visits"}
+{"qid":"stt_hi_0","base":"stt_hi_0","set":"stt","lang":"hi","query":"गाय कितने दिन पर बच्चा देती है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_0:en","base":"stt_hi_0","set":"stt_en","lang":"en","query":"On how many days does the cow give birth to a child?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_1","base":"stt_hi_1","set":"stt","lang":"hi","query":"पंद्रह दिसंबर के बाद कौन सा गेहूं लगाएं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_1:en","base":"stt_hi_1","set":"stt_en","lang":"en","query":"Which wheat to plant after 15th December?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_2","base":"stt_hi_2","set":"stt","lang":"hi","query":"गेहूं किस से किस दिन तक कितने दिनों तक होते हैं ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_2:en","base":"stt_hi_2","set":"stt_en","lang":"en","query":"How many days does wheat last from what to what day?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_3","base":"stt_hi_3","set":"stt","lang":"hi","query":"चना का पौधा खेतों में सूख रहा है। इसका क्या उपाय है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_3:en","base":"stt_hi_3","set":"stt_en","lang":"en","query":"The chickpea plant is withering in the fields. What is the remedy?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_4","base":"stt_hi_4","set":"stt","lang":"hi","query":"पपीता का फूल झड़ रहा है।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_4:en","base":"stt_hi_4","set":"stt_en","lang":"en","query":"The flowering time of papaya has been\\ u093C.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_5","base":"stt_hi_5","set":"stt","lang":"hi","query":"सरसो पे पाला गिर रहा है, इसको कैसे रोके?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_5:en","base":"stt_hi_5","set":"stt_en","lang":"en","query":"The frost is falling on the mustard, how to stop it?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_6","base":"stt_hi_6","set":"stt","lang":"hi","query":"गाय का दूध कम करता है उसको चारा का नाम बताएं।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_6:en","base":"stt_hi_6","set":"stt_en","lang":"en","query":"Reduces cow's milk, tell her the name of the feed.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_7","base":"stt_hi_7","set":"stt","lang":"hi","query":"बैगन का पत्ता पीला हो रहा है।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_7:en","base":"stt_hi_7","set":"stt_en","lang":"en","query":"The brinjal leaf is turning yellow.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_8","base":"stt_hi_8","set":"stt","lang":"hi","query":"राइ का पौधा बढ़ नहीं रहा है, क्या करें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_8:en","base":"stt_hi_8","set":"stt_en","lang":"en","query":"The rye plant is not growing, what to do?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_9","base":"stt_hi_9","set":"stt","lang":"hi","query":"बकरी को दूध क्यों हो क्यों नहीं होता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_9:en","base":"stt_hi_9","set":"stt_en","lang":"en","query":"Why don't goats have milk?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_10","base":"stt_hi_10","set":"stt","lang":"hi","query":"फसल अवशेष जलाने से मिट्टी पर क्या प्रभाव पड़ता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_10:en","base":"stt_hi_10","set":"stt_en","lang":"en","query":"What is the effect of crop residue burning on the soil?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_11","base":"stt_hi_11","set":"stt","lang":"hi","query":"धान का पौधा किस मिट्टी में ज्यादा उपज होगा उसके बारे में बताएं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_11:en","base":"stt_hi_11","set":"stt_en","lang":"en","query":"Tell us about the soil in which the rice plant will be more productive?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_12","base":"stt_hi_12","set":"stt","lang":"hi","query":"नींबू का पौधा किकुड़ापन हो जा रहा है , सूख जा रहा है। उसका क्या उपाय है बचाने का?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_12:en","base":"stt_hi_12","set":"stt_en","lang":"en","query":"The lemon plant Kikud\\ u093C is wilting, drying up. What is the way to save it?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_13","base":"stt_hi_13","set":"stt","lang":"hi","query":"मूली कितना से कितना दिन में कबरने लगता है ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_13:en","base":"stt_hi_13","set":"stt_en","lang":"en","query":"In how many days does the radish start rotting?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_14","base":"stt_hi_14","set":"stt","lang":"hi","query":"आलू की खेती के बारे में बताइए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_14:en","base":"stt_hi_14","set":"stt_en","lang":"en","query":"Tell us about potato farming?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_15","base":"stt_hi_15","set":"stt","lang":"hi","query":"जीवामृत कैसे उपयोग किया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_15:en","base":"stt_hi_15","set":"stt_en","lang":"en","query":"How is Jeevamrutha used?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_16","base":"stt_hi_16","set":"stt","lang":"hi","query":"राई में मधुमक्खी हो गया है। कौन सा दवा लगेगा?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_16:en","base":"stt_hi_16","set":"stt_en","lang":"en","query":"There is a bee in the mustard. Which medicine will do?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_17","base":"stt_hi_17","set":"stt","lang":"hi","query":"आलू के कौन से वैरायटी में पाला नहीं लगता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_17:en","base":"stt_hi_17","set":"stt_en","lang":"en","query":"Which potato varieties do not cause frost?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_18","base":"stt_hi_18","set":"stt","lang":"hi","query":"पोषण बगीचा कब लगाया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_18:en","base":"stt_hi_18","set":"stt_en","lang":"en","query":"When is a nutrition garden planted?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_19","base":"stt_hi_19","set":"stt","lang":"hi","query":"गेंहू में देने वाला खाद।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_19:en","base":"stt_hi_19","set":"stt_en","lang":"en","query":"Fertilizer given to wheat.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_20","base":"stt_hi_20","set":"stt","lang":"hi","query":"ओयस्टर मशरूम कैसे लगता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_20:en","base":"stt_hi_20","set":"stt_en","lang":"en","query":"What does an oyster mushroom look like?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_21","base":"stt_hi_21","set":"stt","lang":"hi","query":"टमाटर में कीड़ा लगा कौन सा दवा दें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_21:en","base":"stt_hi_21","set":"stt_en","lang":"en","query":"Which medicine to give to a worm in a tomato?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_22","base":"stt_hi_22","set":"stt","lang":"hi","query":"गेहूं में पीलापन हो गिया है।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_22:en","base":"stt_hi_22","set":"stt_en","lang":"en","query":"Yellowing has occurred in wheat.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_23","base":"stt_hi_23","set":"stt","lang":"hi","query":"गेंहू में देने वाला खाद्य।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_23:en","base":"stt_hi_23","set":"stt_en","lang":"en","query":"Food given in wheat.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_24","base":"stt_hi_24","set":"stt","lang":"hi","query":"आलू में पाला कैसे मारता है पाला ? गेहूं के रुपाई कब से करना होता हैं ? गेहूं के रुपाई।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_24:en","base":"stt_hi_24","set":"stt_en","lang":"en","query":"How does the spinach kill the potato? When does the wheat rupai have to be done? Wheat rupai.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_25","base":"stt_hi_25","set":"stt","lang":"hi","query":"गाजर की रोपाई करते समय कौन सा खाद डाले ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_25:en","base":"stt_hi_25","set":"stt_en","lang":"en","query":"What fertilizer to put when planting carrots?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_26","base":"stt_hi_26","set":"stt","lang":"hi","query":"गेहूं की फसल में लगने वाले दवा बताइए।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_26:en","base":"stt_hi_26","set":"stt_en","lang":"en","query":"Mention the medicines used in the wheat crop.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_27","base":"stt_hi_27","set":"stt","lang":"hi","query":"फर्स्ट पटवन के बाद कौन सा खाद्य दे गेंहू में ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_27:en","base":"stt_hi_27","set":"stt_en","lang":"en","query":"What food should be put in the wheat after the first harvest?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_28","base":"stt_hi_28","set":"stt","lang":"hi","query":"मछली की प्रजाति कितनी होती है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_28:en","base":"stt_hi_28","set":"stt_en","lang":"en","query":"How many species of fish are there?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_29","base":"stt_hi_29","set":"stt","lang":"hi","query":"झुलसा रोग का जैविक उपचार क्या है ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_29:en","base":"stt_hi_29","set":"stt_en","lang":"en","query":"What is the biological treatment for scabies?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_30","base":"stt_hi_30","set":"stt","lang":"hi","query":"गेंहू की खेती कैसे होना चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_30:en","base":"stt_hi_30","set":"stt_en","lang":"en","query":"How should wheat be cultivated?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_31","base":"stt_hi_31","set":"stt","lang":"hi","query":"बकरी की पालन कैसे करें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_31:en","base":"stt_hi_31","set":"stt_en","lang":"en","query":"How to raise a goat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_32","base":"stt_hi_32","set":"stt","lang":"hi","query":"दिसंबर महीना में आम के फसल अच्छा उपजाऊ करने के लिए उसपे क्या चीज का छिड़काव करना चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_32:en","base":"stt_hi_32","set":"stt_en","lang":"en","query":"What should be sprayed on the mango crop in the month of December to make it well-fertilized?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_33","base":"stt_hi_33","set":"stt","lang":"hi","query":"चरैला मैं कौन सा खाद देता करौली समय ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_33:en","base":"stt_hi_33","set":"stt_en","lang":"en","query":"What kind of food do I eat when I'm hungry?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_34","base":"stt_hi_34","set":"stt","lang":"hi","query":"सरसो में सिंचाई कितना बार किया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_34:en","base":"stt_hi_34","set":"stt_en","lang":"en","query":"How often is mustard irrigated?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_35","base":"stt_hi_35","set":"stt","lang":"hi","query":"गेहूं की खेती करने की तरीके?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_35:en","base":"stt_hi_35","set":"stt_en","lang":"en","query":"How to cultivate wheat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_36","base":"stt_hi_36","set":"stt","lang":"hi","query":"गेंहू गेंहू गेंहू गेहूं के फसल में कितने पर पानी देना चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_36:en","base":"stt_hi_36","set":"stt_en","lang":"en","query":"Wheat Wheat Wheat How much water should be given to the wheat crop?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_37","base":"stt_hi_37","set":"stt","lang":"hi","query":"सेव कौन से सीजन में पाया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_37:en","base":"stt_hi_37","set":"stt_en","lang":"en","query":"In which season is sev found?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_38","base":"stt_hi_38","set":"stt","lang":"hi","query":"गेहूं लगाने से पहले कौन सा खाद का उपयोग कर सकते हैं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_38:en","base":"stt_hi_38","set":"stt_en","lang":"en","query":"What fertilizer can you use before planting wheat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_39","base":"stt_hi_39","set":"stt","lang":"hi","query":"आम के पौधे की दूरी कितनी होनी चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_39:en","base":"stt_hi_39","set":"stt_en","lang":"en","query":"What should be the distance of the mango plant?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_40","base":"stt_hi_40","set":"stt","lang":"hi","query":"बैगन फुल दे रहा है फल नहीं दे रहा, उसका उपचार बताएं।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_40:en","base":"stt_hi_40","set":"stt_en","lang":"en","query":"Brinjal is flowering, not fruiting, suggest a remedy.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_41","base":"stt_hi_41","set":"stt","lang":"hi","query":"टमाटर में भाङ्गरी लग गया है उसमें क्या दवाई चलाना चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_41:en","base":"stt_hi_41","set":"stt_en","lang":"en","query":"What medicine should be administered to a tomato that has developed a rash?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_42","base":"stt_hi_42","set":"stt","lang":"hi","query":"मिट्टी को उर्वरकता कैसे बढाएं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_42:en","base":"stt_hi_42","set":"stt_en","lang":"en","query":"How to increase the fertility of the soil?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_43","base":"stt_hi_43","set":"stt","lang":"hi","query":"गेहूं में खाद कौन सा दे?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_43:en","base":"stt_hi_43","set":"stt_en","lang":"en","query":"Which fertilizer to give in wheat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_44","base":"stt_hi_44","set":"stt","lang":"hi","query":"गेहूं बुवाई करते समय कौन-कौन सा खाद का प्रयोग करें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_44:en","base":"stt_hi_44","set":"stt_en","lang":"en","query":"Which fertilizer should be used while sowing wheat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_45","base":"stt_hi_45","set":"stt","lang":"hi","query":"आलू की खेती में कौन सा दवाई अच्छा रहेगा ज्यादा फसल होने के लिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_45:en","base":"stt_hi_45","set":"stt_en","lang":"en","query":"Which medicine is good for potato cultivation?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_46","base":"stt_hi_46","set":"stt","lang":"hi","query":"मसूर की बुवाई कर सकते हैं अभी ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_46:en","base":"stt_hi_46","set":"stt_en","lang":"en","query":"Can you sow lentils now?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_47","base":"stt_hi_47","set":"stt","lang":"hi","query":"गेहूं से पत्ता पीलापन हो रहा है, उसका उपाय ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_47:en","base":"stt_hi_47","set":"stt_en","lang":"en","query":"Wheat is causing leaf yellowing, a remedy?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_48","base":"stt_hi_48","set":"stt","lang":"hi","query":"पाला मारने पर कौन सी दवाई का छिड़काव करें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_48:en","base":"stt_hi_48","set":"stt_en","lang":"en","query":"Which medicine should be sprayed when frostbite occurs?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_49","base":"stt_hi_49","set":"stt","lang":"hi","query":"धान की खेती कैसे होनी चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_49:en","base":"stt_hi_49","set":"stt_en","lang":"en","query":"How should rice be cultivated?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_50","base":"stt_hi_50","set":"stt","lang":"hi","query":"खैनी में यूरिया कय किलो का कट्ठा दे?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_50:en","base":"stt_hi_50","set":"stt_en","lang":"en","query":"How many kilograms of urea should be given in khaini?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_51","base":"stt_hi_51","set":"stt","lang":"hi","query":"मुर्गी की कितनी प्रजातियां होते हैं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_51:en","base":"stt_hi_51","set":"stt_en","lang":"en","query":"How many species of chickens are there?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_52","base":"stt_hi_52","set":"stt","lang":"hi","query":"धान में कितना दवा डालें कौन सा?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_52:en","base":"stt_hi_52","set":"stt_en","lang":"en","query":"Which medicine to put in rice?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_53","base":"stt_hi_53","set":"stt","lang":"hi","query":"पपीते की खेती में कीटों का रोकथाम के लिए क्या करें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_53:en","base":"stt_hi_53","set":"stt_en","lang":"en","query":"What to do to prevent pests in papaya cultivation?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_54","base":"stt_hi_54","set":"stt","lang":"hi","query":"गेहूं की खेती में कौन-कौन से रोग होते हैं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_54:en","base":"stt_hi_54","set":"stt_en","lang":"en","query":"What are the diseases that occur in wheat cultivation?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_55","base":"stt_hi_55","set":"stt","lang":"hi","query":"जैविक खेती कैसे किया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_55:en","base":"stt_hi_55","set":"stt_en","lang":"en","query":"How is organic farming done?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_56","base":"stt_hi_56","set":"stt","lang":"hi","query":"गेहूं का सबसे उत्तम बीज कौन सा है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_56:en","base":"stt_hi_56","set":"stt_en","lang":"en","query":"Which is the best wheat seed?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_57","base":"stt_hi_57","set":"stt","lang":"hi","query":"मुली में कौन सा खाद डाला जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_57:en","base":"stt_hi_57","set":"stt_en","lang":"en","query":"What fertilizer is put into the girl?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_58","base":"stt_hi_58","set":"stt","lang":"hi","query":"पांच कट्ठा गेहूं में जीवामृत खाद डालना है।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_58:en","base":"stt_hi_58","set":"stt_en","lang":"en","query":"Jeevamrutha compost is to be put in five kathas of wheat.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_59","base":"stt_hi_59","set":"stt","lang":"hi","query":"गाय को दूध बढ़ाने के लिए कौन सा चारा खिलाये ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_59:en","base":"stt_hi_59","set":"stt_en","lang":"en","query":"Which feed should be fed to the cow to increase milk?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_60","base":"stt_hi_60","set":"stt","lang":"hi","query":"बैगन में जड़ में रोग लगना, कौन सा दवा मिलेगा?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_60:en","base":"stt_hi_60","set":"stt_en","lang":"en","query":"In case of infection in brinjal root\\ u093C, which medicine will be available?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_61","base":"stt_hi_61","set":"stt","lang":"hi","query":"मक्के का बीज एक एकर में कितना डाला जाए? मक्के का बीज एक एकर में कितना डाला जाए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_61:en","base":"stt_hi_61","set":"stt_en","lang":"en","query":"How much maize seed should be put in an acre? How much maize seed should be put in an acre?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_62","base":"stt_hi_62","set":"stt","lang":"hi","query":"गेहूं बोने का सही समय क्या है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_62:en","base":"stt_hi_62","set":"stt_en","lang":"en","query":"What is the right time to sow wheat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_63","base":"stt_hi_63","set":"stt","lang":"hi","query":"गेहूं पीला पड़ रहा है, उसका दवा बताएं।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_63:en","base":"stt_hi_63","set":"stt_en","lang":"en","query":"Wheat has been yellowing\\ u093C, give its medicine.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_64","base":"stt_hi_64","set":"stt","lang":"hi","query":"टमाटर में कौन सा खाद डालें पटवन के लिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_64:en","base":"stt_hi_64","set":"stt_en","lang":"en","query":"Which fertilizer to add to tomatoes for potting?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_65","base":"stt_hi_65","set":"stt","lang":"hi","query":"बारह कट्ठा में कितना खाद पढ़ना चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_65:en","base":"stt_hi_65","set":"stt_en","lang":"en","query":"How much manure should be read in twelve bowls?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_66","base":"stt_hi_66","set":"stt","lang":"hi","query":"गेहूं के पौधा क्यों सूख जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_66:en","base":"stt_hi_66","set":"stt_en","lang":"en","query":"Why does the wheat plant wither?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_67","base":"stt_hi_67","set":"stt","lang":"hi","query":"बैगन में कौन सा दवा दे फसल बढ़ाने के लिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_67:en","base":"stt_hi_67","set":"stt_en","lang":"en","query":"Which medicine should be put in brinjal to increase the yield?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_68","base":"stt_hi_68","set":"stt","lang":"hi","query":"मक्का के पत्ता पीला क्यों हो जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_68:en","base":"stt_hi_68","set":"stt_en","lang":"en","query":"Why do maize leaves turn yellow?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_69","base":"stt_hi_69","set":"stt","lang":"hi","query":"आलू में झुलसा रोग लगा हुआ है।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_69:en","base":"stt_hi_69","set":"stt_en","lang":"en","query":"The potato is infested with scabies.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_70","base":"stt_hi_70","set":"stt","lang":"hi","query":"प्याज की कौन सी किस्म अच्छी है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_70:en","base":"stt_hi_70","set":"stt_en","lang":"en","query":"Which variety of onion is good?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_71","base":"stt_hi_71","set":"stt","lang":"hi","query":"जीवामृत का हानिकारक प्रभाव क्या है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_71:en","base":"stt_hi_71","set":"stt_en","lang":"en","query":"What is the harmful effect of Jeevamrutha?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_72","base":"stt_hi_72","set":"stt","lang":"hi","query":"पपीता की खेती कैसे की जाती है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_72:en","base":"stt_hi_72","set":"stt_en","lang":"en","query":"How is papaya cultivated?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_73","base":"stt_hi_73","set":"stt","lang":"hi","query":"पेड़ मैं लगाने के लिए लगा सकते हैं पर कौन सा पेड़ लगाएं कि जो जानवर बकरी ना खाएं। कौन सा पेड़ का नाम बताएं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_73:en","base":"stt_hi_73","set":"stt_en","lang":"en","query":"I can plant trees, but which tree should I plant so that animals don't eat goats. Name which tree?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_74","base":"stt_hi_74","set":"stt","lang":"hi","query":"गेहूं का पत्ता पीला हो रहा है, उसका उपाय बताएं।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_74:en","base":"stt_hi_74","set":"stt_en","lang":"en","query":"The wheat leaf is turning yellow, tell me the remedy.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_75","base":"stt_hi_75","set":"stt","lang":"hi","query":"सरसो कब से कब लगाया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_75:en","base":"stt_hi_75","set":"stt_en","lang":"en","query":"From when to when mustard is applied?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_76","base":"stt_hi_76","set":"stt","lang":"hi","query":"धान में कौन सा दवा डालें और कितना?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_76:en","base":"stt_hi_76","set":"stt_en","lang":"en","query":"Which medicine to put in rice and how much?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_77","base":"stt_hi_77","set":"stt","lang":"hi","query":"बैगन में बीमारी लगने पर कौन सा दवाई यूज करें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_77:en","base":"stt_hi_77","set":"stt_en","lang":"en","query":"Which medicine should be used if the disease is found in brinjal?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_78","base":"stt_hi_78","set":"stt","lang":"hi","query":"मशरूम कैसे लगाया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_78:en","base":"stt_hi_78","set":"stt_en","lang":"en","query":"How are mushrooms planted?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_79","base":"stt_hi_79","set":"stt","lang":"hi","query":"आलू में ठांस हो गया है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_79:en","base":"stt_hi_79","set":"stt_en","lang":"en","query":"Are the potatoes rotten?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_80","base":"stt_hi_80","set":"stt","lang":"hi","query":"दिसंबर लास्ट महीना में कौन वैरायटी का गेहूं लगाएं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_80:en","base":"stt_hi_80","set":"stt_en","lang":"en","query":"Which variety of wheat should be planted in the last month of December?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_81","base":"stt_hi_81","set":"stt","lang":"hi","query":"आलू में कौन सी खाद डालें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_81:en","base":"stt_hi_81","set":"stt_en","lang":"en","query":"What fertilizer to put in potatoes?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_82","base":"stt_hi_82","set":"stt","lang":"hi","query":"गेहूं में कीड़ा लगने से कौन सी दवाई दे दी जा सकती है बचाने के लिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_82:en","base":"stt_hi_82","set":"stt_en","lang":"en","query":"Which medicine can be given to save wheat from insect infestation?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_83","base":"stt_hi_83","set":"stt","lang":"hi","query":"गेहूं लगने के बाद कितने दिन के बाद पटाई करना है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_83:en","base":"stt_hi_83","set":"stt_en","lang":"en","query":"How many days after sowing the wheat has to be plucked?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_84","base":"stt_hi_84","set":"stt","lang":"hi","query":"गेहूं की सिंचाई पहला कितना दिनो पे करें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_84:en","base":"stt_hi_84","set":"stt_en","lang":"en","query":"On how many days do you irrigate wheat for the first time?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_85","base":"stt_hi_85","set":"stt","lang":"hi","query":"खस्सी का वजन नहीं बढ़ रहा है, उपाय बताएं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_85:en","base":"stt_hi_85","set":"stt_en","lang":"en","query":"Khassi is not gaining weight, tell me the remedy?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_86","base":"stt_hi_86","set":"stt","lang":"hi","query":"फिर कोभी कब बोया जाता?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_86:en","base":"stt_hi_86","set":"stt_en","lang":"en","query":"Then when the cauliflower is sown?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_87","base":"stt_hi_87","set":"stt","lang":"hi","query":"गेहूं का पेड़ पीला पीला हो रहा है। उसमें कौन सा दवाई डालें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_87:en","base":"stt_hi_87","set":"stt_en","lang":"en","query":"The wheat tree is turning yellow. Which medicine to put in it?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_88","base":"stt_hi_88","set":"stt","lang":"hi","query":"कोभी में कीड़ा लग गया, उसका दवा बताएं।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_88:en","base":"stt_hi_88","set":"stt_en","lang":"en","query":"The insect got stuck in the cobra, tell its medicine.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_89","base":"stt_hi_89","set":"stt","lang":"hi","query":"गेंदा फूल बड़ा बड़ा फुला नहीं रहा है।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_89:en","base":"stt_hi_89","set":"stt_en","lang":"en","query":"Marigold flower bud\\ u093C\\ u093C\\ is not blooming.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_90","base":"stt_hi_90","set":"stt","lang":"hi","query":"पशुपालन से संबंधित गाई का दूध बढ़ाने के लिए क्या क्या चारा चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_90:en","base":"stt_hi_90","set":"stt_en","lang":"en","query":"What fodder is needed to increase cow's milk related to animal husbandry?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_91","base":"stt_hi_91","set":"stt","lang":"hi","query":"पपीता में कौन कौन सा बीमारी हो ?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_91:en","base":"stt_hi_91","set":"stt_en","lang":"en","query":"Which disease is caused by papaya?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_92","base":"stt_hi_92","set":"stt","lang":"hi","query":"फसल लगाने के पहले क्या-क्या किया जाता है?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_92:en","base":"stt_hi_92","set":"stt_en","lang":"en","query":"What is done before planting the crop?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_93","base":"stt_hi_93","set":"stt","lang":"hi","query":"मसूर में कौन सा दवा छीटे किड़ा के लिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_93:en","base":"stt_hi_93","set":"stt_en","lang":"en","query":"Which of the medicines in lentils is for chicken pox\\ u093C?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_94","base":"stt_hi_94","set":"stt","lang":"hi","query":"गेम में देने वाला खाद्य।","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_94:en","base":"stt_hi_94","set":"stt_en","lang":"en","query":"Food served at the game.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_95","base":"stt_hi_95","set":"stt","lang":"hi","query":"कृषि से संबंधित गेंहू के बुवा कब से कब तक होगा?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_95:en","base":"stt_hi_95","set":"stt_en","lang":"en","query":"From when to how long will be the father of wheat related to agriculture?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_96","base":"stt_hi_96","set":"stt","lang":"hi","query":"मशरूम को कैसे रखें?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_96:en","base":"stt_hi_96","set":"stt_en","lang":"en","query":"How to keep mushrooms?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_97","base":"stt_hi_97","set":"stt","lang":"hi","query":"गाजर किस समय में लगाते हैं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_97:en","base":"stt_hi_97","set":"stt_en","lang":"en","query":"When to plant carrots?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_98","base":"stt_hi_98","set":"stt","lang":"hi","query":"पशु का शेड कैसे बनाएं तरीका बताएं?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_98:en","base":"stt_hi_98","set":"stt_en","lang":"en","query":"How to make an animal shed?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_99","base":"stt_hi_99","set":"stt","lang":"hi","query":"गेहूं बुवाई के समय कौन-कौन से खाद का प्रयोग करना चाहिए?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_hi_99:en","base":"stt_hi_99","set":"stt_en","lang":"en","query":"What fertilizers should be used when sowing wheat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_0","base":"stt_te_0","set":"stt","lang":"te","query":"మలబార్ వేప ఎకరాకు ఎంత దిగుబడి వస్తుంది?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_0:en","base":"stt_te_0","set":"stt_en","lang":"en","query":"How much does an acre of Malabar neem yield?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_1","base":"stt_te_1","set":"stt","lang":"te","query":"పత్తి లో పచ్చ దోమ, తెల్ల దోమ పోవాలంటే ఏం?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_1:en","base":"stt_te_1","set":"stt_en","lang":"en","query":"What is the difference between a green mosquito and a white mosquito in cotton?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_2","base":"stt_te_2","set":"stt","lang":"te","query":"కల్తీ మందు అంటే అర్థం కావట్లేదు ఏంటి అది?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_2:en","base":"stt_te_2","set":"stt_en","lang":"en","query":"What does it mean to be a drug addict?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_3","base":"stt_te_3","set":"stt","lang":"te","query":"ఘనజీవామ్రుతం ఎకరానికి ఎన్ని కేజీలు వేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_3:en","base":"stt_te_3","set":"stt_en","lang":"en","query":"How many kilograms should be added per acre of solid biomass?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_4","base":"stt_te_4","set":"stt","lang":"te","query":"మిరప తోటలో పై ముడత, క్రింది ముడత కు ఎలాంటి మందులు కొట్టాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_4:en","base":"stt_te_4","set":"stt_en","lang":"en","query":"What kind of medicine should be applied to the upper wart and lower wart in the chilli garden?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_5","base":"stt_te_5","set":"stt","lang":"te","query":"తోట వేసుకున్న 14 రోజులకు ఎలాంటి మందులు వేసుకోవాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_5:en","base":"stt_te_5","set":"stt_en","lang":"en","query":"What medicines should be applied after 14 days of gardening?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_6","base":"stt_te_6","set":"stt","lang":"te","query":"మిరప పంట లో అధిక తేమ, అధిక వర్షాల వల్ల కొమ్మ కుళ్ళు వస్తుంది. ఎలా నివారించాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_6:en","base":"stt_te_6","set":"stt_en","lang":"en","query":"High humidity and heavy rains in chilli crop cause branch rot. How to prevent?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_7","base":"stt_te_7","set":"stt","lang":"te","query":"కందిలో మారుక మచ్చల పురుగు నియంత్రణ","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_7:en","base":"stt_te_7","set":"stt_en","lang":"en","query":"Control of the weevil mite","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_8","base":"stt_te_8","set":"stt","lang":"te","query":"బంతిలో కొమ్మ తెగులుకి ప్రకృతి వ్యవసాయంలో ఏ పద్ధతులు పాటించాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_8:en","base":"stt_te_8","set":"stt_en","lang":"en","query":"What methods of natural farming should be adopted for the stalk weevil in the ball?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_9","base":"stt_te_9","set":"stt","lang":"te","query":"రేపు శనగ విత్తనాలు వేసుకోవచ్చా?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_9:en","base":"stt_te_9","set":"stt_en","lang":"en","query":"Can we sow gram seeds tomorrow?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_10","base":"stt_te_10","set":"stt","lang":"te","query":"పొలం యొక్క నారు అక్కడక్కడా పొక్కి పోతుంది","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_10:en","base":"stt_te_10","set":"stt_en","lang":"en","query":"The fiber of the farm gets scattered here and there.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_11","base":"stt_te_11","set":"stt","lang":"te","query":"మొక్కజొన్న తెగుళ్ళ నివారణకు ఏం చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_11:en","base":"stt_te_11","set":"stt_en","lang":"en","query":"What should be done to prevent corn pests?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_12","base":"stt_te_12","set":"stt","lang":"te","query":"పత్తి ఎదుగుదల మంచిగా లేదు. మంచిగా ఉండటానికి ఏమి చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_12:en","base":"stt_te_12","set":"stt_en","lang":"en","query":"The growth of cotton is not good. What needs to be done to be good?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_13","base":"stt_te_13","set":"stt","lang":"te","query":"మిరప పంటలో అధిక దిగిబడి రావాలంటే ఏం చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_13:en","base":"stt_te_13","set":"stt_en","lang":"en","query":"What should be done if there is a significant drop in the yield of chili peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_14","base":"stt_te_14","set":"stt","lang":"te","query":"పత్తి మొక్కలకు సేంద్రియ ఎరువులు వాడితే ఏమైనా ప్రయోజనం ఉంటుందా?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_14:en","base":"stt_te_14","set":"stt_en","lang":"en","query":"Is there any benefit of using organic manure for cotton plants?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_15","base":"stt_te_15","set":"stt","lang":"te","query":"వరిలో కాండం కుళ్ళు తెగుళ్ళకు ఎలాంటి","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_15:en","base":"stt_te_15","set":"stt_en","lang":"en","query":"What are the types of stem rot pests in paddy?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_16","base":"stt_te_16","set":"stt","lang":"te","query":"వేరుశనగ కాయలో టాగ్ ట్వంటీ ఫోర్ రకం తినడానికి బావుంటాయా?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_16:en","base":"stt_te_16","set":"stt_en","lang":"en","query":"Is the tag twenty-four variety of peanuts good to eat?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_17","base":"stt_te_17","set":"stt","lang":"te","query":"ఈరోజు పూల ధర మార్కెట్ లో ఎంత నడుస్తుంది?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_17:en","base":"stt_te_17","set":"stt_en","lang":"en","query":"What is the price of flowers in the market today?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_18","base":"stt_te_18","set":"stt","lang":"te","query":"వరి పెరుగుదలకి ఎటువంటి మెడిసిన్ వేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_18:en","base":"stt_te_18","set":"stt_en","lang":"en","query":"What kind of medicine should be applied to rice growth?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_19","base":"stt_te_19","set":"stt","lang":"te","query":"బీజామృతం వల్ల లాభాలు ఏమిటి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_19:en","base":"stt_te_19","set":"stt_en","lang":"en","query":"What are the benefits of germplasm?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_20","base":"stt_te_20","set":"stt","lang":"te","query":"మిరపతోట వేసేటప్పుడు తీసుకోవలసిన జాగ్రత్తలు","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_20:en","base":"stt_te_20","set":"stt_en","lang":"en","query":"Precautions To Be Taken While Planting Chillies","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_21","base":"stt_te_21","set":"stt","lang":"te","query":"మిరప పంట లో పొటాషియం శాతం ఎక్కువ ఉందని ఎలా గుర్తించవచ్చు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_21:en","base":"stt_te_21","set":"stt_en","lang":"en","query":"How to determine the high percentage of potassium in chili peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_22","base":"stt_te_22","set":"stt","lang":"te","query":"మిరప పంట రెండవ దశలో ఏం చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_22:en","base":"stt_te_22","set":"stt_en","lang":"en","query":"What to do in the second stage of pepper harvest?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_23","base":"stt_te_23","set":"stt","lang":"te","query":"కాటన్ లో తెల్ల దోమ","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_23:en","base":"stt_te_23","set":"stt_en","lang":"en","query":"White mosquito in cotton","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_24","base":"stt_te_24","set":"stt","lang":"te","query":"పత్తిలో తెల్ల దోమ నివారణ.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_24:en","base":"stt_te_24","set":"stt_en","lang":"en","query":"White mosquito repellent in cotton.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_25","base":"stt_te_25","set":"stt","lang":"te","query":"మిరప పంటలను రెండవ దశలో ఏం చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_25:en","base":"stt_te_25","set":"stt_en","lang":"en","query":"What to do with pepper crops in the second stage?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_26","base":"stt_te_26","set":"stt","lang":"te","query":"వన్ కిలో టమోటా సీడ్ రేట్?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_26:en","base":"stt_te_26","set":"stt_en","lang":"en","query":"What is the rate of one kg of tomato seed?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_27","base":"stt_te_27","set":"stt","lang":"te","query":"తామర పురుగు మందు చెప్పగలరు.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_27:en","base":"stt_te_27","set":"stt_en","lang":"en","query":"Tamarind is an insect repellent.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_28","base":"stt_te_28","set":"stt","lang":"te","query":"మొక్కజొన్న లో ప్రకృతి వ్యవసాయ పద్ధతిలో పండాకు తెగులుకు ఏమి వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_28:en","base":"stt_te_28","set":"stt_en","lang":"en","query":"In maize, what is the use of natural farming method for the pest of the crop?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_29","base":"stt_te_29","set":"stt","lang":"te","query":"కంది లో ఇప్పుడు ఏ మందు వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_29:en","base":"stt_te_29","set":"stt_en","lang":"en","query":"What medicine should be used in the pig now?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_30","base":"stt_te_30","set":"stt","lang":"te","query":"వరి వేసి 20 రోజులు అవుతుంది. ఏ మందు వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_30:en","base":"stt_te_30","set":"stt_en","lang":"en","query":"Rice is added for 20 days. Which medicine should be used?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_31","base":"stt_te_31","set":"stt","lang":"te","query":"మొక్కజొన్నలో పేను బంక గురించి.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_31:en","base":"stt_te_31","set":"stt_en","lang":"en","query":"About the glue of lice in corn.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_32","base":"stt_te_32","set":"stt","lang":"te","query":"మిరప తోటలో నల్ల తామర పురుగు.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_32:en","base":"stt_te_32","set":"stt_en","lang":"en","query":"Black lotus is a pest in the chilli garden.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_33","base":"stt_te_33","set":"stt","lang":"te","query":"వేరుశెనగ విత్తనాలు ఏ రకం వేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_33:en","base":"stt_te_33","set":"stt_en","lang":"en","query":"What type of peanut seeds should be sown?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_34","base":"stt_te_34","set":"stt","lang":"te","query":"మిరప తోటలో తామరకు ఎలాంటి మందులు వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_34:en","base":"stt_te_34","set":"stt_en","lang":"en","query":"What medicines should be used for eczema in a pepper garden?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_35","base":"stt_te_35","set":"stt","lang":"te","query":"మిర్చి తోటలో పైముడత, క్రింది ముడత కు నివారణ.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_35:en","base":"stt_te_35","set":"stt_en","lang":"en","query":"Remedy for upper and lower blisters of chilli peppers.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_36","base":"stt_te_36","set":"stt","lang":"te","query":"మిరప పంటలో కొమ్మ కుల్లుడు రావడానికి గల కారణం.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_36:en","base":"stt_te_36","set":"stt_en","lang":"en","query":"The root cause of chilli peppers is rust.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_37","base":"stt_te_37","set":"stt","lang":"te","query":"సేంద్రియ ఎరువులతో పసుపు పంటలో వచ్చే వ్యాధులను ఎలా నివారించాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_37:en","base":"stt_te_37","set":"stt_en","lang":"en","query":"How to prevent yellow crop diseases with organic fertilizers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_38","base":"stt_te_38","set":"stt","lang":"te","query":"మిరప లో కలుపు నివారణ కు ఎలాంటి రసాయనాలు స్ప్రే చెయ్యలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_38:en","base":"stt_te_38","set":"stt_en","lang":"en","query":"What kind of weed control chemicals should be sprayed in chilli peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_39","base":"stt_te_39","set":"stt","lang":"te","query":"గులాబీ పంటలో పిండి నల్లి నివారించు చర్యలు ఏవి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_39:en","base":"stt_te_39","set":"stt_en","lang":"en","query":"What are the measures to prevent starch in rose crop?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_40","base":"stt_te_40","set":"stt","lang":"te","query":"మిరప పంటలో కొమ్మ కుళ్ళుడు తెగుళ్ళు నివారణకు ఎటువంటి పద్ధతులను పాటించాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_40:en","base":"stt_te_40","set":"stt_en","lang":"en","query":"What are the methods to be followed for the prevention of stalk rot in chilli crop?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_41","base":"stt_te_41","set":"stt","lang":"te","query":"మిర్చి సాగులో మెళకువలు చెప్పగలరు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_41:en","base":"stt_te_41","set":"stt_en","lang":"en","query":"Can you tell me about the benefits of chilli peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_42","base":"stt_te_42","set":"stt","lang":"te","query":"ప్రత్తిలో వచ్చే ఎర్ర పురుగు నివారణ చర్యలు తెలపండి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_42:en","base":"stt_te_42","set":"stt_en","lang":"en","query":"What are the preventive measures against the red worm?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_43","base":"stt_te_43","set":"stt","lang":"te","query":"టర్మరిక్ వేరు కుళ్ళు కంట్రోల్ ఎలా చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_43:en","base":"stt_te_43","set":"stt_en","lang":"en","query":"How to control turmeric root rot?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_44","base":"stt_te_44","set":"stt","lang":"te","query":"పై ముడత, క్రింది ముడత నివారణ పద్ధతి.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_44:en","base":"stt_te_44","set":"stt_en","lang":"en","query":"The top wrinkle, the bottom wrinkle prevention method.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_45","base":"stt_te_45","set":"stt","lang":"te","query":"దుగ్గిరాలలో పసుపు కొమ్మల మార్కెట్ ఇవాళ ఎంత ఉంది?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_45:en","base":"stt_te_45","set":"stt_en","lang":"en","query":"How much is the market for turmeric twigs in Duggira today?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_46","base":"stt_te_46","set":"stt","lang":"te","query":"మొక్కజొన్నలో వచ్చే కత్తెర పురుగు నివారణకు ఏ కషాయాన్ని సేంద్రియ పద్ధతిలో వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_46:en","base":"stt_te_46","set":"stt_en","lang":"en","query":"Which decoction should be used organically to treat scabies in maize?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_47","base":"stt_te_47","set":"stt","lang":"te","query":"కంది రేటు ఎలా ఉన్నాయి. కందులు ఎలా ఉన్నాయి రేటు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_47:en","base":"stt_te_47","set":"stt_en","lang":"en","query":"How is the rate of the pig. How is the rate of the turkey?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_48","base":"stt_te_48","set":"stt","lang":"te","query":"మిర్చి తోటలో లద్దె పురుగు, చిన్న పురుగులు విపరీతంగా సోకుతున్నది.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_48:en","base":"stt_te_48","set":"stt_en","lang":"en","query":"Chilli is highly infested with worms and small insects in the garden.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_49","base":"stt_te_49","set":"stt","lang":"te","query":"సార్, బీర చెట్టుకు పూత రాలిపోతుంది సార్. పూతలు పిందె రెండు రాలిపోతున్నాయి.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_49:en","base":"stt_te_49","set":"stt_en","lang":"en","query":"Sir, the bir tree is falling down. Sir, the bir tree is falling down.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_50","base":"stt_te_50","set":"stt","lang":"te","query":"మొక్కజొన్న లో పచ్చ పురుగు ఉంది","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_50:en","base":"stt_te_50","set":"stt_en","lang":"en","query":"There's a green bug in corn","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_51","base":"stt_te_51","set":"stt","lang":"te","query":"పత్తిలో లద్దె పురుగు నివారణ.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_51:en","base":"stt_te_51","set":"stt_en","lang":"en","query":"Prevention of cotton bollworm.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_52","base":"stt_te_52","set":"stt","lang":"te","query":"వేరుశనగ కు తెగులు తెల్ల మచ్చలను అరికట్టడం ఎలా?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_52:en","base":"stt_te_52","set":"stt_en","lang":"en","query":"How to prevent white spots on peanuts?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_53","base":"stt_te_53","set":"stt","lang":"te","query":"ఏ రకపు మిర్చి లో ఘాటు శాతం ఎక్కువ ఉంటది?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_53:en","base":"stt_te_53","set":"stt_en","lang":"en","query":"Which type of chilli has the highest percentage of pungency?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_54","base":"stt_te_54","set":"stt","lang":"te","query":"మిరపలో విత్తన శుద్ధి గురించి వివరించి చెప్పండి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_54:en","base":"stt_te_54","set":"stt_en","lang":"en","query":"Describe the purification of the seeds in chilli peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_55","base":"stt_te_55","set":"stt","lang":"te","query":"వంగ తోట లో పురుగు (తలనత్త పురుగు) ఉంది ఏం చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_55:en","base":"stt_te_55","set":"stt_en","lang":"en","query":"What to do if there is a worm in the vineyard?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_56","base":"stt_te_56","set":"stt","lang":"te","query":"పత్తిలో తెల్లదోమ, పచ్చదోమని ఎలా నివారించవచ్చు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_56:en","base":"stt_te_56","set":"stt_en","lang":"en","query":"How to prevent greying of cotton?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_57","base":"stt_te_57","set":"stt","lang":"te","query":"వరి ఆకులు తెల్లగా రాకుండా ఎలాంటి పద్ధతులు ఉపయోగించాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_57:en","base":"stt_te_57","set":"stt_en","lang":"en","query":"What methods should be used to prevent rice leaves from turning white?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_58","base":"stt_te_58","set":"stt","lang":"te","query":"మొక్కలలో సుడి పురుగు గురించి దాని నివారణ గురించి చెప్పండి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_58:en","base":"stt_te_58","set":"stt_en","lang":"en","query":"Tell me about a worm in plants and its treatment?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_59","base":"stt_te_59","set":"stt","lang":"te","query":"మిరప తోట కు ఎన్ని రోజులకు ఒకసారి మందును పిచికారి చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_59:en","base":"stt_te_59","set":"stt_en","lang":"en","query":"In how many days should the medicine be sprayed on the chilli garden?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_60","base":"stt_te_60","set":"stt","lang":"te","query":"మిర్చి లో ఆకు ముడతకు ఏం ఎరువులు స్ప్రే చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_60:en","base":"stt_te_60","set":"stt_en","lang":"en","query":"What fertilizer should be sprayed for leaf rust in chilli?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_61","base":"stt_te_61","set":"stt","lang":"te","query":"ఎక్స్ప్లెయిన్ ఇన్ యువర్ వర్డ్స్","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_61:en","base":"stt_te_61","set":"stt_en","lang":"en","query":"Explain In Your Words","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_62","base":"stt_te_62","set":"stt","lang":"te","query":"పొలం లో నీటి నిల్వలు పెంచడానికి పొలం లో చిన్న చిన్న చెరువులు  లేదా నీటి నిల్వలు ఏర్పాటు చేయండి","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_62:en","base":"stt_te_62","set":"stt_en","lang":"en","query":"Set up small ponds or water reservoirs in the farm to increase the water reserves in the farm.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_63","base":"stt_te_63","set":"stt","lang":"te","query":"తెల్ల దోమ కి రెక్కల పురుగు కి ఏ మందు పిచికారి చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_63:en","base":"stt_te_63","set":"stt_en","lang":"en","query":"Which medicine should be sprayed on white mosquito or winged insect?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_64","base":"stt_te_64","set":"stt","lang":"te","query":"మిరప పంటలో మొక్కలు వేరుకుళ్ళుడు తో చనిపోవడానికి గల కారణాలు","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_64:en","base":"stt_te_64","set":"stt_en","lang":"en","query":"Causes of death of plants in chilli crop","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_65","base":"stt_te_65","set":"stt","lang":"te","query":"వాట్ అబౌట్ టుడే వెదర్ రిపోర్ట్","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_65:en","base":"stt_te_65","set":"stt_en","lang":"en","query":"what about today's weather report","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_66","base":"stt_te_66","set":"stt","lang":"te","query":"పసుపు విత్తన శుద్ధి ఎలా చేసుకోవాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_66:en","base":"stt_te_66","set":"stt_en","lang":"en","query":"How to clean turmeric seeds?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_67","base":"stt_te_67","set":"stt","lang":"te","query":"చామంతి లో పెటల్స్ పోవడానికి కారణాలు తెలపండి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_67:en","base":"stt_te_67","set":"stt_en","lang":"en","query":"Can you tell me the reasons for the petals falling off in chamomile?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_68","base":"stt_te_68","set":"stt","lang":"te","query":"మిర్చి తోట, మిర్చి తోట.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_68:en","base":"stt_te_68","set":"stt_en","lang":"en","query":"Mirchi garden, Mirchi garden.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_69","base":"stt_te_69","set":"stt","lang":"te","query":"మిరప చెట్లు పెరుగుదలకు మందు.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_69:en","base":"stt_te_69","set":"stt_en","lang":"en","query":"Black pepper is the medicine for the growth of trees.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_70","base":"stt_te_70","set":"stt","lang":"te","query":"టమోటాలో కాయతొలుచు పురుగు కి ప్రకృతి వ్యవసాయం లో ఏం చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_70:en","base":"stt_te_70","set":"stt_en","lang":"en","query":"What to do in natural farming for a worm that rots in a tomato?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_71","base":"stt_te_71","set":"stt","lang":"te","query":"మిర్చి లో తెగుళ్ళ నివారణకు ఎలాంటి రసాయనాలు వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_71:en","base":"stt_te_71","set":"stt_en","lang":"en","query":"What pest control chemicals should be used in chili peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_72","base":"stt_te_72","set":"stt","lang":"te","query":"శనగ పంటలో వేరు కుళ్లు తెగులు నివారణకు మందు.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_72:en","base":"stt_te_72","set":"stt_en","lang":"en","query":"The root of the chickpea crop is a medicine for the prevention of pests.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_73","base":"stt_te_73","set":"stt","lang":"te","query":"మల్బరీ లో ఎటువంటి ఎరువులు వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_73:en","base":"stt_te_73","set":"stt_en","lang":"en","query":"Which fertilizer should be used in mulberry?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_74","base":"stt_te_74","set":"stt","lang":"te","query":"దశపర్ణ తయారు చేయు విధానం, కావలసిన పదార్థాలు.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_74:en","base":"stt_te_74","set":"stt_en","lang":"en","query":"Method of preparation of Dashaparna, ingredients required.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_75","base":"stt_te_75","set":"stt","lang":"te","query":"అంత బాగనే ఉంది కానీ పత్తి అమ్ముకోవడానికి దలార్లు నా దగ్గరకు వచ్చినప్పుడు కష్టంగా ఉంది మార్కెట్ సహాయం చేయగలరు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_75:en","base":"stt_te_75","set":"stt_en","lang":"en","query":"That's fine, but it's hard when brokers come to me to sell cotton. Can the market help?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_76","base":"stt_te_76","set":"stt","lang":"te","query":"నిమ్మలో ముంగి రాకుండా ప్రకృతి వ్యవసాయంలో ఏమి పాటించాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_76:en","base":"stt_te_76","set":"stt_en","lang":"en","query":"What should be practiced in natural farming so as not to drown in lemons?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_77","base":"stt_te_77","set":"stt","lang":"te","query":"లేదు, నేను నైట్ లో తీసుకుందామని","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_77:en","base":"stt_te_77","set":"stt_en","lang":"en","query":"No, I'll take it at night.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_78","base":"stt_te_78","set":"stt","lang":"te","query":"ఎరుపు బాగా వస్తుంది. పంట ఎరుపు బాగా వస్తుంది, వరి చేను.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_78:en","base":"stt_te_78","set":"stt_en","lang":"en","query":"The red comes out well. The crop comes out red, not rice.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_79","base":"stt_te_79","set":"stt","lang":"te","query":"పత్తి పంటలో తెల్ల దోమకు, పచ్చ దోమకు ఏ మందు వాడితే బాగుంటుంది, మేడం.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_79:en","base":"stt_te_79","set":"stt_en","lang":"en","query":"It is better to use any medicine for white and green mosquitoes in the cotton crop, ma'am.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_80","base":"stt_te_80","set":"stt","lang":"te","query":"దుగ్గిరాలలో పసుపు రేటు ఎంత ఈ రోజు మార్కెట్?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_80:en","base":"stt_te_80","set":"stt_en","lang":"en","query":"What is the rate of turmeric in dung cakes in the market today?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_81","base":"stt_te_81","set":"stt","lang":"te","query":"బెండకాయ కి పురుగులు పద్ధతుల్లో ప్రకృతి వ్యవసాయం లో ఏమి వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_81:en","base":"stt_te_81","set":"stt_en","lang":"en","query":"What should be used in natural farming for lady's finger mites?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_82","base":"stt_te_82","set":"stt","lang":"te","query":"దగ్గరలో ఉన్న మార్కెట్లలో మిరప ధర ఏ విధంగా ఉందో తెలుపగలరు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_82:en","base":"stt_te_82","set":"stt_en","lang":"en","query":"Can you tell me the price of chilli in nearby markets?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_83","base":"stt_te_83","set":"stt","lang":"te","query":"మిరప నారు కుల్లుడు, ఏ ముందు వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_83:en","base":"stt_te_83","set":"stt_en","lang":"en","query":"Chilli peppers, which one should you use first?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_84","base":"stt_te_84","set":"stt","lang":"te","query":"డాడీకి మిర్చి మార్కెట్ ధరలు చెప్పండి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_84:en","base":"stt_te_84","set":"stt_en","lang":"en","query":"Tell Daddy the market price of Mirchi?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_85","base":"stt_te_85","set":"stt","lang":"te","query":"పత్తి పంటలో అధిక దిగుబడి రావాలంటే ఏమి చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_85:en","base":"stt_te_85","set":"stt_en","lang":"en","query":"What should be done to get a high yield in the cotton crop?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_86","base":"stt_te_86","set":"stt","lang":"te","query":"మిర్చి తోటకి తెల్ల దోమకి ఏ మందు పిచికారి చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_86:en","base":"stt_te_86","set":"stt_en","lang":"en","query":"What is the best way to spray white mosquito repellent on a chilli garden?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_87","base":"stt_te_87","set":"stt","lang":"te","query":"మిరప లో వేరుకుళ్ళుడు నివారణ చర్యలు తెలుపగలరు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_87:en","base":"stt_te_87","set":"stt_en","lang":"en","query":"Can you tell me the preventive measures for chili peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_88","base":"stt_te_88","set":"stt","lang":"te","query":"మిర్చి తోటలో కొమ్మ బూజుకి ఏ మందు పిచికారి చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_88:en","base":"stt_te_88","set":"stt_en","lang":"en","query":"What medicine should be sprayed on the stalk fungus in the chilli garden?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_89","base":"stt_te_89","set":"stt","lang":"te","query":"సరే సార్. మమ్మల్ని క్షమించండి ఏమైనా తప్పుగా అడిగితే.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_89:en","base":"stt_te_89","set":"stt_en","lang":"en","query":"Ok sir. Forgive us if we ask anything wrong.","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_90","base":"stt_te_90","set":"stt","lang":"te","query":"తోట లో పురుగు కి ఏం వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_90:en","base":"stt_te_90","set":"stt_en","lang":"en","query":"What to use for an insect in the garden?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_91","base":"stt_te_91","set":"stt","lang":"te","query":"మిర్చినారు మర్చి ఏ దశలో వేసుకోవాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_91:en","base":"stt_te_91","set":"stt_en","lang":"en","query":"At what stage should you forget chilli peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_92","base":"stt_te_92","set":"stt","lang":"te","query":"మిరప పంటలో గ్రోత్ రావడానికి ఏం చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_92:en","base":"stt_te_92","set":"stt_en","lang":"en","query":"What should be done for growth in chilli crop?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_93","base":"stt_te_93","set":"stt","lang":"te","query":"మిరప నారుకి కింద కాండము కుల్లుడొస్తుంది దానికి పరిష్కారం చెప్పగలరు?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_93:en","base":"stt_te_93","set":"stt_en","lang":"en","query":"Can you tell me the solution to the stem rusting under the chilli peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_94","base":"stt_te_94","set":"stt","lang":"te","query":"వరిలో పండు ఆకు కి ఏమి చేయాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_94:en","base":"stt_te_94","set":"stt_en","lang":"en","query":"What to do with the fruit leaf in the vine?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_95","base":"stt_te_95","set":"stt","lang":"te","query":"మిర్చి నారు చనిపోతుంది. దానికి ఏ మందులు వాడాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_95:en","base":"stt_te_95","set":"stt_en","lang":"en","query":"Mirchi naru dies. What medicine should be used for it?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_96","base":"stt_te_96","set":"stt","lang":"te","query":"రాయచూరు మార్కెట్ కందులు రేటు","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_96:en","base":"stt_te_96","set":"stt_en","lang":"en","query":"Raichur market tur rate","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_97","base":"stt_te_97","set":"stt","lang":"te","query":"పత్తి పంటలు ఏ సీజన్లో వేెయ్యాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_97:en","base":"stt_te_97","set":"stt_en","lang":"en","query":"In what season should cotton crops be sown?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_98","base":"stt_te_98","set":"stt","lang":"te","query":"మిర్చి తోట లో నల్లి ఉధృతి ఎక్కువగా ఉన్నది ఏ మందు కొట్టాలి?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_98:en","base":"stt_te_98","set":"stt_en","lang":"en","query":"Which medicine should be used to treat high fever in chilli peppers?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_99","base":"stt_te_99","set":"stt","lang":"te","query":"వరిలో ఆకులు ఎరుపు కావడం, దీనికి గల నివారణ ఏంటిది?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"stt_te_99:en","base":"stt_te_99","set":"stt_en","lang":"en","query":"What is the remedy for the reddening of the leaves in the vine?","relevant_kids":null,"crop":null,"qtype":null}
+{"qid":"kcc_roman_hi-185","base":"kcc_roman_hi-185","set":"roman","lang":"hi_roman","query":"Babra me tidda lag raha hai?","relevant_kids":[41,551],"crop":"Pearl Millet (Bajra\/Bulrush Millet\/Spiked Millet)","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-192","base":"kcc_roman_hi-192","set":"roman","lang":"hi_roman","query":"bajare me keet ki samshya ?","relevant_kids":[50,56,135,193,1130,1527,7073],"crop":"Pearl Millet (Bajra\/Bulrush Millet\/Spiked Millet)","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-744","base":"kcc_roman_hi-744","set":"roman","lang":"hi_roman","query":"Dhaan ki baali nikalte samay kitni matra urea ki proyog kare...?","relevant_kids":[1028],"crop":"Paddy (Dhan)","qtype":"Nutrient Management"}
+{"qid":"kcc_roman_hi-1795","base":"kcc_roman_hi-1795","set":"roman","lang":"hi_roman","query":"Mustard Sulfur ki dose ki jankari....?","relevant_kids":[7835],"crop":"Mustard","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-56","base":"kcc_roman_hi-56","set":"roman","lang":"hi_roman","query":"Amrud kala ho raha hai..?","relevant_kids":[41,114,131,151,225,1683,2177,4415,6511],"crop":"Guava","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-748","base":"kcc_roman_hi-748","set":"roman","lang":"hi_roman","query":"dhaan ki patii me keet lage hai ?","relevant_kids":[50,58,210,234,254,289,771,2280],"crop":"Paddy (Dhan)","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-13","base":"kcc_roman_hi-13","set":"roman","lang":"hi_roman","query":"Aam ke ped me anawashyak daali nikal rahi hai kya kare ...?","relevant_kids":[151],"crop":"Mango","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-753","base":"kcc_roman_hi-753","set":"roman","lang":"hi_roman","query":"Dhaan Patti lapetak keet laga hai?","relevant_kids":[41,551],"crop":"Paddy (Dhan)","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-2301","base":"kcc_roman_hi-2301","set":"roman","lang":"hi_roman","query":"sarso ki fasal me maahu ki samshya ?","relevant_kids":[41,50,57,114,247,307,448,668,889,1140,8438,9638],"crop":"Mustard","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-1743","base":"kcc_roman_hi-1743","set":"roman","lang":"hi_roman","query":"Information about Mentha me tel kee matra ke liye kiya kare ?","relevant_kids":[201],"crop":"Mentha","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_roman_hi-758","base":"kcc_roman_hi-758","set":"roman","lang":"hi_roman","query":"Dhan me badvar ke liye qa prayog kare ?","relevant_kids":[7,10,77,84,98,118,227,2988,4995,9155],"crop":"Paddy (Dhan)","qtype":"Cultural Practices"}
+{"qid":"kcc_roman_hi-1903","base":"kcc_roman_hi-1903","set":"roman","lang":"hi_roman","query":"paan ka growth nahi ho raha hai","relevant_kids":[229,508],"crop":"Celery","qtype":"Nutrient Management"}
+{"qid":"kcc_roman_hi-747","base":"kcc_roman_hi-747","set":"roman","lang":"hi_roman","query":"Dhaan ki jad sad rahi hai ...?","relevant_kids":[96,602,811,1437,1483,1773,1840,1850,3138],"crop":"Paddy (Dhan)","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-2691","base":"kcc_roman_hi-2691","set":"roman","lang":"hi_roman","query":"Tractor aur Krishi yantra subsidy par lena chahate hai.","relevant_kids":[],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_roman_hi-1974","base":"kcc_roman_hi-1974","set":"roman","lang":"hi_roman","query":"Pesticides Laisensa ki jankari de ?","relevant_kids":[],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_roman_hi-727","base":"kcc_roman_hi-727","set":"roman","lang":"hi_roman","query":"DAP ,Urea aur MOP ka rate kita hai..?","relevant_kids":[],"crop":"Wheat","qtype":"Government Schemes"}
+{"qid":"kcc_roman_hi-2826","base":"kcc_roman_hi-2826","set":"roman","lang":"hi_roman","query":"Vermi compost me khad danane ke liye kya prayog kare?","relevant_kids":[],"crop":"Others","qtype":"Organic Farming"}
+{"qid":"kcc_roman_hi-1155","base":"kcc_roman_hi-1155","set":"roman","lang":"hi_roman","query":"Gehu ki fasal me achhe vikas ke lie kya prayog kare ...?","relevant_kids":[],"crop":"Wheat","qtype":"Nutrient Management"}
+{"qid":"kcc_roman_hi-2117","base":"kcc_roman_hi-2117","set":"roman","lang":"hi_roman","query":"Pradhan mantri kisan samman nidhi yojana ke tahat kya mera IFSC code sahi hua ki nahi..?","relevant_kids":[],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_roman_hi-1550","base":"kcc_roman_hi-1550","set":"roman","lang":"hi_roman","query":"khaad beej kee dukaan kholana chaahate hain jaanakaaree den   ?","relevant_kids":[],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_roman_hi-2083","base":"kcc_roman_hi-2083","set":"roman","lang":"hi_roman","query":"poplar ki golai ko kaise measure kar skte hai?","relevant_kids":[],"crop":"Poplar","qtype":"Cultural Practices"}
+{"qid":"kcc_roman_hi-2079","base":"kcc_roman_hi-2079","set":"roman","lang":"hi_roman","query":"Poly house ke bare me jankari bataye   ?","relevant_kids":[],"crop":"Tomato","qtype":"Government Schemes"}
+{"qid":"kcc_roman_hi-1540","base":"kcc_roman_hi-1540","set":"roman","lang":"hi_roman","query":"Karan vandana  (DBW 187) Genhu ki prajati ki jankari bataye ?","relevant_kids":[],"crop":"Wheat","qtype":"Varieties"}
+{"qid":"kcc_roman_hi-2712","base":"kcc_roman_hi-2712","set":"roman","lang":"hi_roman","query":"Trichoderma & Bavaria Basiana Use karne ki jankari....?","relevant_kids":[],"crop":"Sugarcane (Noble Cane)","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-1257","base":"kcc_roman_hi-1257","set":"roman","lang":"hi_roman","query":"Hamara Kisan panjikaran sankhya kya hai..?","relevant_kids":[],"crop":"Others","qtype":"Government Schemes"}
+{"qid":"kcc_roman_hi-831","base":"kcc_roman_hi-831","set":"roman","lang":"hi_roman","query":"Dyal Compani -Anmol Khad ki Dose ki jankari....","relevant_kids":[],"crop":"Paddy (Dhan)","qtype":"Fertilizer Use and Availability"}
+{"qid":"kcc_roman_hi-2565","base":"kcc_roman_hi-2565","set":"roman","lang":"hi_roman","query":"suryamukhi ki kheti kaise kare ?","relevant_kids":[],"crop":"Sunflower (suryamukhi)","qtype":"Cultural Practices"}
+{"qid":"kcc_roman_hi-1684","base":"kcc_roman_hi-1684","set":"roman","lang":"hi_roman","query":"machhali ke liye talab me kis khad ka prayog kare ?","relevant_kids":[],"crop":"Fresh Water","qtype":"Fishery Nutrition"}
+{"qid":"kcc_roman_hi-1153","base":"kcc_roman_hi-1153","set":"roman","lang":"hi_roman","query":"ganne 0238 ki patti sukh rahi hai?","relevant_kids":[],"crop":"Sugarcane (Noble Cane)","qtype":"Plant Protection"}
+{"qid":"kcc_roman_hi-1685","base":"kcc_roman_hi-1685","set":"roman","lang":"hi_roman","query":"Machhli palan kiye hai talab me pani nahi ruk raha hai kya kare........?","relevant_kids":[],"crop":"Fresh Water","qtype":"Fishery Mechanization"}

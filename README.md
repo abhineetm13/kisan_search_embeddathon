@@ -96,19 +96,26 @@ in batches of 64 (`pipeline/embed_api.py`). *Documents* are sent without an inst
 The 10,000 demo question-group vectors reuse the pool vectors of each group's lead question, so they need no
 extra calls. Live queries are cached in memory, so a repeated query costs no call.
 
-## 3. Results (summary; details in [EVAL.md](EVAL.md))
+## 3. Languages tested and results
 
-Results are reported per language, on queries whose answer exists in our data. They measure what the app shows.
+**Languages tested:**
+* queries in English, Hindi (Devanagari and Roman script), Marathi and Telugu;
+* documents in English, Hindi, Marathi and Telugu.
+
+Test queries, the product's output for every query, and all accuracy results are in [evaluation/](evaluation/);
+methods are in [EVAL.md](EVAL.md). Results for the final configuration:
 
 * **Call-centre panel** (40 held-out KCC questions with a known answer, plus Hindi, Marathi and Telugu machine
   translations of the same questions). Known answer in the top 5: English 0.43, Hindi 0.30, Marathi 0.30,
-  Telugu 0.33. Right crop among the top-5 cards: English 0.66, Hindi 0.43, Marathi 0.34, Telugu 0.37.
-* **Reference panel** (90 queries including real Hindi and Telugu farmer questions; 2,085 passages graded by an
+  Telugu 0.25.
+* **Reference panel** (90 queries including real Hindi and Telugu farmer questions; 2,087 passages graded by an
   LLM judge). 67% of queries have a relevant passage somewhere in our corpus. For those, the panel shows at least
-  one relevant passage for 82% of queries, against 68% with plain similarity. That includes 70–100% per language.
-* **Scalability**: FAISS HNSW returns 98.5% the same top 5 as exact search, about 10× faster (4.2 ms per query
-  against 43.7 ms on 30k vectors). Index size is about 421 MB at 2048 dimensions, or 224 MB if vectors are
-  truncated to 1024 dimensions.
+  one relevant passage for 78% of queries, against 68% with plain similarity: English 0.79, Hindi 0.82,
+  Marathi 0.80, Telugu 0.73.
+* **Topic labels:** the embedding classifier agrees with an independent judge on 85% of call-centre cards,
+  against 79% for the call centre's own labels.
+* **Scalability:** FAISS HNSW returns 98.8% the same top 5 as exact search, about 10× faster (4.3 ms per query
+  against 43 ms on 30k vectors). Index size is about 421 MB at 2048 dimensions.
 
 ## 4. Running it
 

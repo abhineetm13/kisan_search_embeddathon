@@ -1,0 +1,9 @@
+# secrets
+bharatgen_param2_embed
+*.key
+.env
+# data and built indexes (see README: rebuild with the pipeline)
+data/
+# python
+__pycache__/
+*.pyc

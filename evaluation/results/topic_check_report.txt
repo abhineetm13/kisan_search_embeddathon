@@ -1,0 +1,18 @@
+n=200  agreement with the independent judge:
+  kcc_topic     0.79
+  clf_question  0.84
+  clf_answer    0.81
+  clf_both      0.85
+
+KCC label vs judge (rows KCC, cols judge):
+judge             credit_insurance  harvest_storage  irrigation_care  livestock_allied  market  nutrients_growth  other  pests_diseases  schemes  seeds_sowing  weeds
+kcc_topic                                                                                                                                                            
+credit_insurance                 3                0                0                 0       0                 0      0               0        0             0      0
+harvest_storage                  0                1                0                 0       0                 0      0               0        0             0      0
+irrigation_care                  0                1               15                 0       0                 7      2               1        0            13      3
+livestock_allied                 0                0                0                 4       0                 0      0               0        0             0      0
+nutrients_growth                 0                0                0                 0       0                42      1               2        0             0      0
+pests_diseases                   0                0                1                 4       0                 4      0              57        0             0      0
+schemes                          0                0                0                 0       1                 0      1               0        7             1      0
+seeds_sowing                     0                1                0                 0       0                 0      0               0        0            18      0
+weeds                            0                0                0                 0       0                 0      0               0        0             0     10
