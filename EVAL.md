@@ -180,5 +180,8 @@ of the 300th candidate's similarity could be missed.
   judged and the panels each configuration showed are in `evaluation/judgments/`.
 * **Hand labels** for 60 reference passages and 30 FAQ queries (`pipeline/eval/cls_hand_labels.json`) were written
   by the assistant that built the pipeline and still need checking by the team.
+* **Mobile numbers in KCC text are masked in the released files** (`pipeline/privacy.py`), including one
+  evaluation question ("contact Dr. … -[mobile number removed]") and its translations. The results were computed
+  before this final mask, which changes only those digits.
 * **The 40 English KCC queries were also used during development** (they were inspected while iterating). The boost
   weights and thresholds were chosen on the dev split and the held-out test questions, not on these queries.

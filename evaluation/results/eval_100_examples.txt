@@ -670,7 +670,7 @@ Anima
    REF 0.682 [Vikaspedia mr] पपईवरील पिठ्या ढेकुण  | व्यवस्थापन | pests_diseases Paddy (Dhan)
         पिठ्या ढेकणाचे व्यवस्थापन करताना सर्वप्रथम मुंगळ्यांचे व्यवस्थापन करणे आवश्यक आहे; ज्यामुळे आपण पिठ्या ढेकनांची संख्या आर्थिक नुकस
    REF 0.615 [Vikaspedia mr] ऊस पाचट व्यवस्थापनातून साधता येईल पाणीबचत | पाचटातील अन्नद्रव्ये (प्रमाण टक्के) +सूक | nutrients_growth Sugarcane (Noble Cane)
-        डॉ. एस. बी. पवार, 9422178982 (लेखक कृषी विज्ञान केंद्र, औरंगाबाद येथे कार्यरत आहेत.)
+        डॉ. एस. बी. पवार, [mobile number removed] (लेखक कृषी विज्ञान केंद्र, औरंगाबाद येथे कार्यरत आहेत.)
 स्त्रोत: अग्रोवन
    REF 0.608 [TNAU Crop Production Guide 2020 en] Farm Implements And Machinery | 22. Agrometeorology — Table of Meteorolo | irrigation_care Paddy (Dhan)
         SYSTEM FOR CONTROLLED LEVEL OF PUDDLING Purpose To control the level of puddling in wetland Type of the implement Tractor mounted 
@@ -873,7 +873,7 @@ Root-knot nematodes Leaves of affected tomato, brinjal and bhendi plants become 
         • Ash dusting is practiced in Zaid vegetables to control the red beetle in most districts of UP.
 • Cutting of upper portion of lea
 
-### [kcc_en] To know about fruit setting of kinnow contact Dr. Jaswinder Singh-99158-33793   labels: crop=Citrus qtype=Plant Protection   predicted: groups=- crops={'Citrus': 1.0}
+### [kcc_en] To know about fruit setting of kinnow contact Dr. Jaswinder Singh-[mobile number removed]   labels: crop=Citrus qtype=Plant Protection   predicted: groups=- crops={'Citrus': 1.0}
    KCC 0.698 [Orange | Plant Protection | 28 calls | +1 folded] contact number of national citrus fruit research centre , nagpur
         A: राष्ट्रीय लिंबूवर्गीय फळ संशोधन केंद्र, नागपूर -०७१२ -२५००३२५
    KCC 0.697 [Grape | Government Schemes | 59 calls | +0 folded] contact number of national research centre for grapes , manjiri farm -pune
@@ -899,7 +899,7 @@ Phone: 91-161-23
    REF 0.684 [Vikaspedia mr] द्राक्ष बाग व्यवस्थापन |  | nan nan
         द्राक्ष पिकासंदर्भात पुण्याजवळील मांजरी येथे राष्ट्रीय द्राक्ष संशोधन केंद्र कार्यरत आहे. या ठिकाणी आपणास द्राक्ष जातींची निवड, सु
    REF 0.673 [Vikaspedia te] చెఱకు | బెల్లం వండటం | nan nan
-        చెఱకు సాగుపై మరిన్ని వివరాలకు సంప్రదించాల్సిన చిరునామా: ప్రధాన శాస్త్రవేత వ్యవసాయ పరిశోధన స్థానం-బసంతపూర్, ఫోన్ నెం. 9849535756
+        చెఱకు సాగుపై మరిన్ని వివరాలకు సంప్రదించాల్సిన చిరునామా: ప్రధాన శాస్త్రవేత వ్యవసాయ పరిశోధన స్థానం-బసంతపూర్, ఫోన్ నెం. [mobile number removed]
 ఆధ
    REF 0.666 [Vikaspedia te] సీతాఫలంలో ప్రవర్ధనం | మొక్కలు నాటడం | nan nan
         • వర్షాకాలం ప్రారంభంలో వినీర్ అంట్లను నాటుకోవాలి. అంటు భాగం 10-20 సెం.మీ. ఎత్తులో ఉండేలా చూసుకొని, గుంతకు మధ్య భాగంలో నాటుకోవాలి.
@@ -1834,11 +1834,11 @@ eKYC is MANDATORY for PMKISAN Registered Farmers. OTP Based eKYC is available on
    REF 0.718 [Vikaspedia te] మన తెలంగాణ - మన వ్యవసాయ పథకాలు |  | schemes nan
         రాష్ట్రంలో వ్యవసాయం మొత్తంగా 55.54 లక్షల కమతాలలో, 61,97 లక్షల హెక్టార్లలో సాగవుతోంది.
    REF 0.675 [Vikaspedia te] రైతుకు అందుబాటులో వున్న వివిధ వ్యవసాయ సేవలు మరియు  | ప్రధాన శాస్త్రవేత్తలు | schemes nan
-        వరి | 9849059291
-మొక్కజొన్న | 8008123671
-ప్రత్తి | 9866962634
-సోయాబీన్ | 9441167821
-మిశ్రమ వ్యవసాయం | 9440019024
+        వరి | [mobile number removed]
+మొక్కజొన్న | [mobile number removed]
+ప్రత్తి | [mobile number removed]
+సోయాబీన్ | [mobile number removed]
+మిశ్రమ వ్యవసాయం | [mobile number removed]
 నీటి యాజమాన్యం | 
    REF 0.707 [Vikaspedia mr] समजावून घ्या विमा योजना... | पीक विमा योजनेतील हंगामनिहाय शेतकऱ्यांचा | nan nan
         वर्ष ---- खरीप हंगाम ---- रब्बी हंगाम ---- एकूण २००१-०२ ---- २६.०६ ---- ०.८५ ---- २६.९१ २००२-०३ ---- १७.९३ ---- २.४८ ---- २०.४१ २०

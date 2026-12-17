@@ -21,6 +21,8 @@ import numpy as np
 import pandas as pd
 import pyarrow.dataset as ds
 
+from privacy import MOBILE  # mobile-number mask, shared with the one-off pass over released text
+
 RAW, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 SAMPLE = int(sys.argv[sys.argv.index("--sample") + 1]) if "--sample" in sys.argv else None
 OUT.mkdir(parents=True, exist_ok=True)
@@ -117,7 +119,6 @@ EN_QA = re.compile(r"^\s*(?:q(?:uestion|uery)?\s*[:\-].*?)\b(?:a(?:ns(?:wer)?)?)
 THANKS = re.compile(r"(?i)thank|धन्यवाद|आभार|ધન્યવાદ|આભાર|ਧੰਨਵਾਦ|நன்றி|ధన్యవాదాలు|ಧನ್ಯವಾದ|ধন্যবাদ")
 CALLCTX = re.compile(r"(?i)call|कॉल|काल|કોલ|ਕਾਲ|அழைப்")
 URL = re.compile(r"(?i)(?:https?://|www\.)\S+|\b[\w.-]+\.(?:gov|nic|org|com)\.in\S*|\b[\w.-]+\.(?:com|org|in)\b\S*")
-MOBILE = re.compile(r"(?<![\d-])(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)")
 REFERRAL = re.compile(r"(?i)contact|संपर्क|सम्पर्क|संपर्क|भेट द्या|ಸಂಪರ್ಕ|தொடர்பு|సంప్రదించ|સંપર્ક|ਸੰਪਰਕ|যোগাযোগ|visit\s+(?:your|nearest)|"
                       r"helpline|toll\s*free|टोल\s*फ्री|हेल्पलाइन")
 

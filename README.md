@@ -33,7 +33,7 @@ Contents: [1. How it works](#1-how-it-works) · [2. Every model call](#2-every-m
 ```
 
 1. **Data cleaning** (`clean_kcc.py`). Drop weather, market-price and garbled (`????`) rows and very short or very
-   long rows. Strip agent boilerplate and greetings, mask personal mobile numbers, collapse exact duplicates by a
+   long rows. Strip agent boilerplate and greetings, mask mobile numbers, collapse exact duplicates by a
    normalised key, and hold out 3,000 questions for testing.
 2. **Deduplication.** First exact, by normalised text. Then near-duplicate questions are merged with Param 2
    vectors (`dedup_questions.py`): leader clustering at cosine ≥ 0.96, only between questions with compatible crop
@@ -208,7 +208,7 @@ The text in `data/demo/` was produced by these steps, in order. KCC raw data: Hu
 | `pipeline/search.py` | search core: FAISS indexes, classifier, boosts, folding duplicates, panels |
 | `pipeline/classify.py`, `build_classifier.py`, `taxonomy.json` | topic and crop classifier; the 10 topics and 60 crops |
 | `pipeline/embed_api.py`, `embed_all.sh`, `apikey.py` | the only model use: Param 2 Embedding calls |
-| `pipeline/*.py` (others) | data cleaning, deduplication, crawling, chunking, tuning, calibration |
+| `pipeline/*.py` (others) | data cleaning (`privacy.py`: mobile-number mask), deduplication, crawling, chunking, tuning, calibration |
 | `pipeline/eval/` | evaluation scripts |
 | `data/demo/` | text data for the demo (vectors are computed locally) |
 | `evaluation/` | test queries, product outputs, accuracy results, relevance judgments |
@@ -219,8 +219,11 @@ The text in `data/demo/` was produced by these steps, in order. KCC raw data: Hu
 ## 6. Data and licences
 
 * **KCC call logs**: Government of India, Open Government Data (data.gov.in), via its Hugging Face mirror.
-  Personal mobile numbers are masked; official contact numbers given in answers (helplines, officers, research
-  stations) are kept as in the source.
+  Every number in mobile format is masked ("[mobile number removed]"), including officers' numbers given in
+  answers, since a work mobile cannot be told from a private one (`pipeline/privacy.py`). Toll-free numbers, short
+  codes and landlines with an area code are not in mobile format, so helplines are kept. The vectors were computed
+  before the stricter mask was applied, so 54 of the embedded texts (31 answers, 22 Telugu / Marathi answers, 1 held-out question)
+  differ from the released text only by a masked number.
 * **Vikaspedia** (vikaspedia.in): crawled politely (robots.txt respected, 1 request/s); every passage keeps its
   source URL.
 * **TNAU Crop Production Guide 2020** (TNAU Agritech Portal): every passage keeps its page number.
