@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kisan Search</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1f2a1f; --muted: #5d6b5d; --line: #e2e0d8;
+    --accent: #2f6b3a; --accent-soft: #e6f0e4; --warn: #8a5a00; --warn-soft: #fbf1dc;
+    --radius: 10px;
+    font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; }
+  header { background: var(--accent); color: #fff; padding: 18px 24px 22px; }
+  header h1 { margin: 0 0 2px; font-size: 22px; font-weight: 650; }
+  header p { margin: 0 0 14px; opacity: .85; font-size: 14px; }
+  form { display: flex; gap: 8px; max-width: 900px; }
+  input[type=search] { flex: 1; font: inherit; font-size: 17px; padding: 11px 14px; border-radius: 8px; border: 0; }
+  button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0; background: #f2c14e; color: #2a2100; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .examples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 900px; }
+  .examples span { font-size: 13px; background: rgba(255,255,255,.15); padding: 3px 10px; border-radius: 99px; cursor: pointer; }
+  .examples span:hover { background: rgba(255,255,255,.28); }
+  main { padding: 16px 24px 40px; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; min-height: 28px; color: var(--muted); font-size: 14px; }
+  .chip { background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+  .chip.unsure { background: #eee; color: var(--muted); font-weight: 500; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  h2 { font-size: 16px; margin: 0 0 2px; }
+  .panel-sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
+  .q { font-weight: 600; margin-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  .ans { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+  .ans.more { border-left-color: var(--line); }
+  .lang { display: inline-block; font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
+  .toggle { font-size: 13px; color: var(--accent); cursor: pointer; user-select: none; }
+  .langhead { font-size: 13px; font-weight: 700; color: var(--accent); margin: 14px 0 6px; text-transform: none; }
+  .langhead:first-of-type { margin-top: 0; }
+  .rtitle { font-weight: 600; }
+  .rsec { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .rtext { white-space: pre-wrap; word-break: break-word; }
+  .rfoot { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .rfoot a { color: var(--accent); }
+  .flag { background: var(--warn-soft); color: var(--warn); border-radius: 4px; padding: 0 5px; font-size: 11.5px; }
+  .empty { color: var(--muted); padding: 20px 4px; }
+  .error { background: #fde8e8; color: #8a1c1c; padding: 10px 14px; border-radius: 8px; }
+  footer { color: var(--muted); font-size: 12.5px; padding: 0 24px 30px; max-width: 1100px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kisan Search · किसान खोज</h1>
+  <p>Ask a farming question in English, हिन्दी, मराठी, తెలుగు or Roman Hindi.</p>
+  <form id="f">
+    <input type="search" id="q" placeholder="e.g. stem borer in paddy / गेहूं में खरपतवार कैसे रोकें" autocomplete="off" autofocus>
+    <button id="go" type="submit">Search</button>
+  </form>
+  <div class="examples" id="ex"></div>
+</header>
+<main>
+  <div class="status" id="status"></div>
+  <div class="grid">
+    <section>
+      <h2>Call centre results</h2>
+      <p class="panel-sub">Similar questions farmers asked the Kisan Call Centre (2019–21), with the answers they were given.</p>
+      <div id="kcc"><div class="empty">Results will appear here.</div></div>
+    </section>
+    <section>
+      <h2>Generic information</h2>
+      <p class="panel-sub">Passages from Vikaspedia and the TNAU Crop Production Guide, best matches in each language.</p>
+      <div id="refs"><div class="empty">Results will appear here.</div></div>
+    </section>
+  </div>
+</main>
+<footer>
+  Search uses only BharatGen Param 2 Embedding (one call per query). Call-centre answers are past advice for other farmers
+  and may be out of date; check doses and products with your local Krishi Vigyan Kendra before applying.
+</footer>
+<script>
+const EXAMPLES = [
+  "stem borer attack in paddy, what to spray",
+  "gehu me kharpatwar kaise roke",
+  "टमाटर में झुलसा रोग का उपचार",
+  "कापूस पिकावरील गुलाबी बोंडअळी नियंत्रण",
+  "మిరప తోటలో నల్లి నివారణ",
+  "PM Kisan ka paisa nahi aaya",
+  "buffalo not giving milk properly",
+];
+const LANG = {en: "English", hi: "हिन्दी", mr: "मराठी", te: "తెలుగు", hi_roman: "Roman Hindi", other: "Other"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("ex").innerHTML = EXAMPLES.map(e => `<span>${esc(e)}</span>`).join("");
+$("ex").addEventListener("click", ev => { if (ev.target.tagName === "SPAN") { $("q").value = ev.target.textContent; run(); } });
+$("f").addEventListener("submit", ev => { ev.preventDefault(); run(); });
+document.addEventListener("click", ev => {
+  const t = ev.target.closest(".toggle"); if (!t) return;
+  const box = document.getElementById(t.dataset.for); const open = box.hidden;
+  box.hidden = !open; t.textContent = open ? t.dataset.less : t.dataset.more;
+});
+
+function chips(r) {
+  const g = r.group_name ? `<span class="chip">Topic: ${esc(r.group_name.en)} · ${esc(r.group_name.hi)}</span>`
+                         : `<span class="chip unsure">Topic: not sure</span>`;
+  const c = r.crop ? `<span class="chip">Crop: ${esc(r.crop)}</span>` : `<span class="chip unsure">Crop: not detected</span>`;
+  return `${g}${c}<span>· ${r.timing_ms.total} ms</span>`;
+}
+
+function kccCard(it, i) {
+  const [first, ...rest] = it.answers;
+  const meta = [it.crop, it.qtype, `${it.calls} calls`, it.states.slice(0, 3).join(", "), it.years].filter(Boolean).map(esc).join(" · ");
+  const ans = a => `<div class="ans${a === first ? "" : " more"}"><span class="lang">${esc(LANG[a.lang] || a.lang)}</span>${esc(a.text)}</div>`;
+  const more = rest.length ? `<div id="m${i}" hidden>${rest.map(ans).join("")}</div>
+      <span class="toggle" data-for="m${i}" data-more="Other answers (${rest.length})" data-less="Hide">Other answers (${rest.length})</span>` : "";
+  return `<div class="card"><div class="q">${esc(it.question)}</div><div class="meta">${meta}</div>${first ? ans(first) : ""}${more}</div>`;
+}
+
+function refCard(p, id) {
+  const short = p.text.length > 420;
+  const body = short ? `${esc(p.text.slice(0, 420))}<span id="${id}" hidden>${esc(p.text.slice(420))}</span>…
+      <span class="toggle" data-for="${id}" data-more="Read more" data-less="Show less">Read more</span>` : esc(p.text);
+  const flag = p.auto_translated ? ` <span class="flag">machine-translated by the source</span>` : "";
+  const upd = p.updated ? ` · updated ${esc(String(p.updated).slice(0, 10))}` : "";
+  return `<div class="card"><div class="rtitle">${esc(p.title)}</div>${p.section ? `<div class="rsec">${esc(p.section)}</div>` : ""}
+    <div class="rtext">${body}</div>
+    <div class="rfoot">${esc(p.source)}${upd} · <a href="${esc(p.url)}" target="_blank" rel="noopener">source</a>${flag}</div></div>`;
+}
+
+async function run() {
+  const q = $("q").value.trim(); if (!q) return;
+  $("go").disabled = true; $("status").textContent = "Searching…";
+  try {
+    const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.statusText);
+    $("status").innerHTML = chips(d);
+    $("kcc").innerHTML = d.kcc.length ? d.kcc.map(kccCard).join("") : `<div class="empty">No call-centre matches.</div>`;
+    $("refs").innerHTML = d.refs.map((g, gi) => `<div class="langhead">${esc(LANG[g.lang] || g.lang)}</div>` +
+      g.passages.map((p, pi) => refCard(p, `r${gi}_${pi}`)).join("")).join("");
+    history.replaceState(null, "", `?q=${encodeURIComponent(q)}`);
+  } catch (e) {
+    $("status").innerHTML = `<div class="error">Search failed: ${esc(e.message)}</div>`;
+  } finally { $("go").disabled = false; }
+}
+const q0 = new URLSearchParams(location.search).get("q");
+if (q0) { $("q").value = q0; run(); }
+</script>
+</body>
+</html>

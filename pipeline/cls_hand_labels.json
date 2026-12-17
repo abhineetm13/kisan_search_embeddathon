@@ -1,0 +1,36 @@
+{
+ "_about": "Hand labels for classifier evaluation, assigned by reading each text (labelled by Claude for development; to be checked by the team). group: one of the 10 taxonomy ids, 'none' = fits no group, '?' = ambiguous (excluded). crop: a taxonomy crop label, null = no single listed crop, '?' = ambiguous (excluded).",
+ "refs": {
+  "8861": ["harvest_storage", null], "2700": ["nutrients_growth", null], "8433": ["seeds_sowing", "Paddy (Dhan)"],
+  "613": ["seeds_sowing", null], "8957": ["seeds_sowing", null], "2543": ["schemes", null], "1641": ["none", null],
+  "622": ["seeds_sowing", null], "9698": ["irrigation_care", null], "2553": ["schemes", null], "684": ["livestock_allied", null],
+  "2259": ["harvest_storage", null], "9626": ["none", null], "1852": ["livestock_allied", null], "1811": ["livestock_allied", null],
+  "3491": ["seeds_sowing", "?"], "4584": ["livestock_allied", null], "3048": ["credit_insurance", "Coconut"], "8040": ["weeds", null],
+  "5911": ["harvest_storage", "Sugarcane (Noble Cane)"], "3794": ["harvest_storage", null], "6520": ["livestock_allied", "Mushroom"],
+  "8003": ["weeds", null], "5067": ["nutrients_growth", null], "5312": ["harvest_storage", null], "4428": ["seeds_sowing", null],
+  "7834": ["pests_diseases", "Citrus"], "4980": ["irrigation_care", null], "6072": ["irrigation_care", "Paddy (Dhan)"],
+  "5452": ["livestock_allied", null], "11593": ["none", null], "11450": ["irrigation_care", null], "12377": ["seeds_sowing", "Banana"],
+  "10486": ["?", null], "9845": ["?", "Pearl Millet (Bajra/Bulrush Millet/Spiked Millet)"], "14489": ["pests_diseases", null],
+  "10985": ["credit_insurance", null], "10585": ["seeds_sowing", null], "14385": ["seeds_sowing", "?"], "10766": ["schemes", null],
+  "14359": ["harvest_storage", "Onion"], "13783": ["pests_diseases", "Cotton (Kapas)"], "14074": ["nutrients_growth", "Groundnut (pea nut/mung phalli)"],
+  "13481": ["?", "Sugarcane (Noble Cane)"], "13571": ["irrigation_care", "Sugarcane (Noble Cane)"], "15572": ["seeds_sowing", "Paddy (Dhan)"],
+  "18268": ["nutrients_growth", "Paddy (Dhan)"], "19484": ["harvest_storage", "Tomato"], "15604": ["livestock_allied", null],
+  "15820": ["?", "Paddy (Dhan)"], "16893": ["nutrients_growth", "Pearl Millet (Bajra/Bulrush Millet/Spiked Millet)"],
+  "19537": ["nutrients_growth", null], "19273": ["livestock_allied", null], "15217": ["seeds_sowing", "Banana"],
+  "18386": ["seeds_sowing", "Bengal Gram (Gram/Chick Pea/Kabuli/Chana)"], "17343": ["none", null], "16579": ["schemes", null],
+  "18894": ["weeds", "Green Gram (Moong Bean/ Moong)"], "16852": ["pests_diseases", null], "16921": ["seeds_sowing", null]
+ },
+ "faq": {
+  "faq_hi-3673": ["pests_diseases", "Sesame (Gingelly/Til)/Sesamum"], "faq_hi-3667": ["pests_diseases", "Paddy (Dhan)"],
+  "faq_hi-7015": ["?", "Apple"], "faq_hi-5619": ["seeds_sowing", "Wheat"], "faq_hi-7018": ["nutrients_growth", "Apple"],
+  "faq_hi-3621": ["nutrients_growth", "Wheat"], "faq_hi-3668": ["pests_diseases", "Paddy (Dhan)"], "faq_hi-3624": ["nutrients_growth", "Wheat"],
+  "faq_hi-5599": ["seeds_sowing", "Wheat"], "faq_hi-3639": ["nutrients_growth", "Sesame (Gingelly/Til)/Sesamum"],
+  "faq_mr-12966": ["harvest_storage", "Orange"], "faq_mr-12579": ["harvest_storage", null], "faq_mr-12863": ["?", null],
+  "faq_mr-11657": ["none", null], "faq_mr-10662": ["credit_insurance", null], "faq_mr-13668": ["nutrients_growth", "Sugarcane (Noble Cane)"],
+  "faq_mr-10011": ["irrigation_care", null], "faq_mr-10219": ["?", null], "faq_mr-11842": ["nutrients_growth", null], "faq_mr-11415": ["none", null],
+  "faq_te-16247": ["?", "Maize (Makka)"], "faq_te-16238": ["pests_diseases", "Cotton (Kapas)"], "faq_te-16259": ["seeds_sowing", "Turmeric"],
+  "faq_te-16249": ["seeds_sowing", "Maize (Makka)"], "faq_te-16206": ["pests_diseases", "Sugarcane (Noble Cane)"],
+  "faq_te-16254": ["?", null], "faq_te-16242": ["seeds_sowing", "Maize (Makka)"], "faq_te-16244": ["nutrients_growth", "Maize (Makka)"],
+  "faq_te-16250": ["harvest_storage", "Maize (Makka)"], "faq_te-17063": ["irrigation_care", "Maize (Makka)"]
+ }
+}

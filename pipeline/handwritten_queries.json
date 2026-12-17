@@ -1,0 +1,100 @@
+[
+ {"id":"wheat_weed","crop":"wheat","qtype":"Weed Management","q":{
+  "en":"how to control weeds in wheat",
+  "hi":"गेहूं में खरपतवार कैसे नियंत्रित करें",
+  "hi_roman":"gehu me kharpatwar kaise roke",
+  "pa":"ਕਣਕ ਵਿੱਚ ਨਦੀਨਾਂ ਦੀ ਰੋਕਥਾਮ ਕਿਵੇਂ ਕਰੀਏ"}},
+ {"id":"paddy_stemborer","crop":"paddy|rice|dhan","qtype":"Plant Protection","q":{
+  "en":"stem borer attack in paddy, what to spray",
+  "hi":"धान में तना छेदक कीट लगा है क्या दवा डालें",
+  "hi_roman":"dhan me tana chedak keet laga hai kya dawa dale",
+  "ta":"நெல்லில் தண்டு துளைப்பான் தாக்குதலுக்கு என்ன மருந்து தெளிக்க வேண்டும்"}},
+ {"id":"cotton_pbw","crop":"cotton|kapas","qtype":"Plant Protection","q":{
+  "en":"pink bollworm control in cotton",
+  "hi":"कपास में गुलाबी सुंडी का नियंत्रण",
+  "hi_roman":"kapas me gulabi sundi ka upay",
+  "mr":"कापसावरील गुलाबी बोंड अळीचे नियंत्रण कसे करावे",
+  "gu":"કપાસમાં ગુલાબી ઇયળનું નિયંત્રણ"}},
+ {"id":"tomato_leafcurl","crop":"tomato","qtype":"Plant Protection","q":{
+  "en":"leaf curl virus in tomato",
+  "hi":"टमाटर की पत्तियां मुड़ रही हैं क्या करें",
+  "hi_roman":"tamatar ki pattiyan mud rahi hai",
+  "te":"టమాటాలో ఆకు ముడత నివారణ"}},
+ {"id":"onion_thrips","crop":"onion","qtype":"Plant Protection","q":{
+  "en":"thrips in onion crop",
+  "hi":"प्याज में थ्रिप्स कीट का नियंत्रण",
+  "hi_roman":"pyaj me thrips ka ilaj",
+  "mr":"कांद्यावरील फुलकिडे नियंत्रण"}},
+ {"id":"mustard_aphid","crop":"mustard","qtype":"Plant Protection","q":{
+  "en":"aphid attack on mustard",
+  "hi":"सरसों में माहू कीट लग गया है",
+  "hi_roman":"sarso me mahu lag gaya"}},
+ {"id":"wheat_fert","crop":"wheat","qtype":"Nutrient Management|Fertilizer Use and Availability","q":{
+  "en":"how much urea and DAP for wheat per acre",
+  "hi":"गेहूं में प्रति एकड़ कितना यूरिया और डीएपी डालें",
+  "hi_roman":"gehun me kitna urea aur dap dale",
+  "pa":"ਕਣਕ ਲਈ ਪ੍ਰਤੀ ਏਕੜ ਕਿੰਨੀ ਯੂਰੀਆ ਅਤੇ ਡੀਏਪੀ ਪਾਈਏ"}},
+ {"id":"soy_variety","crop":"soybean|soyabean","qtype":"Varieties","q":{
+  "en":"best varieties of soybean",
+  "hi":"सोयाबीन की अच्छी किस्में बताइए",
+  "hi_roman":"soyabean ki achhi kisme batao",
+  "mr":"सोयाबीनचे चांगले वाण कोणते"}},
+ {"id":"pmkisan","crop":null,"qtype":"Government Schemes","q":{
+  "en":"PM Kisan installment not received",
+  "hi":"पीएम किसान की किस्त नहीं आई",
+  "hi_roman":"pm kisan ki kist nahi aayi",
+  "ta":"பிஎம் கிசான் தவணை வரவில்லை",
+  "bn":"পিএম কিষাণের কিস্তি পাইনি"}},
+ {"id":"crop_insurance","crop":null,"qtype":"Crop Insurance|Government Schemes","q":{
+  "en":"how to claim crop insurance for damaged crop",
+  "hi":"फसल खराब होने पर फसल बीमा का क्लेम कैसे करें",
+  "hi_roman":"fasal bima claim kaise kare",
+  "gu":"પાક વીમાનો દાવો કેવી રીતે કરવો"}},
+ {"id":"brinjal_fsb","crop":"brinjal|baingan","qtype":"Plant Protection","q":{
+  "en":"fruit and shoot borer in brinjal",
+  "hi":"बैंगन में तना और फल छेदक",
+  "hi_roman":"baingan me fal chedak keet",
+  "kn":"ಬದನೆಯಲ್ಲಿ ಕಾಯಿ ಮತ್ತು ಕುಡಿ ಕೊರಕ ಹುಳುವಿನ ನಿಯಂತ್ರಣ"}},
+ {"id":"chilli_curl","crop":"chilli|chillies|mirch","qtype":"Plant Protection","q":{
+  "en":"chilli leaves curling",
+  "hi":"मिर्च की पत्ती मुड़ने का उपचार",
+  "hi_roman":"mirchi ki patti mudna",
+  "te":"మిరపలో ఆకు ముడత నివారణ"}},
+ {"id":"paddy_zinc","crop":"paddy|rice|dhan","qtype":"Nutrient Management|Fertilizer Use and Availability","q":{
+  "en":"zinc deficiency in paddy, leaves turning brown",
+  "hi":"धान में जिंक की कमी का उपचार",
+  "hi_roman":"dhan me zinc ki kami",
+  "bn":"ধানে দস্তার অভাব হলে কী করব"}},
+ {"id":"sugarcane_borer","crop":"sugarcane|ganna","qtype":"Plant Protection","q":{
+  "en":"top borer in sugarcane",
+  "hi":"गन्ने में चोटी बेधक कीट",
+  "hi_roman":"ganne me choti bedhak"}},
+ {"id":"groundnut_tikka","crop":"groundnut|ground nut|peanut","qtype":"Plant Protection","q":{
+  "en":"tikka leaf spot disease in groundnut",
+  "hi":"मूंगफली में टिक्का रोग",
+  "hi_roman":"mungfali me tikka rog",
+  "gu":"મગફળીમાં ટિક્કા રોગ"}},
+ {"id":"potato_blight","crop":"potato","qtype":"Plant Protection","q":{
+  "en":"late blight in potato",
+  "hi":"आलू में पछेती झुलसा रोग",
+  "hi_roman":"aloo me pacheti jhulsa"}},
+ {"id":"gram_podborer","crop":"bengal gram|chick ?pea|chana|\\bgram\\b","qtype":"Plant Protection","q":{
+  "en":"pod borer in chickpea",
+  "hi":"चने में फली छेदक कीट",
+  "hi_roman":"chane me fali chedak",
+  "mr":"हरभऱ्यावरील घाटे अळी नियंत्रण"}},
+ {"id":"maize_faw","crop":"maize|makka|corn","qtype":"Plant Protection","q":{
+  "en":"fall armyworm in maize",
+  "hi":"मक्का में फॉल आर्मीवर्म",
+  "hi_roman":"makka me sainik keet",
+  "kn":"ಮೆಕ್ಕೆಜೋಳದಲ್ಲಿ ಸೈನಿಕ ಹುಳು"}},
+ {"id":"mango_fruitdrop","crop":"mango","qtype":null,"q":{
+  "en":"fruit drop in mango",
+  "hi":"आम के फल झड़ रहे हैं",
+  "hi_roman":"aam ke fal jhad rahe hai"}},
+ {"id":"paddy_variety","crop":"paddy|rice|dhan","qtype":"Varieties","q":{
+  "en":"high yielding paddy varieties",
+  "hi":"धान की अधिक उपज वाली किस्में",
+  "hi_roman":"dhan ki zyada paidawar wali kisme",
+  "ta":"அதிக மகசூல் தரும் நெல் ரகங்கள்"}}
+]

@@ -1,0 +1,127 @@
+{
+ "pool_rows": 5681024,
+ "pool_unique_pairs": 2884374,
+ "pool_unique_questions": 1186123,
+ "corpus_questions": 50000,
+ "corpus_answer_native_pct": 79.1,
+ "docs_per_s_questions": 1268,
+ "docs_per_s_answers": 699,
+ "paraphrase_instr_2048": {
+  "R@1": 0.227,
+  "R@5": 0.38,
+  "R@10": 0.43,
+  "MRR": 0.291
+ },
+ "paraphrase_instr_512": {
+  "R@1": 0.222,
+  "R@5": 0.37,
+  "R@10": 0.428,
+  "MRR": 0.287
+ },
+ "paraphrase_noinstr_2048": {
+  "R@1": 0.265,
+  "R@5": 0.405,
+  "R@10": 0.46,
+  "MRR": 0.324
+ },
+ "paraphrase_noinstr_512": {
+  "R@1": 0.265,
+  "R@5": 0.398,
+  "R@10": 0.455,
+  "MRR": 0.321
+ },
+ "label_crop@1": 0.657,
+ "label_crop@5_frac": 0.59,
+ "label_qtype@1": 0.615,
+ "label_qtype@5_frac": 0.604,
+ "q2a_2048": {
+  "R@1": 0.062,
+  "R@5": 0.148,
+  "R@10": 0.195,
+  "MRR": 0.098
+ },
+ "q2a_512": {
+  "R@1": 0.058,
+  "R@5": 0.133,
+  "R@10": 0.175,
+  "MRR": 0.093
+ },
+ "handwritten_by_lang": {
+  "en": {
+   "crop5": 0.911,
+   "qtype5": 0.863,
+   "ans_crop5": 0.689,
+   "overlap_en@10": 1.0,
+   "top1_sim": 0.886
+  },
+  "hi": {
+   "crop5": 0.756,
+   "qtype5": 0.884,
+   "ans_crop5": 0.8,
+   "overlap_en@10": 0.43,
+   "top1_sim": 0.845
+  },
+  "hi_roman": {
+   "crop5": 0.722,
+   "qtype5": 0.737,
+   "ans_crop5": 0.311,
+   "overlap_en@10": 0.075,
+   "top1_sim": 0.794
+  },
+  "other_indic": {
+   "crop5": 0.44,
+   "qtype5": 0.811,
+   "ans_crop5": 0.747,
+   "overlap_en@10": 0.3,
+   "top1_sim": 0.815
+  }
+ },
+ "handwritten_by_lang_n": {
+  "en": 20,
+  "hi": 20,
+  "hi_roman": 20,
+  "other_indic": 18
+ },
+ "handwritten_by_specific_lang": {
+  "bn": {
+   "crop5": 0.0,
+   "overlap_en@10": 0.4
+  },
+  "en": {
+   "crop5": 0.91,
+   "overlap_en@10": 1.0
+  },
+  "gu": {
+   "crop5": 0.6,
+   "overlap_en@10": 0.43
+  },
+  "hi": {
+   "crop5": 0.76,
+   "overlap_en@10": 0.43
+  },
+  "hi_roman": {
+   "crop5": 0.72,
+   "overlap_en@10": 0.08
+  },
+  "kn": {
+   "crop5": 0.5,
+   "overlap_en@10": 0.05
+  },
+  "mr": {
+   "crop5": 0.45,
+   "overlap_en@10": 0.38
+  },
+  "pa": {
+   "crop5": 0.4,
+   "overlap_en@10": 0.35
+  },
+  "ta": {
+   "crop5": 0.4,
+   "overlap_en@10": 0.33
+  },
+  "te": {
+   "crop5": 0.5,
+   "overlap_en@10": 0.0
+  }
+ }
+}

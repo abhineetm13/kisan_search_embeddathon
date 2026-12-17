@@ -1,0 +1,916 @@
+{
+ "_about": "Fixed semantic groups and crop list. Groups and crops are defined here first; Param 2 Embedding is then used only to assign queries and documents to them (nearest prototype). kcc_qtypes lists the KCC query types that map to each group; they are used only to evaluate the classifier. Example phrases are hand-written for this config in English, Hindi, Roman-script Hindi, Marathi and Telugu. other_groups holds an 'other' class for questions that fit none of the groups (weather, helplines, registration); items assigned to it get no group.",
+ "groups": [
+  {
+   "id": "pests_diseases",
+   "name": "Pests and diseases",
+   "name_hi": "कीट और रोग",
+   "description": "Pests and diseases of crops: insects, caterpillars, borers, sucking pests, termites, fungal, bacterial and viral diseases, leaf spots, wilting and rotting, and how to control them with sprays or bio-pesticides.",
+   "examples": [
+    "insect attack in the crop, what should I spray",
+    "control of fungal disease and leaf spots",
+    "whitefly and thrips control",
+    "fruit borer control",
+    "फसल में कीट लग गया है कौन सी दवा डालें",
+    "पत्तियों पर धब्बे रोग का उपचार",
+    "इल्ली और सुंडी का नियंत्रण",
+    "fasal me keet laga hai kya dawa dale",
+    "patti me rog lag gaya hai",
+    "sundi ka ilaj batao",
+    "पिकावर कीड पडली आहे कोणती फवारणी करावी",
+    "बुरशीजन्य रोगाचे नियंत्रण",
+    "పంటకు పురుగు పట్టింది ఏ మందు పిచికారీ చేయాలి",
+    "ఆకు మచ్చ తెగులు నివారణ"
+   ],
+   "kcc_qtypes": [
+    "Plant Protection",
+    "Disease Management",
+    "Bio-Pesticides and Bio-Fertilizers",
+    "Disease Reporting"
+   ]
+  },
+  {
+   "id": "weeds",
+   "name": "Weeds",
+   "name_hi": "खरपतवार",
+   "description": "Weeds in the field: controlling grasses and broad-leaf weeds, herbicides and weedicides, pre-emergence and post-emergence sprays, hand weeding.",
+   "examples": [
+    "weed control in the field",
+    "which herbicide for broad leaf weeds",
+    "too much grass in my crop",
+    "खरपतवार नियंत्रण के लिए कौन सी दवा",
+    "खेत में घास बहुत उग गई है",
+    "kharpatwar kaise roke",
+    "ghas marne ki dawa batao",
+    "तण नियंत्रण कसे करावे",
+    "तणनाशक कोणते वापरावे",
+    "కలుపు నివారణ ఎలా",
+    "కలుపు మందు ఏది వాడాలి"
+   ],
+   "kcc_qtypes": [
+    "Weed Management"
+   ]
+  },
+  {
+   "id": "nutrients_growth",
+   "name": "Nutrients, fertilisers and crop growth",
+   "name_hi": "पोषण, खाद और बढ़वार",
+   "description": "Nutrients, fertilisers and crop growth: fertiliser doses such as urea, DAP and potash, micronutrients like zinc and boron, nutrient deficiency, yellowing, poor growth, flowering and fruit setting, growth promoters, soil testing, manure, compost and organic farming.",
+   "examples": [
+    "fertilizer dose per acre",
+    "leaves turning yellow due to nutrient deficiency",
+    "how to increase growth and flowering",
+    "soil testing",
+    "प्रति एकड़ कितना यूरिया और डीएपी डालें",
+    "पौधों की बढ़वार नहीं हो रही है",
+    "मिट्टी की जांच कैसे कराएं",
+    "kitna urea dale",
+    "badhwar ke liye kya dale",
+    "zinc ki kami ka upay",
+    "खताची मात्रा किती द्यावी",
+    "पिकाची वाढ होत नाही",
+    "ఎరువుల మోతాదు ఎంత",
+    "పంట ఎదుగుదల కోసం ఏమి వేయాలి"
+   ],
+   "kcc_qtypes": [
+    "Nutrient Management",
+    "Fertilizer Use and Availability",
+    "Soil Testing",
+    "Soil Health Card",
+    "Organic Farming"
+   ]
+  },
+  {
+   "id": "seeds_sowing",
+   "name": "Seeds, varieties and sowing",
+   "name_hi": "बीज, किस्में और बुवाई",
+   "description": "Seeds, varieties and sowing: improved and high-yielding varieties, where to get seed, seed rate, seed treatment, sowing and planting time, spacing, nursery raising, field preparation and planting material.",
+   "examples": [
+    "best variety for high yield",
+    "sowing time and seed rate",
+    "seed treatment before sowing",
+    "where can I get good seed",
+    "अच्छी किस्में कौन सी हैं",
+    "बुवाई का सही समय क्या है",
+    "बीज दर कितनी रखें",
+    "achhi kism batao",
+    "buvai kab kare",
+    "beej kaha milega",
+    "सुधारित वाण कोणते",
+    "पेरणी कधी करावी",
+    "మంచి రకాలు ఏవి",
+    "విత్తే సమయం ఎప్పుడు"
+   ],
+   "kcc_qtypes": [
+    "Varieties",
+    "Seeds",
+    "Seeds and Planting Material",
+    "Field Preparation",
+    "Nursery Management",
+    "Vegetative Propagation and Tissue Culture",
+    "Sowing Time and Weather"
+   ]
+  },
+  {
+   "id": "irrigation_care",
+   "name": "Irrigation and crop care",
+   "name_hi": "सिंचाई और फसल देखभाल",
+   "description": "Irrigation and crop care: when and how much to water, drip and sprinkler irrigation, pruning and training of trees, intercultural operations, general crop management practices, mulching and farm machinery.",
+   "examples": [
+    "when should I irrigate the crop",
+    "drip irrigation system",
+    "pruning of fruit trees",
+    "farm machinery for sowing",
+    "सिंचाई कब करें",
+    "ड्रिप सिंचाई",
+    "पेड़ों की कटाई छंटाई",
+    "sichai kab kare",
+    "pani kitni baar dena hai",
+    "पाणी कधी द्यावे",
+    "ठिबक सिंचन",
+    "నీరు ఎప్పుడు పెట్టాలి",
+    "బిందు సేద్యం"
+   ],
+   "kcc_qtypes": [
+    "Cultural Practices",
+    "Water Management",
+    "Water Management, Micro Irrigation",
+    "Agriculture Mechanization",
+    "Plasticulture",
+    "Old/Senile Orchard Rejuvenation",
+    "Integrated Farming"
+   ]
+  },
+  {
+   "id": "harvest_storage",
+   "name": "Harvest, storage and processing",
+   "name_hi": "कटाई, भंडारण और प्रसंस्करण",
+   "description": "Harvest, storage and processing: when and how to harvest, drying, grading, storing grain safely, storage pests, cold storage, packaging, processing and value addition.",
+   "examples": [
+    "right time to harvest",
+    "how to store grain safely",
+    "post harvest processing and packaging",
+    "कटाई का सही समय",
+    "अनाज का भंडारण कैसे करें",
+    "katai kab kare",
+    "anaj ko kaise store kare",
+    "काढणी कधी करावी",
+    "धान्य साठवण कशी करावी",
+    "కోత ఎప్పుడు కోయాలి",
+    "ధాన్యం నిల్వ ఎలా"
+   ],
+   "kcc_qtypes": [
+    "Post Harvest Management (Cleaning, Grading, Packaging, Food Processing, Cool Chain etc.)",
+    "Storage",
+    "Post Harvest Preservation",
+    "Cold Storage"
+   ]
+  },
+  {
+   "id": "schemes",
+   "name": "Government schemes and subsidies",
+   "name_hi": "सरकारी योजनाएं और अनुदान",
+   "description": "Government schemes and subsidies: PM-Kisan instalments, registration and eKYC, subsidies on equipment, seeds and solar pumps, farmer registration portals, training programmes and how to apply.",
+   "examples": [
+    "PM Kisan instalment not received",
+    "subsidy on tractor and farm equipment",
+    "how to apply for a government scheme",
+    "पीएम किसान की किस्त नहीं आई",
+    "सरकारी योजना में अनुदान",
+    "किसान पंजीकरण कैसे करें",
+    "pm kisan ka paisa nahi aaya",
+    "subsidy kaise milegi",
+    "yojana ki jankari do",
+    "पीएम किसानचा हप्ता आला नाही",
+    "अनुदान योजना",
+    "పీఎం కిసాన్ డబ్బులు రాలేదు",
+    "ప్రభుత్వ పథకాలు సబ్సిడీ"
+   ],
+   "kcc_qtypes": [
+    "Government Schemes",
+    "Training and Exposure Visits"
+   ]
+  },
+  {
+   "id": "credit_insurance",
+   "name": "Credit and insurance",
+   "name_hi": "ऋण और बीमा",
+   "description": "Credit and insurance: crop insurance and claims (PMFBY), Kisan Credit Card, farm loans, loan waiver, bank interest and repayment.",
+   "examples": [
+    "crop insurance claim for damaged crop",
+    "how to get a kisan credit card",
+    "farm loan from the bank",
+    "फसल बीमा का क्लेम कैसे करें",
+    "किसान क्रेडिट कार्ड कैसे बनवाएं",
+    "कर्ज माफी",
+    "fasal bima claim kaise kare",
+    "kcc loan kaise milega",
+    "पीक विमा भरपाई",
+    "पीक कर्ज",
+    "పంట బీమా క్లెయిమ్",
+    "రైతు రుణం"
+   ],
+   "kcc_qtypes": [
+    "Crop Insurance",
+    "Credit"
+   ]
+  },
+  {
+   "id": "market",
+   "name": "Market and prices",
+   "name_hi": "बाजार और भाव",
+   "description": "Market and prices: mandi rates, selling produce, minimum support price (MSP), government procurement centres, e-NAM and marketing.",
+   "examples": [
+    "today's mandi rate",
+    "where to sell my produce",
+    "MSP of wheat",
+    "मंडी भाव क्या है",
+    "फसल कहां बेचें",
+    "समर्थन मूल्य",
+    "mandi bhav kya hai",
+    "fasal kaha beche",
+    "बाजारभाव काय आहे",
+    "हमीभाव",
+    "మార్కెట్ ధర ఎంత",
+    "మద్దతు ధర"
+   ],
+   "kcc_qtypes": [
+    "Market Information"
+   ]
+  },
+  {
+   "id": "livestock_allied",
+   "name": "Livestock, fisheries and allied activities",
+   "name_hi": "पशुपालन, मत्स्य और संबद्ध",
+   "description": "Livestock, fisheries and allied activities: cows, buffaloes, goats, sheep and poultry, dairy, animal diseases, feed and breeding, fish farming and ponds, beekeeping and mushroom cultivation.",
+   "examples": [
+    "cow is not giving milk",
+    "fish pond management",
+    "poultry farming",
+    "goat rearing",
+    "भैंस दूध नहीं दे रही",
+    "पशुओं का चारा",
+    "मछली पालन",
+    "gai ko bukhar hai",
+    "bakri palan ki jankari",
+    "जनावरांचे आजार",
+    "मत्स्यपालन",
+    "పశువులకు జబ్బు",
+    "చేపల పెంపకం"
+   ],
+   "kcc_qtypes": [
+    "Animal Production (Piggery, Goatery, Sheep Farming etc.)",
+    "Tank, Pond and Reservoir Management",
+    "Cattle shed Planning and Management",
+    "Dairy Production",
+    "Animal Nutrition",
+    "Animal Breeding",
+    "Mushroom Production",
+    "Fish Fingerling Production",
+    "Livestock Products Processing and Packaging",
+    "Fishery Nutrition",
+    "Water Testing for Fish Production",
+    "Artificial Insemination",
+    "Fishery Mechanization",
+    "Freshwater Pearl Farming.",
+    "Freshwater pearl culture",
+    "Breeding of freshwater prawn",
+    "Fish Dressing Drying",
+    "Magur Breeding and Culture",
+    "Breeding and culture of ornamental fish",
+    "Beekeeping",
+    "Coastal Aquaculture",
+    "Fishing Harbours and Landing Centre",
+    "Seaweed Cultivation",
+    "Deep Sea Fishing and Processing"
+   ]
+  }
+ ],
+ "crops": [
+  {
+   "label": "Paddy (Dhan)",
+   "names": [
+    "paddy rice crop",
+    "धान की फसल",
+    "dhan ki fasal",
+    "भात पीक",
+    "వరి పంట"
+   ]
+  },
+  {
+   "label": "Wheat",
+   "names": [
+    "wheat crop",
+    "गेहूं की फसल",
+    "gehu ki fasal",
+    "गहू पीक",
+    "గోధుమ పంట"
+   ]
+  },
+  {
+   "label": "Cotton (Kapas)",
+   "names": [
+    "cotton crop",
+    "कपास की फसल",
+    "kapas ki fasal",
+    "कापूस पीक",
+    "పత్తి పంట"
+   ]
+  },
+  {
+   "label": "Chillies",
+   "names": [
+    "chilli crop",
+    "मिर्च की फसल",
+    "mirch ki fasal",
+    "मिरची पीक",
+    "మిరప పంట"
+   ]
+  },
+  {
+   "label": "Bengal Gram (Gram/Chick Pea/Kabuli/Chana)",
+   "names": [
+    "chickpea gram crop",
+    "चने की फसल",
+    "chana ki fasal",
+    "हरभरा पीक",
+    "శనగ పంట"
+   ]
+  },
+  {
+   "label": "Onion",
+   "names": [
+    "onion crop",
+    "प्याज की फसल",
+    "pyaj ki fasal",
+    "कांदा पीक",
+    "ఉల్లి పంట"
+   ]
+  },
+  {
+   "label": "Mustard",
+   "names": [
+    "mustard crop",
+    "सरसों की फसल",
+    "sarson ki fasal",
+    "मोहरी पीक",
+    "ఆవాల పంట"
+   ]
+  },
+  {
+   "label": "Tomato",
+   "names": [
+    "tomato crop",
+    "टमाटर की फसल",
+    "tamatar ki fasal",
+    "टोमॅटो पीक",
+    "టమాటా పంట"
+   ]
+  },
+  {
+   "label": "Groundnut (pea nut/mung phalli)",
+   "names": [
+    "groundnut peanut crop",
+    "मूंगफली की फसल",
+    "mungfali ki fasal",
+    "भुईमूग पीक",
+    "వేరుశనగ పంట"
+   ]
+  },
+  {
+   "label": "Brinjal",
+   "names": [
+    "brinjal eggplant crop",
+    "बैंगन की फसल",
+    "baingan ki fasal",
+    "वांगी पीक",
+    "వంకాయ పంట"
+   ]
+  },
+  {
+   "label": "Mango",
+   "names": [
+    "mango tree orchard",
+    "आम का पेड़ और बाग",
+    "aam ka bagicha",
+    "आंबा बाग",
+    "మామిడి తోట"
+   ]
+  },
+  {
+   "label": "Sugarcane (Noble Cane)",
+   "names": [
+    "sugarcane crop",
+    "गन्ने की फसल",
+    "ganne ki fasal",
+    "ऊस पीक",
+    "చెరకు పంట"
+   ]
+  },
+  {
+   "label": "Potato",
+   "names": [
+    "potato crop",
+    "आलू की फसल",
+    "aloo ki fasal",
+    "बटाटा पीक",
+    "బంగాళాదుంప పంట"
+   ]
+  },
+  {
+   "label": "Maize (Makka)",
+   "names": [
+    "maize corn crop",
+    "मक्का की फसल",
+    "makka ki fasal",
+    "मका पीक",
+    "మొక్కజొన్న పంట"
+   ]
+  },
+  {
+   "label": "Cumin",
+   "names": [
+    "cumin crop",
+    "जीरे की फसल",
+    "jeera ki fasal",
+    "जिरे पीक",
+    "జీలకర్ర పంట"
+   ]
+  },
+  {
+   "label": "Green Gram (Moong Bean/ Moong)",
+   "names": [
+    "green gram moong crop",
+    "मूंग की फसल",
+    "moong ki fasal",
+    "मूग पीक",
+    "పెసర పంట"
+   ]
+  },
+  {
+   "label": "Apple",
+   "names": [
+    "apple orchard",
+    "सेब का बागीचा",
+    "seb ka bagicha",
+    "सफरचंद बाग",
+    "ఆపిల్ తోట"
+   ]
+  },
+  {
+   "label": "Bhindi(Okra/Ladysfinger)",
+   "names": [
+    "okra lady finger crop",
+    "भिंडी की फसल",
+    "bhindi ki fasal",
+    "भेंडी पीक",
+    "బెండ పంట"
+   ]
+  },
+  {
+   "label": "Soybean (bhat)",
+   "names": [
+    "soybean crop",
+    "सोयाबीन की फसल",
+    "soyabean ki fasal",
+    "सोयाबीन पीक",
+    "సోయాబీన్ పంట"
+   ]
+  },
+  {
+   "label": "Garlic",
+   "names": [
+    "garlic crop",
+    "लहसुन की फसल",
+    "lahsun ki fasal",
+    "लसूण पीक",
+    "వెల్లుల్లి పంట"
+   ]
+  },
+  {
+   "label": "Black Gram (urd bean)",
+   "names": [
+    "black gram urad crop",
+    "उड़द की फसल",
+    "urad ki fasal",
+    "उडीद पीक",
+    "మినుము పంట"
+   ]
+  },
+  {
+   "label": "Pea (Vegetable)",
+   "names": [
+    "green pea crop",
+    "मटर की फसल",
+    "matar ki fasal",
+    "वाटाणा पीक",
+    "బఠానీ పంట"
+   ]
+  },
+  {
+   "label": "Pigeon pea (red gram/arhar/tur)",
+   "names": [
+    "pigeon pea red gram crop",
+    "अरहर की फसल",
+    "arhar tur ki fasal",
+    "तूर पीक",
+    "కంది పంట"
+   ]
+  },
+  {
+   "label": "Citrus",
+   "names": [
+    "citrus orchard kinnow mosambi",
+    "नींबू वर्गीय फल बाग",
+    "kinnu mosambi ka bagicha",
+    "मोसंबी बाग",
+    "బత్తాయి తోట"
+   ]
+  },
+  {
+   "label": "Coconut",
+   "names": [
+    "coconut palm",
+    "नारियल का पेड़",
+    "nariyal ka ped",
+    "नारळ बाग",
+    "కొబ్బరి తోట"
+   ]
+  },
+  {
+   "label": "Banana",
+   "names": [
+    "banana plantation",
+    "केले की फसल",
+    "kele ki fasal",
+    "केळी बाग",
+    "అరటి తోట"
+   ]
+  },
+  {
+   "label": "Cucumber",
+   "names": [
+    "cucumber crop",
+    "खीरे की फसल",
+    "kheera ki fasal",
+    "काकडी पीक",
+    "దోసకాయ పంట"
+   ]
+  },
+  {
+   "label": "Bottle Gourd",
+   "names": [
+    "bottle gourd crop",
+    "लौकी की फसल",
+    "lauki ki fasal",
+    "दुधी भोपळा पीक",
+    "సొరకాయ పంట"
+   ]
+  },
+  {
+   "label": "Sesame (Gingelly/Til)/Sesamum",
+   "names": [
+    "sesame til crop",
+    "तिल की फसल",
+    "til ki fasal",
+    "तीळ पीक",
+    "నువ్వుల పంట"
+   ]
+  },
+  {
+   "label": "Papaya",
+   "names": [
+    "papaya plantation",
+    "पपीते की फसल",
+    "papita ki fasal",
+    "पपई बाग",
+    "బొప్పాయి తోట"
+   ]
+  },
+  {
+   "label": "Bitter Gourd",
+   "names": [
+    "bitter gourd crop",
+    "करेले की फसल",
+    "karela ki fasal",
+    "कारले पीक",
+    "కాకర పంట"
+   ]
+  },
+  {
+   "label": "Pearl Millet (Bajra/Bulrush Millet/Spiked Millet)",
+   "names": [
+    "pearl millet bajra crop",
+    "बाजरे की फसल",
+    "bajra ki fasal",
+    "बाजरी पीक",
+    "సజ్జ పంట"
+   ]
+  },
+  {
+   "label": "Guava",
+   "names": [
+    "guava orchard",
+    "अमरूद का बाग",
+    "amrud ka bagicha",
+    "पेरू बाग",
+    "జామ తోట"
+   ]
+  },
+  {
+   "label": "Cauliflower",
+   "names": [
+    "cauliflower crop",
+    "फूलगोभी की फसल",
+    "phool gobhi ki fasal",
+    "फुलकोबी पीक",
+    "కాలీఫ్లవర్ పంట"
+   ]
+  },
+  {
+   "label": "Watermelon",
+   "names": [
+    "watermelon crop",
+    "तरबूज की फसल",
+    "tarbooj ki fasal",
+    "कलिंगड पीक",
+    "పుచ్చకాయ పంట"
+   ]
+  },
+  {
+   "label": "Coriander",
+   "names": [
+    "coriander crop",
+    "धनिये की फसल",
+    "dhaniya ki fasal",
+    "कोथिंबीर पीक",
+    "కొత్తిమీర పంట"
+   ]
+  },
+  {
+   "label": "Pomegranate",
+   "names": [
+    "pomegranate orchard",
+    "अनार का बाग",
+    "anar ka bagicha",
+    "डाळिंब बाग",
+    "దానిమ్మ తోట"
+   ]
+  },
+  {
+   "label": "Lemon",
+   "names": [
+    "lemon lime tree",
+    "नींबू का पेड़",
+    "nimbu ka ped",
+    "लिंबू बाग",
+    "నిమ్మ తోట"
+   ]
+  },
+  {
+   "label": "Mentha",
+   "names": [
+    "mentha mint crop",
+    "मेंथा पुदीने की फसल",
+    "mentha ki fasal",
+    "पुदिना पीक",
+    "పుదీనా పంట"
+   ]
+  },
+  {
+   "label": "Guar",
+   "names": [
+    "cluster bean guar crop",
+    "ग्वार की फसल",
+    "gwar ki fasal",
+    "गवार पीक",
+    "గోరుచిక్కుడు పంట"
+   ]
+  },
+  {
+   "label": "Castor (Rehri, Rendi, Arandi)",
+   "names": [
+    "castor crop",
+    "अरंडी की फसल",
+    "arandi ki fasal",
+    "एरंडी पीक",
+    "ఆముదం పంట"
+   ]
+  },
+  {
+   "label": "Sorghum (Jowar/Great Millet)",
+   "names": [
+    "sorghum jowar crop",
+    "ज्वार की फसल",
+    "jowar ki fasal",
+    "ज्वारी पीक",
+    "జొన్న పంట"
+   ]
+  },
+  {
+   "label": "Pumpkin",
+   "names": [
+    "pumpkin crop",
+    "कद्दू की फसल",
+    "kaddu ki fasal",
+    "भोपळा पीक",
+    "గుమ్మడి పంట"
+   ]
+  },
+  {
+   "label": "Lentil (Masur)",
+   "names": [
+    "lentil masoor crop",
+    "मसूर की फसल",
+    "masoor ki fasal",
+    "मसूर पीक",
+    "మసూర్ పప్పు పంట"
+   ]
+  },
+  {
+   "label": "Turmeric",
+   "names": [
+    "turmeric crop",
+    "हल्दी की फसल",
+    "haldi ki fasal",
+    "हळद पीक",
+    "పసుపు పంట"
+   ]
+  },
+  {
+   "label": "Barseem",
+   "names": [
+    "berseem fodder crop",
+    "बरसीम चारा फसल",
+    "barseem chara",
+    "बरसीम चारा",
+    "బర్సీమ్ పశుగ్రాసం"
+   ]
+  },
+  {
+   "label": "Pointed Gourd",
+   "names": [
+    "pointed gourd parwal crop",
+    "परवल की फसल",
+    "parwal ki fasal",
+    "परवल पीक",
+    "పొట్ల పంట"
+   ]
+  },
+  {
+   "label": "Ginger",
+   "names": [
+    "ginger crop",
+    "अदरक की फसल",
+    "adrak ki fasal",
+    "आले पीक",
+    "అల్లం పంట"
+   ]
+  },
+  {
+   "label": "Marigold",
+   "names": [
+    "marigold flower crop",
+    "गेंदे के फूल की खेती",
+    "genda phool ki kheti",
+    "झेंडू फुले",
+    "బంతి పూల తోట"
+   ]
+  },
+  {
+   "label": "Cowpea (Vegetable)",
+   "names": [
+    "cowpea lobia crop",
+    "लोबिया की फसल",
+    "lobia ki fasal",
+    "चवळी पीक",
+    "అలసంద పంట"
+   ]
+  },
+  {
+   "label": "Mushroom",
+   "names": [
+    "mushroom cultivation",
+    "मशरूम की खेती",
+    "mushroom ki kheti",
+    "अळिंबी लागवड",
+    "పుట్టగొడుగుల పెంపకం"
+   ]
+  },
+  {
+   "label": "Ridge Gourd",
+   "names": [
+    "ridge gourd crop",
+    "तोरई की फसल",
+    "torai ki fasal",
+    "दोडका पीक",
+    "బీర పంట"
+   ]
+  },
+  {
+   "label": "Drum Stick",
+   "names": [
+    "drumstick moringa tree",
+    "सहजन की फसल",
+    "sahjan ki kheti",
+    "शेवगा पीक",
+    "మునగ తోట"
+   ]
+  },
+  {
+   "label": "Radish",
+   "names": [
+    "radish crop",
+    "मूली की फसल",
+    "mooli ki fasal",
+    "मुळा पीक",
+    "ముల్లంగి పంట"
+   ]
+  },
+  {
+   "label": "Orange",
+   "names": [
+    "orange santra orchard",
+    "संतरे का बाग",
+    "santra ka bagicha",
+    "संत्रा बाग",
+    "నారింజ తోట"
+   ]
+  },
+  {
+   "label": "Cabbage",
+   "names": [
+    "cabbage crop",
+    "पत्ता गोभी की फसल",
+    "patta gobhi ki fasal",
+    "कोबी पीक",
+    "క్యాబేజీ పంట"
+   ]
+  },
+  {
+   "label": "Jack Fruit",
+   "names": [
+    "jackfruit tree",
+    "कटहल का पेड़",
+    "kathal ka ped",
+    "फणस बाग",
+    "పనస తోట"
+   ]
+  },
+  {
+   "label": "Beans",
+   "names": [
+    "french beans crop",
+    "सेम बीन्स की फसल",
+    "sem beans ki fasal",
+    "घेवडा पीक",
+    "చిక్కుడు పంట"
+   ]
+  },
+  {
+   "label": "Capsicum",
+   "names": [
+    "capsicum bell pepper crop",
+    "शिमला मिर्च की फसल",
+    "shimla mirch ki fasal",
+    "ढोबळी मिरची पीक",
+    "క్యాప్సికమ్ పంట"
+   ]
+  },
+  {
+   "label": "Jasmine",
+   "names": [
+    "jasmine flower crop",
+    "चमेली मोगरा की खेती",
+    "mogra ki kheti",
+    "मोगरा फुले",
+    "మల్లె తోట"
+   ]
+  }
+ ],
+ "other_groups": [
+  {
+   "id": "other",
+   "name": "Other (not one of the topic groups)",
+   "name_hi": "अन्य",
+   "description": "Questions that are not about farming practice: weather forecasts and rainfall, helpline and office contact numbers, Kisan Call Centre and SMS registration, and general enquiries.",
+   "examples": [
+    "weather forecast for my district",
+    "will it rain tomorrow",
+    "contact number of the agriculture office",
+    "sms service registration",
+    "मौसम की जानकारी दें",
+    "कल बारिश होगी क्या",
+    "कृषि विभाग का फोन नंबर",
+    "mausam ki jankari",
+    "barish kab hogi",
+    "helpline number batao",
+    "हवामान अंदाज सांगा",
+    "पाऊस कधी पडेल",
+    "వాతావరణ సమాచారం",
+    "వర్షం ఎప్పుడు పడుతుంది"
+   ],
+   "kcc_qtypes": []
+  }
+ ]
+}

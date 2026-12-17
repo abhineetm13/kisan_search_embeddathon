@@ -1,0 +1,94 @@
+"""Build the topic-group / crop classifier used by search.py, and label every reference passage with it.
+
+Chosen methods (classify_eval.py):
+  group = 0.5 * kNN vote + 0.5 * softmax(similarity to group prototype means / 0.02)     ("comboB")
+  crop  = 0.5 * kNN vote + 0.5 * softmax(max similarity to the crop's name prototypes / 0.02)
+          (names in English, Hindi, Roman Hindi, Marathi, Telugu; crop_combo_check.py: better than kNN alone on native script)
+  kNN bank = 40k KCC pool questions + real weather questions ("other") + 10k demo KCC answers (native scripts)
+  unassigned when the top class is an "other" class or its margin is below the 20% margin quantile of the
+  held-out KCC test questions (re-estimated every time this runs, so it follows changes to classes or bank).
+No model calls here: all inputs are stored Param 2 Embedding vectors.
+
+Usage: python build_classifier.py DEMO_DIR REFS_PARQUET REFS_NPY [REFS_PARQUET REFS_NPY ...]
+Writes DEMO_DIR/cls/: clf_meta.json, clf_bank.npy (float16), clf_bank_labels.parquet, clf_group_means.npy,
+                      clf_crop_protos.npy,
+                      ref_labels.parquet (one row per reference passage, in the order of the arguments)
+"""
+import json, sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).parent))
+from classify import NO_CROP, OTHER_CROP, OTHER_GROUP, Prototypes, crop_label, group_label, load_taxonomy, norm  # noqa: E402
+from search import Classifier  # noqa: E402
+
+D = Path(sys.argv[1]); C = D / "cls"
+ref_pairs = list(zip(sys.argv[2::2], sys.argv[3::2]))
+tx, groups, q2g, crops, g_texts, c_texts = load_taxonomy()
+G_CLS, C_CLS = groups + [OTHER_GROUP], crops + [OTHER_CROP, NO_CROP]
+
+pool = pd.read_parquet(D / "pool.parquet", columns=["qtype", "crop"])
+K = pd.read_parquet(D / "kcc_demo.parquet", columns=["qtype", "crop"])
+Ew = np.load(C / "emb_bank_weather.npy")
+bank = np.concatenate([np.load(D / "emb_pool.npy"), Ew, np.load(D / "emb_kcc_a.npy")])
+labels = pd.DataFrame(dict(
+    group=[group_label(q, q2g) for q in pool.qtype] + [OTHER_GROUP] * len(Ew) + [group_label(q, q2g) for q in K.qtype],
+    crop=[crop_label(c, crops) for c in pool.crop] + [NO_CROP] * len(Ew) + [crop_label(c, crops) for c in K.crop],
+    source=["kcc_question"] * len(pool) + ["weather_question"] * len(Ew) + ["kcc_answer"] * len(K)))
+gp = Prototypes(G_CLS, [g for g, _ in g_texts], np.load(C / "emb_protos_group.npy"))
+cp = Prototypes(crops, [c for c, _ in c_texts], np.load(C / "emb_protos_crop.npy"))
+np.save(C / "clf_crop_protos.npy", cp.P.astype(np.float32))
+
+np.save(C / "clf_bank.npy", norm(bank).astype(np.float16))
+labels.to_parquet(C / "clf_bank_labels.parquet")
+np.save(C / "clf_group_means.npy", gp.mean.astype(np.float32))
+meta = dict(groups=G_CLS, crops=C_CLS, crop_proto_owner=[C_CLS.index(c) for c, _ in c_texts],
+            k=30, temp=0.02, w_knn=0.5, thr_group=-1.0, thr_crop=-1.0,
+            note="thresholds = 20% margin quantile on held-out KCC test questions (no instruction)")
+json.dump(meta, open(C / "clf_meta.json", "w"), indent=1)
+
+# thresholds from held-out test questions (excluding nothing: test questions are not in the bank)
+clf = Classifier(C)
+Sg, Sc = clf.scores(np.load(D / "emb_test.npy"))
+marg = lambda S: np.sort(S, 1)[:, -1] - np.sort(S, 1)[:, -2]
+meta["thr_group"] = float(np.quantile(marg(Sg), 0.2))
+meta["thr_crop"] = float(np.quantile(marg(Sc), 0.2))
+json.dump(meta, open(C / "clf_meta.json", "w"), indent=1)
+clf = Classifier(C)
+print("thresholds", meta["thr_group"], meta["thr_crop"])
+
+# label the reference passages (document vectors, no instruction)
+Er = np.concatenate([np.load(e) for _, e in ref_pairs])
+refs = pd.concat([pd.read_parquet(p, columns=["lang", "doc_id"]) for p, _ in ref_pairs], ignore_index=True)
+g, c = clf.classify(Er)
+out = pd.DataFrame(dict(group=g, crop=c))
+out.to_parquet(C / "ref_labels.parquet")
+refs = pd.concat([refs, out], axis=1)
+print("reference passages:", len(out))
+print("group assigned:", refs.group.notna().groupby(refs.lang).mean().round(2).to_dict())
+print("crop assigned: ", refs.crop.notna().groupby(refs.lang).mean().round(2).to_dict())
+print(out.group.value_counts(dropna=False).to_string())
+
+# classify eval queries with and without the retrieval instruction (does one query vector suffice?)
+ev = pd.read_json(D / "eval_queries.jsonl", lines=True)
+kc = ev.kind.str.startswith("kcc").to_numpy()
+gold_g = np.array([group_label(q, q2g) for q in ev.qtype], dtype=object)
+gold_c = np.array([crop_label(x, crops) for x in ev.crop], dtype=object)
+hand = json.load(open(Path(__file__).parent / "cls_hand_labels.json", encoding="utf-8")).get("faq", {})
+for i, q in enumerate(ev.qid_eval):
+    if q in hand and hand[q]:
+        hg, hc = hand[q]
+        gold_g[i] = hg if hg not in (None, "?", "none") else (OTHER_GROUP if hg == "none" else None)
+        gold_c[i] = hc if hc not in (None, "?", "none") else (NO_CROP if hc == "none" else None)
+for variant in ("noinstr", "instr"):
+    g, c = clf.classify(np.load(D / f"emb_eval_{variant}.npy"))
+    for name, m in (("kcc", kc), ("faq", ~kc)):
+        res = {}
+        for what, pred, gold in (("group", g, gold_g), ("crop", c, gold_c)):
+            pred = np.array(pred, dtype=object)
+            lab = m & np.array([x is not None and x not in (OTHER_GROUP, OTHER_CROP, NO_CROP) for x in gold])
+            asg = lab & np.array([p is not None for p in pred])
+            res[what] = f"acc {np.mean(pred[asg] == gold[asg]):.2f} on {asg.sum()}/{lab.sum()} assigned"
+        print(f"eval queries {variant:8s} {name}: {res}")

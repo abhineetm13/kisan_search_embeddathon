@@ -1,0 +1,589 @@
+
+### wheat_weed [en] how to control weeds in wheat   crop@5=1.0 qtype@5=0.8 overlap_en=1.0
+  0.929  Q: How to control weed in wheat fields?  | A: गेंहूं में खरपतवारों की रोकथाम के लिए 4 एम्.एल. पेंडीमेथलीन 30 ई.सी. प्रति लीटर पानी के हिसाब से बिजाई के 48 घ  (HIMACHAL PRADESH)
+  0.9  Q: Control of grassy leaf  weed in wheat crop?  | A: श्रीमान जी गेहूं की फसल में चौड़ी पत्ती वाले खरपतवार को नियंत्रित करने के लिए कार्फेंट्राजोन-इथाइल 40% डीएफ @   (UTTAR PRADESH)
+  0.882  Q: Weed management in the Wheat crops  | A: गेहूं में चौड़ी पट्टी के खरपतवार के लिए मेट सल्फ्यूरॉन इथाइल 20 प्रतिशत डब्लू.पी. की 20 ग्राम प्रति हे० 500 -60  (UTTAR PRADESH)
+  ans 0.798  गेहूं की फसल में खरपतवार नियंत्रण के लिए निराई-गुड़ाई करे |
+  ans 0.791  गेहूं की फसल में खरपतवार नियंत्रण के लिए निराई -गुड़ाई करें
+
+### wheat_weed [hi] गेहूं में खरपतवार कैसे नियंत्रित करें   crop@5=1.0 qtype@5=0.8 overlap_en=0.7
+  0.899  Q: How to control weed in wheat fields?  | A: गेंहूं में खरपतवारों की रोकथाम के लिए 4 एम्.एल. पेंडीमेथलीन 30 ई.सी. प्रति लीटर पानी के हिसाब से बिजाई के 48 घ  (HIMACHAL PRADESH)
+  0.879  Q: Control of grassy leaf  weed in wheat crop?  | A: श्रीमान जी गेहूं की फसल में चौड़ी पत्ती वाले खरपतवार को नियंत्रित करने के लिए कार्फेंट्राजोन-इथाइल 40% डीएफ @   (UTTAR PRADESH)
+  0.875  Q: weed control in mustard and wheat  | A: सरसों में व्हील हैंड होसे बिजाई के तीन सप्ताह बाद एक गोड़ाई तथा सरसों व राया में दो गोड़ाइयां बिजाई केतीन तथा पा  (HARYANA)
+  ans 0.879  गेहूं की फसल में खरपतवार नियंत्रण के लिए निराई-गुड़ाई करे |
+  ans 0.877  गेहूं की फसल में खरपतवार नियंत्रण के लिए निराई -गुड़ाई करें
+
+### wheat_weed [hi_roman] gehu me kharpatwar kaise roke   crop@5=0.8 qtype@5=0.0 overlap_en=0.0
+  0.772  Q: Ganhu ki Fasal girne bachane Ka upay btayen ?  | A: श्री मान जी आप 0522 2718505 नंबर पर सम्पर्क करें |  (UTTAR PRADESH)
+  0.762  Q: Gehu ki fasal me pilapan rokne ke lie kya kare ...?  | A: महोदय, गेहूं की फसल में पीलापन को रोकने के लिए NPK 19:19:19 @ 1.5 kg और माइक्रो नुट्रिएंट 600 ग्राम प्रति एकर   (UTTAR PRADESH)
+  0.76  Q: Ganne ki patti pili ho rahi hai roktham ke bare me jankari de ?  | A: श्रीमान जी आप कार्बेण्डाजिम 12 प्रतिशत डब्लू०पी०+मैंकोजेब 63 प्रतिशत डब्लू०पी० 400 ग्राम दवा/एकर 200 लीटर पानी  (UTTAR PRADESH)
+  ans 0.729  खरपतवार नियंत्रण के लिए हादसे निराई गुड़ाई करें
+  ans 0.726  గొర్రు తో కానీ గుంతకులతో కానీ చేతితో కలుపు నివారణ చేయండి
+
+### wheat_weed [pa] ਕਣਕ ਵਿੱਚ ਨਦੀਨਾਂ ਦੀ ਰੋਕਥਾਮ ਕਿਵੇਂ ਕਰੀਏ   crop@5=0.0 qtype@5=0.0 overlap_en=0.0
+  0.837  Q: Prevention of Paddy grain from germination  | A: Recommended to spray salt @ 4 Kg with 200 litre water per acre to prevent Paddy grain from germination .  (ODISHA)
+  0.803  Q: To prevent germination paddy  | A: Advised to spray Salt solution@500 gm in 10l of water to prevent germination paddy  (ODISHA)
+  0.798  Q: preventive to stem borer in paddy.  | A: Recommended to apply Potash 5 kg + Urea 25 kg +  Zinc Sulphate 10 kg or Maha zinc 5 kg per acre as 2nd fertili  (ODISHA)
+  ans 0.815  ਕਣਕ ਦੀ ਫਸਲ ਵਿੱਚ ਨਦੀਨਾਂ ਦੀ ਰੋਕਥਾਮ ਲਈ ਨਦੀਨ ਉੱਗਣ ਤੋਂ ਪਹਿਲਾਂ ਵਰਤੇ ਜਾਣ ਵਾਲੇ ਨਦੀਨਨਾਸ਼ਕ ਦੇ ਛਿੜਕਾਅ ਸਮੇਂ ਫਲੈਟ ਫੈਨ ਜਾਂ ਫਲੱਡ ਜੈਟ ਨੋਜ਼ਲ ਵਰਤੋਂ ਅਤੇ ਉੱਗੇ ਹੋਏ
+  ans 0.788  गेहूं की फसल में खरपतवार नियंत्रण के लिए निराई-गुड़ाई करे |
+
+### paddy_stemborer [en] stem borer attack in paddy, what to spray   crop@5=1.0 qtype@5=1.0 overlap_en=1.0
+  0.833  Q: Paddy stem borer control  | A: RECOMMENDED TO SPRAY CARTAP HYDROCHLORIDE 400 GRAMS/ 200 LITRES OF WATER / ACRE 
+కార్టాప్ హైడ్రోక్లోరైడ్ 400 గ  (TELANGANA)
+  0.822  Q: stem borer infestation paddy  | A: Advised to apply Emamectin benzoate 5% SG @ 6gm / 15 lt of water for stem borer in paddy.  (ODISHA)
+  0.822  Q: Asking about Stem borer and sucking pests management for Paddy (profenophos can be spray?)  | A: கேள்வி: நெல்லில் தண்டு துளைப்பான் மற்றும் சாறு உறிஞ்சும் பூச்சி மேலாண்மை பதில் : குளோரிபைரிபாஸ் 2 மில்லி + வேப  (TAMILNADU)
+  ans 0.829  Recommended to spray Neemoil @600ml in 200litres water per acre with some surf powder as a preventive measure for controlling the Stem borer
+  ans 0.822  Stem borer and Hispa infestation in Paddy = Recommended to spray Caldan 50 SP ( Cartap hydrochloride 50% SP ) @ 400 gm per 200 litre of wate
+
+### paddy_stemborer [hi] धान में तना छेदक कीट लगा है क्या दवा डालें   crop@5=0.8 qtype@5=1.0 overlap_en=0.1
+  0.819  Q: Medication for pest prevention in paddy.  | A: क्लोरो पायरी फास्ट 2ml 1 लीटर पानी में घोलकर के छिड़काव करें  (JHARKAND)
+  0.816  Q: Which drug should be sprayed to control larva in pea crop?  | A: श्रीमान जी आप मटर की फसल में सुंडी की रोकथाम के लिए क्विनालफॉस 25 % EC @ 400 मिली/एकर की दर से 150-200 लीटर पा  (UTTAR PRADESH)
+  0.809  Q: Asking about Stem borer and sucking pests management for Paddy (profenophos can be spray?)  | A: கேள்வி: நெல்லில் தண்டு துளைப்பான் மற்றும் சாறு உறிஞ்சும் பூச்சி மேலாண்மை பதில் : குளோரிபைரிபாஸ் 2 மில்லி + வேப  (TAMILNADU)
+  ans 0.814  கேள்வி: நெல் பயிர் கதிர் வரும்பொழுது அடிக்க கூடிய மருந்து என்ன பதில்: பூச்சி , நோய் , மற்றும் கதிர் நன்கு வருவதற்கு மருந்து கொடுக்கலாம்
+  ans 0.808  धान की फसल में जड़ व् तना छेदक कीट  की रोकथाम के लिए आप 10 किलो कार्बोफ्यूरान  (3जी) या 4 किलो फोरेट (10 जी) या 7.5 किलो कारताप (4जी) को 10 क
+
+### paddy_stemborer [hi_roman] dhan me tana chedak keet laga hai kya dawa dale   crop@5=1.0 qtype@5=1.0 overlap_en=0.0
+  0.832  Q: dhan ki fasal me tana bedhak keet laga hai ?  | A: Cartap Hydrochloride 50 % SP @ 400 ग्राम प्रति एकड़ की दर से 200 लीटर पानी में घोलकर छिड़काव करें  (UTTAR PRADESH)
+  0.802  Q: Dhan ki fasal me tana chedak laga hai?  | A: श्रीमान जी  क्लोरपैरिफोस   50%+ सिपर्मेथ्रिन  5% EC  250-400 मिलीलीटर  /एकर  का  स्प्रे  करे  (UTTAR PRADESH)
+  0.791  Q: Dhan ki phasal me jad galan rog ke liye kya daale. .....?  | A: श्रीमान  जी  धान  की  फसल  में  कार्बेन्डाजिम  12% + मैंकोजेब  63% WP 500 ग्राम  दवा /एकर  में  मिटटी  में  मि  (UTTAR PRADESH)
+  ans 0.713  கேள்வி; பயிர்நிலத்தில் மயில் வராமல் தடுக்க ,பதில்; நீல்போ மருந்தினை இடவும்
+  ans 0.712  चूहा को मारने के लिए रोडेंटिसाइड नामक दवा खरीद लेंगे उस दवा को खाना के साथ मिलाकर बिल के पास रख देंगे
+
+### paddy_stemborer [ta] நெல்லில் தண்டு துளைப்பான் தாக்குதலுக்கு என்ன மருந்து தெளிக்க வேண்டும்   crop@5=0.2 qtype@5=0.8 overlap_en=0.1
+  0.76  Q: dhan me stem borer ke liye kya spray kare  | A: तना छेदक के लिए धान की फसल में ट्राइजोफॉस 40% ईसी @ 400 मिली / एकड़ 200 लीटर पानी के साथ छिड़काव करें।  (UTTARAKHAND)
+  0.752  Q: Asking about Prevent sucking pest in Groundnut (Neem seed kernel extract and Neem cake sol  | A: கேள்வி :நிலக்கடலை செடியில் சாறு பூச்சி பாதிப்பு வராமலிருக்க பதில் :  வேப்ப எண்ணெய் 3 மில்லி + ஒட்டும் திரவம் 1  (TAMILNADU)
+  0.746  Q: Asked Spray For Control Attack  Stem Borer on Sugar Cane?  | A: उसावरील खोड किडीच्या नियंत्रणासाठी क्लोरोपायरीफोस 30 मिलि /१५ लिटर पाण्यात घेवून फवारणी करावी.धन्यवाद  (MAHARASHTRA)
+  ans 0.838  கேள்வி : நெல்லில் தண்டு துளைப்பான் தாக்குதல் பதில் : கார்டேப்ஹைட்ரோகுளோரைடி 2 கிராம்  ஒரு லிட்டர் நீரில் கலந்து தெளிக்க வேண்டும்
+  ans 0.833  கேள்வி : நெல்லில் இலை சுருட்டு புழு, தண்டுத்துளைப்பான் தாக்குதல் பதில் : பிப்ரோனில் 2 மில்லி ஒரு லிட்டர் நீரில் கலந்து தெளிக்கவேண்டும்
+
+### cotton_pbw [en] pink bollworm control in cotton   crop@5=1.0 qtype@5=1.0 overlap_en=1.0
+  0.902  Q: cotton pink boll worm management  | A: ప్రోఫెనోఫాస్  400 మిల్లి లీటర్లు   /200 లీటర్ల నీటికి చొప్పున కలిపి ఒక ఎకరాకు పిచికారి చేయాలి  (ANDHRA PRADESH)
+  0.899  Q: PINK BOLL WORM MANAGEMENT IN COTTON  | A: ఎమామెక్టిన్  బెంజోయేట్  90 గ్రాములు   /150 లీటర్ల నీటికి చొప్పున కలిపి  ఒక ఎకరాకు పిచికారి చేయాలి  (ANDHRA PRADESH)
+  0.89  Q: Pink bollworm Pest management  | A: Recommended to spray
+ Triazophos 40 EC 1 ml per liter of water  (KARNATAKA)
+  ans 0.792  आप कपास की फसल में पिंक बोल वर्म के नियंत्रण के लिए Spinetoram 11.7% SC  की १८ मिलीलीटर मात्रा प्रति १५ लीटर पानी में घोलकर छिड़काव करे
+  ans 0.789  કપાસ ના પાક માં ગુલાબી ઈયળ ના નિયંત્રણ માટે એક વીઘા દીઠ ૨-૩ ફેરોમોન ટ્રેપ લગાવવી અને ફૂલ અવસ્થાએ ડેલ્ટામેથ્રિન + ટ્રાઈઝોફોર્સ ૨૦ મિલી +ડીડીવ
+
+### cotton_pbw [hi] कपास में गुलाबी सुंडी का नियंत्रण   crop@5=1.0 qtype@5=1.0 overlap_en=0.6
+  0.851  Q: cotton pink boll worm management  | A: ప్రోఫెనోఫాస్  400 మిల్లి లీటర్లు   /200 లీటర్ల నీటికి చొప్పున కలిపి ఒక ఎకరాకు పిచికారి చేయాలి  (ANDHRA PRADESH)
+  0.842  Q: sucking pest management control in cotton  | A: RECOMMENDED TO SPRAY DIFENTHIURON   300 GRAMS/200 LITRES OF WATER /ACRE  
+డైఫెంతురోన్ 300 గ్రాములు   / 200 లీట  (ANDHRA PRADESH)
+  0.841  Q: Farmer want to know controll of pink boll worm in cotton crop?  | A: फ्लूबेंडामाइड दवा 480 एससी  की 4-5 ml की मात्रा को 15 लिटर पानी के साथ मिलाकर छिडकाव करे  (MADHYA PRADESH)
+  ans 0.81  કપાસ ના પાક માં ગુલાબી ઈયળ ના નિયંત્રણ માટે એક વીઘા દીઠ ૨-૩ ફેરોમોન ટ્રેપ લગાવવી અને ફૂલ અવસ્થાએ ડેલ્ટામેથ્રિન + ટ્રાઈઝોફોર્સ ૨૦ મિલી +ડીડીવ
+  ans 0.81  प्रिय किसान भाई,कपास के फसल में गुलाबी सुंडी किट के नियंत्रण के लिए आप फिप्रोनिल ५ % एससी @ २५० मिली प्रति एकर की दर से १५० से २०० लीटर पानी
+
+### cotton_pbw [hi_roman] kapas me gulabi sundi ka upay   crop@5=0.0 qtype@5=0.0 overlap_en=0.0
+  0.732  Q: gulab ki kheti karna hai ?  | A: श्रीमान जी बताए गए निर्देशानुसार आप गुलाब की खेती कर सकते हैं  (UTTAR PRADESH)
+  0.696  Q: Gulab ka paudha kaha milega ..?  | A: किसान  भाई आप जिला उद्यान विभाग से आप गुलाब का पौधा ले सकते है  (UTTAR PRADESH)
+  0.683  Q: Gaumutra ka Prayog kaon Kaon see Fasal me Lagaa Sakate Hai  | A: श्री मान जी गौमूत्र का प्रयोग सब्जियों की फसलों में टमाटर,मूली की फसलों में प्रयोग कर सकते हैं  (UTTAR PRADESH)
+  ans 0.716  महोदय गन्ने में सुंडी के लिए कालिया का प्रयोग आप कर सकते हैं
+  ans 0.701  छापन कद्दू की प्रजाति की गोल्डन कस्टर्ड,पूसा अलंकार,पैटी पैन की बूवाई करे
+
+### cotton_pbw [mr] कापसावरील गुलाबी बोंड अळीचे नियंत्रण कसे करावे   crop@5=1.0 qtype@5=1.0 overlap_en=0.6
+  0.84  Q: cotton pink boll worm management  | A: ప్రోఫెనోఫాస్  400 మిల్లి లీటర్లు   /200 లీటర్ల నీటికి చొప్పున కలిపి ఒక ఎకరాకు పిచికారి చేయాలి  (ANDHRA PRADESH)
+  0.829  Q: Ask about pink boll worm control  in cotton  | A: કપાસ ના પાક માં ગુલાબી ઈયળ ના નિયંત્રણ માટે એક વીઘા દીઠ ૨-૩ ફેરોમોન ટ્રેપ લગાવવી અને ફૂલ અવસ્થાએ ડેલ્ટામેથ્રિન  (GUJARAT)
+  0.827  Q: Farmer want to know controll of pink boll worm in cotton crop?  | A: फ्लूबेंडामाइड दवा 480 एससी  की 4-5 ml की मात्रा को 15 लिटर पानी के साथ मिलाकर छिडकाव करे  (MADHYA PRADESH)
+  ans 0.822  कापसावरील गुलाबी बॉण्ड अळी नियंत्रणासाठी - निंबोळी अर्क ४० मिली /१५ लिटर पाण्यातून फवारणी करावी
+  ans 0.8  તમારા કપાસ માં ગુલાબી ઈયળ અને સફેદ માખી ના નિયંત્રણ માટે બાઇફેન્થ્રીન 10 % એક 20-25 મિલી+ સ્પીનોસેડ ૪૫% SC ૫ મિલી +બીવેરીયા બ્રાઝિયાના ફૂગ ન
+
+### cotton_pbw [gu] કપાસમાં ગુલાબી ઇયળનું નિયંત્રણ   crop@5=1.0 qtype@5=1.0 overlap_en=0.5
+  0.83  Q: control of mealy bug in cotton crop?  | A: कीटनाशक से रोकथाम: मिलीबग प्रकोप की आरम्भिक अवस्था (मई के अंत से जुलाई तक) में 3 मि.ली. प्रोफेनोफास 50र्इ.सी.   (HARYANA)
+  0.826  Q: cotton sucking pest and caterpillar management  | A: RECOMMENDED TO SPRAY THIAMETHOXAM + LAMBDA CYHALOTHRIN  80 ML /200 LITRES OF WATER / 
+{అల్లిక  }:
+ థయోమిథాక్జొ  (TELANGANA)
+  0.824  Q: cotton pink boll worm management  | A: ప్రోఫెనోఫాస్  400 మిల్లి లీటర్లు   /200 లీటర్ల నీటికి చొప్పున కలిపి ఒక ఎకరాకు పిచికారి చేయాలి  (ANDHRA PRADESH)
+  ans 0.84  કપાસ ના પાક માં ગુલાબી ઈયળ ના નિયંત્રણ માટે એક વીઘા દીઠ ૨-૩ ફેરોમોન ટ્રેપ લગાવવી અને ફૂલ અવસ્થાએ ડેલ્ટામેથ્રિન + ટ્રાઈઝોફોર્સ ૨૦ મિલી +ડીડીવ
+  ans 0.812  તમારા કપાસ માં ગુલાબી ઈયળ અને સફેદ માખી ના નિયંત્રણ માટે બાઇફેન્થ્રીન 10 % એક 20-25 મિલી+ સ્પીનોસેડ ૪૫% SC ૫ મિલી +બીવેરીયા બ્રાઝિયાના ફૂગ ન
+
+### tomato_leafcurl [en] leaf curl virus in tomato   crop@5=0.8 qtype@5=0.8 overlap_en=1.0
+  0.896  Q: Leaf curl disease in Tomato plant?  | A: सर,इमिडाक्लोप्रिड 17.8% SL @ 8 ml/16 लीटर पानी में मिलाकर छिड़काव करे|  (UTTAR PRADESH)
+  0.865  Q: Information about Leaf curl virus control in tomato  ?  | A: तमात की फसल में फ्यूँराडान 8 kg / एकड़ की दर से बालू या रेत के साथ बिखेर दे तथा डाईमेथोएट 30%EC 400 ml/एकड़ की   (UTTAR PRADESH)
+  0.86  Q: virus disease in tomato  | A: -- RECOMMENDED TO SPRAY  SPIROMESIFEN  200 ML/200 LITRES OF WATER /ACRE స్పైరోమైసిఫెన్ 200 మిల్లి లీటర్లు  / 2  (ANDHRA PRADESH)
+  ans 0.727  महोदय  टमाटर की फसल में लीफ कर्ल नाम का रोग लगा है यह सफेद मक्खी के कारण होता है इसके लिए आप इसके लिए आप सिस्टमैटिक इंसेक्टिसाइड इमिडाक्लोप्
+  ans 0.707  Cucumber green mottle mosaic virus
+advised to uproot infected plants. Control vectors. Use authentic seed source.
+
+### tomato_leafcurl [hi] टमाटर की पत्तियां मुड़ रही हैं क्या करें   crop@5=1.0 qtype@5=1.0 overlap_en=0.1
+  0.856  Q: Tomato leaves are turning upwards. Suggest measures for prevention..?  | A: श्रीमान जी आप Dimethoate 30% EC की मात्रा 1 से 2ml प्रति लीटर पानी में घोलकर के स्प्रे करें |  (UTTAR PRADESH)
+  0.835  Q: Tomato leaves are shrinking...?  | A: -- Imidacloprid 17.8% SL100ml/ एकर की दर से 150-200 लीटर पानी में मिलाकर छिड़काव करें |  (UTTAR PRADESH)
+  0.829  Q: Asking about leaf curling of Tomato.  | A: আপনার ক্ষেত্রের পোকামাকড় সম্পর্কে আমাদের নিশ্চিত করুন, যাতে পোকামাকড় নিয়ন্ত্রণের জন্য আমরা আপনাকে সেরা ওষুধ  (TRIPURA)
+  ans 0.788  टमाटर की पत्तिया सिकुड़ रही हैं रोकथाम के लिए आपको १ मिली इमिडाक्लोरप्रिड को प्रति ३ लीटर पानी में मिलाकर स्प्रे करना चाहिए
+  ans 0.777  टमाटर का पौधा फल फट रहा है जिसके लिए बोरेक्स का  उपचार करके समस्या का समाधान किया जा सकता है
+
+### tomato_leafcurl [hi_roman] tamatar ki pattiyan mud rahi hai   crop@5=1.0 qtype@5=1.0 overlap_en=0.0
+  0.897  Q: tamatar ki patti mud rahi hai .  | A: सर  आप  कॉपर  ऑक्सी  क्लोराइड  50% wp 400 ग्राम  /एकर  150 लीटर  पानी  में  घोल  बनाकर  छिड़काव  करे  |  (UTTAR PRADESH)
+  0.89  Q: Tamatar ki patti pili ho rahi hai ?  | A: श्रीमान जी टमाटर की फसल में सल्फर 80% डब्ल्यूपी 30 ग्राम दवा प्रति टंकी की दर से घोल बनाकर छिड़काव करें  (UTTAR PRADESH)
+  0.888  Q: Tamatar ki pattiya kali ho rahi hai .?  | A: श्रीमान जी, आप टमाटर की फसल में मेटालैक्सिल - 8% + मैंकोजेब - 64% WP @ 400 ग्राम दवा प्रति एकड़ 200 लीटर पानी म  (UTTAR PRADESH)
+  ans 0.71  leaf red of paddy in tip due to temperature effect .
+  ans 0.703  తెల్ల దోమ , తామర పురుగులు , పెను బంక వలన పాకుతుంది .
+
+### tomato_leafcurl [te] టమాటాలో ఆకు ముడత నివారణ   crop@5=1.0 qtype@5=1.0 overlap_en=0.0
+  0.85  Q: Preventive measure for rotting and wilting in tomato  | A: Recommended to spray Plantomycin 1gm+Ridomil MZ(Metalaxyl 8%+Mancozeb 64%)2.5gm in 1 litre water as Preventive  (ODISHA)
+  0.841  Q: Prevent fungal infection in tomato  | A: Advised to spray COPPER OXYCHLORIDE 50% WP 400 g/200 liter water to prevent fungal infection in tomato  (ODISHA)
+  0.835  Q: Preventive measure of Fungal wilting in Tomato  | A: Recommended to soil drench with Carbendazim 50% WP @ 400 g in 200 Litre water per 1 acre of land ( 2 g in 1 Li  (ODISHA)
+  ans 0.815  टमाटर की पत्तिया सिकुड़ रही हैं रोकथाम के लिए आपको १ मिली इमिडाक्लोरप्रिड को प्रति ३ लीटर पानी में मिलाकर स्प्रे करना चाहिए
+  ans 0.811  टमाटर में सड़न की रोकथाम के लिए साफ़ @ 2.5 gm / 1 लीटर पानी में मिला कर स्प्रे करें |
+
+### onion_thrips [en] thrips in onion crop   crop@5=1.0 qtype@5=0.8 overlap_en=1.0
+  0.907  Q: thrip infestation in onion  | A: Recommended to spray Acetamiprid 20 % SP @ 120 g per 200 litre of water per 1 acre of land (9 g per 15 litre w  (ODISHA)
+  0.904  Q: Attack of Thrips in onion crop  ?  | A: थिओमिथॉक्सम 25% (अॅक्टरा) 5 ग्रॅम/15 लिटर पाण्यामध्ये घेऊन फवारणी करावी  (MAHARASHTRA)
+  0.889  Q: Onion thrip infestation in Onion  | A: Recommended to spray Imidacloprid 17.8 SL @ 65 ml per 200 litre of water for 1 acre of land (5 ml in 15 litre   (ODISHA)
+  ans 0.737  Recommended to spray Fenamidon 10 % + Mancozeb 50 % WP @ 400 g / Acre for leaf blight management and Thiamethoxam 25 % WG @ 70 g / Acre for 
+  ans 0.733  श्रीमान जी प्याज की फसल में थ्रिप्स के नियंत्रण हेतु - Imidacloprid 17.8%SL 1ml / Liter + Copper oxychloride 50%WP 2g/ Liter पानी में घोल बन
+
+### onion_thrips [hi] प्याज में थ्रिप्स कीट का नियंत्रण   crop@5=0.6 qtype@5=1.0 overlap_en=0.4
+  0.867  Q: thrips control in chilli  | A: RECOMMENDED TO SPRAY DIMETHOATE  (ROGORE) 400ML /200 LITRES OF WATER /ACRE 
+ డైమిథోయేట్  400 మిల్లి లీటర్లు     (ANDHRA PRADESH)
+  0.861  Q: farmer want to known how to control sucking pest thrips in onion crop ?  | A: ⦁	 फिप्रोनिल  5 % @ दवा २५ मिली. / पंप पानी में मिलाकर छिड़काव करे  अथवा 
+⦁	डाईमेथोएट  @30 एम.एल. दवा/पंप पानी   (MADHYA PRADESH)
+  0.854  Q: information about control of thrips insect in in onion crop ?  | A: सर प्याज की फसल में डिमेथोएटे 30 % ec 300 ml को 200 लीटर पानी के साथ /एकर स्प्रे करे  (UTTAR PRADESH)
+  ans 0.837  प्याज में  रस चूसने वाले कीटों के नियंत्रण के लिए थायोमेथाक्सोन 25% डब्ल्यूजी 12-15 ग्राम / पंप स्प्रे करे
+  ans 0.836  कीट
+थ्रिप्स और प्याज उड़ते हैं
+थ्रिप्स और प्याज की मक्खी को मिथाइल डेमेटन 25 ईसी 1 मिली / लीटर या डाइमेथोएट 30 ईसी 1 मिली / लीटर को टीपॉल 0.
+
+### onion_thrips [hi_roman] pyaj me thrips ka ilaj   crop@5=0.2 qtype@5=1.0 overlap_en=0.0
+  0.795  Q: Tell me about of thrips control in pea crop?  | A: श्रीमान जी मटर की फसल में माहू कीट के नियंत्रण के लिए इमिडाक्लोप्रिड 17.8 प्रतिशत एस एल @100ml दवा प्रति एकड़   (UTTAR PRADESH)
+  0.789  Q: thrips infesatation  | A: Spray Imidacloprid 17.8 % SL @ 1 ml/ 3 liter of water  (BIHAR)
+  0.788  Q: thrips control in chilli  | A: RECOMMENDED TO SPRAY DIMETHOATE  (ROGORE) 400ML /200 LITRES OF WATER /ACRE 
+ డైమిథోయేట్  400 మిల్లి లీటర్లు     (ANDHRA PRADESH)
+  ans 0.759  --लहसुन में थ्रिप्स कीट के नियत्रण के लिए रोगोर या प्रोपिनोफोस दवा को २ मिली प्रति लीटर पानी में मिलाकर स्प्रे करें I
+  ans 0.754  किसान भाई आपके खेत में थ्रिप्स के नियंत्रण के लिए फिप्रोनिल  30 ml/पंप  की   दर  से  छिड़काव  करे  |
+
+### onion_thrips [mr] कांद्यावरील फुलकिडे नियंत्रण   crop@5=0.0 qtype@5=1.0 overlap_en=0.0
+  0.834  Q: Fruit fly control in Cucumber  | A: Recommended to install poison bait  ( 1 litre of water + 100 gm gur + 2 rotten banana + 3 ml malathion )  @ 4   (ODISHA)
+  0.833  Q: insect control in frut crop  | A: clorppiryfos@2ml/lea lea of wather  (JHARKAND)
+  0.827  Q: Aphids control in Mustard ?  | A: किसान भाई आप डाइमेथोएट 30 % ec 400 मिली दवा/एकर 200 लीटर पानी की दर  से स्प्रे करे  (UTTAR PRADESH)
+  ans 0.812  कांदा रोपातील फुलकिडे नियंत्रणासाठी - CONFIDOR 10 ML +साफ 30 GM + स्टिकर10 ML /  15 लिटर पाण्यातून फवारणी करा . धन्यवाद
+  ans 0.806  कांदा पिकावरील फुलकिडे नियंत्रणासाठी डायमेथोएट तीस टक्के EC 20 मिली 15 लिटर पाण्यामध्ये घेऊन फवारणी करा
+
+### mustard_aphid [en] aphid attack on mustard   crop@5=1.0 qtype@5=1.0 overlap_en=1.0
+  0.945  Q: Aphid attack in mustard crop?  | A: किसान भाई आप इमिडाक्लोप्रिड 17.8 % SL 70-100 मिली /एकर की दर से 150 लीटर पानी में घोल बनाकर छिड़काव करें  (UTTAR PRADESH)
+  0.898  Q: regarding aphid attack in mustard crop  | A: Recommended to spray Imidacloprid 17.8 SL @ 66 ml per 200 litre of water for 1 acre of land (5ml in 15 litre w  (ODISHA)
+  0.886  Q: Mustard has aphids Pest in Crop...?  | A: श्रीमान जी आप सरसों की फसल में फूल की अवस्था में मेलाथियान 5% डीपी 5-6 किलोग्राम 8-10 किलोग्राम कंडे की राख मे  (UTTAR PRADESH)
+  ans 0.78  Aphid in Mustard-
+Recommended to spray Tolfenpyrad 15% EC 400ml/200 liters of water per acre to control Aphid in Mustard
+  ans 0.724  Recommended to spray Imidacloprid 17.8 SL @ 66 ml per 200 litre of water for 1 acre of land (5ml in 15 litre water) for effective control of
+
+### mustard_aphid [hi] सरसों में माहू कीट लग गया है   crop@5=0.6 qtype@5=1.0 overlap_en=0.1
+  0.833  Q: Mahu insect in wheat crop  | A: फोरेट १० जी २५ किलो प्रती हेक्टेयर या नीम का तेल २ एम् ेल प्रति लीटर या क्यूनालफास 25 ई सी. की 1.5-2.0 लीटर मा  (MADHYA PRADESH)
+  0.833  Q: sucking insect problem in mustard crop ?  | A: श्री मान जी  एसिटामिप्रिड 20% एसपी 30-40 ग्राम / एकड़ 150-200 लीटर पानी का छिड़काव करें  (UTTAR PRADESH)
+  0.822  Q: Beetle infestation in Mustard.  | A: Recommended to spray Dimethoate 30 EC @ 400 ml per 200 litre of water per 1 acre of land (30 ml in 15 litre wa  (ODISHA)
+  ans 0.756  किसान भाई आपकी सरसों की फसल में माहू कीट के नियंत्रण के लिए आप इमिडाक्लोप्रिड 17.8 % एस.एल. दवा की 50 से 60 मिलीलीटर की मात्रा प्रति एकड़ की
+  ans 0.75  यदि मटर में सफ़ेद मक्खी की समस्या हो रही है तोह कीटनाशी Thiomethoxam 25% WG,६०ग्राम/एकर की दर से छिड़काव करा ले |
+
+### mustard_aphid [hi_roman] sarso me mahu lag gaya   crop@5=0.8 qtype@5=0.6 overlap_en=0.0
+  0.777  Q: sarson me mahu ki samasya hai ?  | A: इमिडाक्लोप्रिड  17.8% SL 100 ml/एकड़ की दर से 150 लीटर पानी में  मिलाकर के छिड़काव करे  |  (UTTAR PRADESH)
+  0.776  Q: SARSO ME KHAD KI MATRA BATAYE  | A: 85 किलो यूरिया ,52 किलो डीएपी और 40 किलो पोटाश 1 एकड़ में सरसों की फसल में प्रयोग करें  (UTTAR PRADESH)
+  0.763  Q: Sarso ki fasal me chiti lagi hai ..?  | A: श्रीमान जी, सरसों की फसल में चींटी के नियंत्रण  के लिए क्लोरोपायरीफॉस 50 % + सायपरमेथ्रिन 5 % EC @ 400 ML दवा   (UTTAR PRADESH)
+  ans 0.697  halma tame dungli nu vavetr kari shako cho.
+  ans 0.665  aap  sasaram ja kar samprak   kare
+
+### wheat_fert [en] how much urea and DAP for wheat per acre   crop@5=1.0 qtype@5=0.6 overlap_en=1.0
+  0.826  Q: Dose of Urea topdressing in Wheat Crop...?  | A: श्रीमान जी, गेहूं में यूरिया 30 से 35 किलोग्राम प्रति एकड़ नमी होने पर प्रयोग करें |  (UTTAR PRADESH)
+  0.813  Q: Information regarding fertilizer dose in Wheat?
+Fertilizer dose in Wheat : 110 Kg Urea ,50  | A: गेहू में उर्वरक की मात्रा है -यूरिया -110 किलोग्राम,50  किलोग्राम DAP, 20  किलोग्राम मूरत ऑफ़ पोटाश,10  किलोग्र  (HARYANA)
+  0.81  Q: Spray what quantity of urea in wheat crop....?  | A: सर यदि आप धनिया की फसल मैं पहली बार यूरिया का प्रयोग कर रहे हैं तो इसमें स्प्रे  ना करके दानेदार प्रयोग करें |  (UTTAR PRADESH)
+  ans 0.778  गेहूं की फसल के लिए खाद उर्वरक क्रमशः 80 किलोग्राम डीएपी व 70 किलोग्राम यूरिया अथवा 220 किलोग्राम सिंगल सुपर फास्फेट व 100  किलोग्राम यूरिया
+  ans 0.775  गेहूं की फसल की बुवाई करते समय 80 किलोग्राम डीएपी और 70 किलोग्राम यूरिया प्रति हेक्टेयर देना चाहिए
+
+### wheat_fert [hi] गेहूं में प्रति एकड़ कितना यूरिया और डीएपी डालें   crop@5=0.8 qtype@5=0.6 overlap_en=0.8
+  0.833  Q: Dose of Urea topdressing in Wheat Crop...?  | A: श्रीमान जी, गेहूं में यूरिया 30 से 35 किलोग्राम प्रति एकड़ नमी होने पर प्रयोग करें |  (UTTAR PRADESH)
+  0.829  Q: Spray what quantity of urea in wheat crop....?  | A: सर यदि आप धनिया की फसल मैं पहली बार यूरिया का प्रयोग कर रहे हैं तो इसमें स्प्रे  ना करके दानेदार प्रयोग करें |  (UTTAR PRADESH)
+  0.821  Q: Provide about information of urea spray dose in wheat crop ?  | A: श्रीमान जी गेहूं में यूरिया का छिड़काव के लिए 2 किलो 100 लीटर पानी या 20 ग्राम प्रति लीटर पानी की दर से घोल बन  (UTTAR PRADESH)
+  ans 0.831  गेहूं की फसल की बुवाई करते समय 80 किलोग्राम डीएपी और 70 किलोग्राम यूरिया प्रति हेक्टेयर देना चाहिए
+  ans 0.824  गेहूं की फसल के लिए खाद उर्वरक क्रमशः 80 किलोग्राम डीएपी व 70 किलोग्राम यूरिया अथवा 220 किलोग्राम सिंगल सुपर फास्फेट व 100  किलोग्राम यूरिया
+
+### wheat_fert [hi_roman] gehun me kitna urea aur dap dale   crop@5=0.2 qtype@5=0.6 overlap_en=0.0
+  0.757  Q: allu me urea kitni prayog kare.  | A: जी श्रीमान जी आपको आलू की फसल में 20 किलो यूरिया प्रति एकड़ के हिसाब से प्रयोग कर सकते हैं  (UTTAR PRADESH)
+  0.749  Q: To know the rate of DAP and urea....?  | A: महोदय यूरिया ₹266 प्रति बैग तथा डीएपी  ₹1200 प्रति बैग है|  (UTTAR PRADESH)
+  0.748  Q: Dhan me Urea kitni matra me chhidkaw kar sakte hai.....?  | A: धान में यूरिया के 2 % घोल का छिड़काव किया जाता है  (UTTAR PRADESH)
+  ans 0.747  Urea@ 5 kg per kanal
+DAP @ 6kg per kanal
+MOP @ 4 kg per kanal
+  ans 0.731  २०० ग्राम युरिया व २०० ग्राम DAP
+
+### wheat_fert [pa] ਕਣਕ ਲਈ ਪ੍ਰਤੀ ਏਕੜ ਕਿੰਨੀ ਯੂਰੀਆ ਅਤੇ ਡੀਏਪੀ ਪਾਈਏ   crop@5=0.8 qtype@5=0.6 overlap_en=0.7
+  0.815  Q: Dose of Urea in Maize crop...?  | A: किसान भाई मक्का की फसल में ३५-४० किलो ग्राम यूरिया प्रति एकर के हिसाब से सिंचाई के बाद टॉपड्रेसिंग करे|  (UTTAR PRADESH)
+  0.805  Q: Dose of Urea topdressing in Wheat Crop...?  | A: श्रीमान जी, गेहूं में यूरिया 30 से 35 किलोग्राम प्रति एकड़ नमी होने पर प्रयोग करें |  (UTTAR PRADESH)
+  0.802  Q: information for urea dose sprey in wheat crop?  | A: किसान  भाई  गेहू  की  फसल  में  बलिया  बनने  के  बाद  2% यूरिया  का  घोल /एकर, १०० लीटर पानी के साथ  बनाकर  स्  (UTTAR PRADESH)
+  ans 0.807  मक्के में यूरिया 96 kg, डी. ऐ. पी. - 66 Kg, पोटाश - 32 Kg, यूरिया एक तियाही भाग बुबाई करते समय, डी. ऐ. पी.और पोटाश की पूरी मात्रा तथा बचे हु
+  ans 0.807  गेहूं की फसल के लिए खाद उर्वरक क्रमशः 80 किलोग्राम डीएपी व 70 किलोग्राम यूरिया अथवा 220 किलोग्राम सिंगल सुपर फास्फेट व 100  किलोग्राम यूरिया
+
+### soy_variety [en] best varieties of soybean   crop@5=0.8 qtype@5=0.8 overlap_en=1.0
+  0.863  Q: tell me  major varieties of soybean  | A: सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।  (RAJASTHAN)
+  0.847  Q: Varieties of Soyabean crop ?  | A: श्री मान जी सोयाबीन की उन्नतशील प्रजाति- पी.के. ४७२,पूसा २०,चित्रा ,जे.एस. ७२.४४,जे.एस. २, पी.के 1024  (UTTAR PRADESH)
+  0.818  Q: Farmer's query about best varieties of Beans ?  | A: किसान भाई बरबट्टी की उन्नत किस्मे पूषा फाल्गुनी , पूषा बरसाती , पूषा कोमल I  (CHHATTISGARH)
+  ans 0.785  सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।
+  ans 0.785  सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।
+
+### soy_variety [hi] सोयाबीन की अच्छी किस्में बताइए   crop@5=0.8 qtype@5=0.8 overlap_en=1.0
+  0.868  Q: tell me  major varieties of soybean  | A: सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।  (RAJASTHAN)
+  0.852  Q: Varieties of Soyabean crop ?  | A: श्री मान जी सोयाबीन की उन्नतशील प्रजाति- पी.के. ४७२,पूसा २०,चित्रा ,जे.एस. ७२.४४,जे.एस. २, पी.के 1024  (UTTAR PRADESH)
+  0.83  Q: Varieties Name of Soybean ..?  | A: महोदय आप सोयाबीन की प्रजातियां  पी.के. 472, जे.एस.71.5,पूसा 20, पूसा- 16 को लगा सकते हैं |  (UTTAR PRADESH)
+  ans 0.81  सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।
+  ans 0.81  सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।
+
+### soy_variety [hi_roman] soyabean ki achhi kisme batao   crop@5=1.0 qtype@5=1.0 overlap_en=0.7
+  0.807  Q: Ask about variety for soyabean  | A: NRC ૩૭ સોયાબીન માટે સારી અને નવી જાત છે  (GUJARAT)
+  0.802  Q: TELL ME ABOU TVARIETY OF SOYABEAN   ?  | A: सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।  (RAJASTHAN)
+  0.797  Q: faarer want to know imformation about varieties of soyabean?  | A: JS-335, JS-9560 और JS- 2034 सोयाबीन की लोकप्रिय किस्में हैं  (MADHYA PRADESH)
+  ans 0.72  સોયાબીન ના છોડ ના મૂળ ચેક કરી ને જણાવો.
+  ans 0.707  સોયાબીન પાક ની સારી જાત - ૧. ગુજરાત સોયાબીન ૧ ( પાકવાના દિવસ ૧૦૫) , ૨.ગુજરાત સોયાબીન ૨ (પાકવાના દિવસ ૧૦૫) , ૩.જેએસ ૩૩૫ (પાકવાના દિવસ ૧૦૨) , 
+
+### soy_variety [mr] सोयाबीनचे चांगले वाण कोणते   crop@5=0.8 qtype@5=0.8 overlap_en=0.9
+  0.789  Q: Farmer's query about best varieties of Beans ?  | A: किसान भाई बरबट्टी की उन्नत किस्मे पूषा फाल्गुनी , पूषा बरसाती , पूषा कोमल I  (CHHATTISGARH)
+  0.783  Q: Ask about variety for soyabean  | A: NRC ૩૭ સોયાબીન માટે સારી અને નવી જાત છે  (GUJARAT)
+  0.777  Q: faarer want to know imformation about varieties of soyabean?  | A: JS-335, JS-9560 और JS- 2034 सोयाबीन की लोकप्रिय किस्में हैं  (MADHYA PRADESH)
+  ans 0.725  सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।
+  ans 0.725  सोयाबीन की प्रमुख किस्में पी के-472, जे एस-335, प्रताप सोया-1, जे एस-95-60, जे एस-93-05 है।
+
+### pmkisan [en] PM Kisan installment not received   crop@5=None qtype@5=1.0 overlap_en=1.0
+  0.887  Q: No installment has come in PM Kisan Samman Nidhi Yojana..?  | A: श्रीमान जी प्रधानमंत्री किसान सम्मान निधि योजना का लाभ लेने के लिए खतौनी,बैंक पासबुक,आधार नंबर की फोटो कॉपी ले  (UTTAR PRADESH)
+  0.879  Q: Information about installments has not received of PM Kisan Samman Nidhi scheme...?  | A: श्रीमान प्रधानमंत्री किसान सम्मान निधि योजना के आवेदन में आपकी पांचवी क़िस्त के लिए राज्य द्वारा स्वीकृति दे दी  (UTTAR PRADESH)
+  0.87  Q: PM Kisan amount not credited  | A: status checked and suggested to contact 
+PM-KISAN HELPLINE NUMBER 080-22275038  (KARNATAKA)
+  ans 0.811  PM Kisan Beneficiary status-3rd installment payment stopped by state.
+  ans 0.793  પી એમ કિસાન પેંશન યોજના નો ઠરાવ પસાર થયો નથી
+
+### pmkisan [hi] पीएम किसान की किस्त नहीं आई   crop@5=None qtype@5=1.0 overlap_en=0.6
+  0.885  Q: PM Kisan amount not credited  | A: status checked and suggested to contact 
+PM-KISAN HELPLINE NUMBER 080-22275038  (KARNATAKA)
+  0.867  Q: PM Kisan Samman Nidhi scheme. Tishri installment did not come.  | A: श्रीमान जी PM किसान  सम्मान  निधि  योजना की तिश्री किस्ते भेज दी गई है  (UTTAR PRADESH)
+  0.859  Q: No installment has come in PM Kisan Samman Nidhi Yojana..?  | A: श्रीमान जी प्रधानमंत्री किसान सम्मान निधि योजना का लाभ लेने के लिए खतौनी,बैंक पासबुक,आधार नंबर की फोटो कॉपी ले  (UTTAR PRADESH)
+  ans 0.851  પી એમ કિસાન પેંશન યોજના નો ઠરાવ પસાર થયો નથી
+  ans 0.835  ਪੰਜਾਬ ਵਿੱਚ ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ ਲਾਗੂ ਨਹੀਂ ਹੋਈ
+
+### pmkisan [hi_roman] pm kisan ki kist nahi aayi   crop@5=None qtype@5=1.0 overlap_en=0.1
+  0.843  Q: P.M.Kisan samman nidhi yozana ka paisa khate me nhi aya hai  | A: पी.एम्.किसान सम्मान निधि योजना का पैसा खाते में आने का अंतिम तिथि 31 मार्च 2019 है तब तक इंतज़ार करे  (UTTAR PRADESH)
+  0.84  Q: PM Kisan amount not credited  | A: status checked and suggested to contact 
+PM-KISAN HELPLINE NUMBER 080-22275038  (KARNATAKA)
+  0.835  Q: P.M.Kisan yozana ka paisa khate me nhi aya hai ?  | A: पी.एम्.किसान योजना सम्बंधित अधिक जानकारी के लिए 0522-2204450 पर कॉल करे  (UTTAR PRADESH)
+  ans 0.812  પી એમ કિસાન પેંશન યોજના નો ઠરાવ પસાર થયો નથી
+  ans 0.785  ਪੰਜਾਬ ਵਿੱਚ ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ ਲਾਗੂ ਨਹੀਂ ਹੋਈ
+
+### pmkisan [ta] பிஎம் கிசான் தவணை வரவில்லை   crop@5=None qtype@5=1.0 overlap_en=0.5
+  0.853  Q: PM Kisan Samman Nidhi scheme. Tishri installment did not come.  | A: श्रीमान जी PM किसान  सम्मान  निधि  योजना की तिश्री किस्ते भेज दी गई है  (UTTAR PRADESH)
+  0.852  Q: PM Kisan amount not credited  | A: status checked and suggested to contact 
+PM-KISAN HELPLINE NUMBER 080-22275038  (KARNATAKA)
+  0.846  Q: No installment has come in PM Kisan Samman Nidhi Yojana..?  | A: श्रीमान जी प्रधानमंत्री किसान सम्मान निधि योजना का लाभ लेने के लिए खतौनी,बैंक पासबुक,आधार नंबर की फोटो कॉपी ले  (UTTAR PRADESH)
+  ans 0.859  પી એમ કિસાન પેંશન યોજના નો ઠરાવ પસાર થયો નથી
+  ans 0.811  ਪੰਜਾਬ ਵਿੱਚ ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ ਲਾਗੂ ਨਹੀਂ ਹੋਈ
+
+### pmkisan [bn] পিএম কিষাণের কিস্তি পাইনি   crop@5=None qtype@5=1.0 overlap_en=0.8
+  0.888  Q: PM Kisan amount not credited  | A: status checked and suggested to contact 
+PM-KISAN HELPLINE NUMBER 080-22275038  (KARNATAKA)
+  0.86  Q: No installment has come in PM Kisan Samman Nidhi Yojana..?  | A: श्रीमान जी प्रधानमंत्री किसान सम्मान निधि योजना का लाभ लेने के लिए खतौनी,बैंक पासबुक,आधार नंबर की फोटो कॉपी ले  (UTTAR PRADESH)
+  0.857  Q: PM Kisan Samman Nidhi scheme. Tishri installment did not come.  | A: श्रीमान जी PM किसान  सम्मान  निधि  योजना की तिश्री किस्ते भेज दी गई है  (UTTAR PRADESH)
+  ans 0.853  પી એમ કિસાન પેંશન યોજના નો ઠરાવ પસાર થયો નથી
+  ans 0.814  ਪੰਜਾਬ ਵਿੱਚ ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ ਲਾਗੂ ਨਹੀਂ ਹੋਈ
+
+### crop_insurance [en] how to claim crop insurance for damaged crop   crop@5=None qtype@5=1.0 overlap_en=1.0
+  0.84  Q: Information about how to report crop loss to the insurance company  | A: श्रीमान जी आपके क्षेत्र में यूनिवर्सल सोम्पो जनरल इन्शुरन्स कंपनी  फसल बिमा के लिए कार्यरत है जिसका हेल्पलाइन   (UTTAR PRADESH)
+  0.835  Q: Apply for Crop Insurance  | A: Advised to contact any Nationalised bank for applying Crop Insurance  (ODISHA)
+  0.824  Q: Tell me about crop insurance claim ?  | A: कृषि पंत भवन फसल बीमा हेतु  के संपर्क नम्बर = 0141-2227676,  है  (RAJASTHAN)
+  ans 0.816  Advised to contact with respective insurance company to recover crop loss.
+  ans 0.795  सम्बंधित बिमा कंपनी से संपर्क करें एवं क्षतिपूर्ति हुए फसलों की बिमा राशि क्लेम करे
+
+### crop_insurance [hi] फसल खराब होने पर फसल बीमा का क्लेम कैसे करें   crop@5=None qtype@5=1.0 overlap_en=0.8
+  0.864  Q: Apply for Crop Insurance  | A: Advised to contact any Nationalised bank for applying Crop Insurance  (ODISHA)
+  0.85  Q: Tell me about crop insurance claim ?  | A: कृषि पंत भवन फसल बीमा हेतु  के संपर्क नम्बर = 0141-2227676,  है  (RAJASTHAN)
+  0.84  Q: Complain for Crop insurance....?  | A: सर आप फसल बीमा की शिकायत के 144 पर संपर्क करे |  (UTTAR PRADESH)
+  ans 0.83  सम्बंधित बिमा कंपनी से संपर्क करें एवं क्षतिपूर्ति हुए फसलों की बिमा राशि क्लेम करे
+  ans 0.824  Advised to contact with respective insurance company to recover crop loss.
+
+### crop_insurance [hi_roman] fasal bima claim kaise kare   crop@5=None qtype@5=1.0 overlap_en=0.2
+  0.84  Q: Fasal Bima ke claim ki jankari............?  | A: श्रीमान जी फसल नुकसान की सूचना टोल फ्री नंबर 1800120909090 पर रजिस्टर करा सकते हैं  (UTTAR PRADESH)
+  0.833  Q: fasal beema lena hai ?  | A: श्रीमान जी आप फसल का बीमा लेने के लिए अपने जिले के कृषि उप निदेशक कार्यालय में संपर्क करे  (UTTAR PRADESH)
+  0.807  Q: Fasal bima yojana query  | A: toll free no.- 1800-345-6290/0612-2200693/8877225693  (BIHAR)
+  ans 0.776  सम्बंधित बिमा कंपनी से संपर्क करें एवं क्षतिपूर्ति हुए फसलों की बिमा राशि क्लेम करे
+  ans 0.774  --Fasal Bima Yojna related query
+
+### crop_insurance [gu] પાક વીમાનો દાવો કેવી રીતે કરવો   crop@5=None qtype@5=1.0 overlap_en=0.6
+  0.851  Q: Apply for Crop Insurance  | A: Advised to contact any Nationalised bank for applying Crop Insurance  (ODISHA)
+  0.844  Q: Asking about crop insurance related claim detail  | A: கேள்வி : பயிர் காப்பீடு தொடர்பான சந்தேகத்திற்கு .பதில் : நீங்க பணம் செலுத்திய காப்பீட்டு நிறுவனத்தை தொடர்பு கொ  (TAMILNADU)
+  0.842  Q: Tell me about crop insurance claim ?  | A: कृषि पंत भवन फसल बीमा हेतु  के संपर्क नम्बर = 0141-2227676,  है  (RAJASTHAN)
+  ans 0.817  सम्बंधित बिमा कंपनी से संपर्क करें एवं क्षतिपूर्ति हुए फसलों की बिमा राशि क्लेम करे
+  ans 0.805  Advised to contact with respective insurance company to recover crop loss.
+
+### brinjal_fsb [en] fruit and shoot borer in brinjal   crop@5=1.0 qtype@5=1.0 overlap_en=1.0
+  0.924  Q: shooter and fruit borer in brinjal  | A: Recommended to spray Spinosad 45 SC @ 5 ml per 15 litres of water to control shooter and fruit borer in brinja  (ODISHA)
+  0.916  Q: shoot & fruit borer problem in brinjal crop?  | A: श्रीमान जी आप कार्टाप हाइड्रोक्लोराइड 4 G @ 8-10 किलोग्राम/एकर की दर से प्रयोग करें  (UTTAR PRADESH)
+  0.915  Q: Fruit borer in brinjal crop?  | A: श्रीमानजीआप बैगन की फसल में Flubendiamide 20% WDG @ 200 ग्राम/एकर की दर से 200 लीटर पानी में घोल बनाकर छिड़काव   (UTTAR PRADESH)
+  ans 0.81  Query : Brinjal shoot and fruit borer management 
+Answer  :Recommended to spray Beauveria bassiana 5g / litter
+  ans 0.802  Fruit borer damage in Brinjal = Recommended to spray Flubendiamide 480 SC @ 65 ml per 200 litre of water per 1 acre of land
+
+### brinjal_fsb [hi] बैंगन में तना और फल छेदक   crop@5=1.0 qtype@5=1.0 overlap_en=0.6
+  0.843  Q: Fruit & Shoot Borer brinjal  | A: बेंगन मे कीट की समस्या के लिए Emamectin benzoate 5% WG 100 ग्राम प्रति एकड़ मे छिड़काव करें।  (UTTAR PRADESH)
+  0.832  Q: Fruit borer in brinjal crop?  | A: श्रीमानजीआप बैगन की फसल में Flubendiamide 20% WDG @ 200 ग्राम/एकर की दर से 200 लीटर पानी में घोल बनाकर छिड़काव   (UTTAR PRADESH)
+  0.832  Q: shooter and fruit borer in brinjal  | A: Recommended to spray Spinosad 45 SC @ 5 ml per 15 litres of water to control shooter and fruit borer in brinja  (ODISHA)
+  ans 0.744  बैगन की फसल  में जड़ वाले कीड़े  और रस चुसक कीटों को  नियंत्रित करने के लिए  फिप्रोनिल ०.३ % GR @ ४-६ kg प्रति एकर कि दर से छिडकाव करे|
+  ans 0.74  கேள்வி : பாகற்காய் பயிரில் பழ ஈ குளவி கட்டுப்பாடு .பதில் : விளக்கு பொறி அல்லது இனக்கவர்ச்சி பொறி அல்லது கருவாட்டு பொறி வைக்கவும் வைக்கவும் .
+
+### brinjal_fsb [hi_roman] baingan me fal chedak keet   crop@5=0.6 qtype@5=0.8 overlap_en=0.0
+  0.791  Q: Bajre ki fasal me keet laga hai pattiya kat ke gira raha hai?  | A: श्रीमान जी  क्वीनलफास  25% EC 600-1200 मिलीलीटर  /एकर  का  स्प्रे  करे  (UTTAR PRADESH)
+  0.774  Q: Baigan ki fasal me patti marod laga hai?  | A: श्रीमान जी  क्वीनलफास  25% EC 600-1200 मिलीलीटर  /एकर  का  स्प्रे  करे  (UTTAR PRADESH)
+  0.768  Q: Baigan ki fasal me fal chhedak keet ke niyantran keet ke niyantran ke lie kya kare ...?  | A: महोदय, बैगन की फसल में फल छेदक कीट के नियंत्रण के लिए Emamectin benzoate 5% SG @ 80 से 90 ग्राम प्रति एकड़ 200  (UTTAR PRADESH)
+  ans 0.719  મગફળીમાં ઈયળ માટે બેઐવેરીએ બસ્સીયાના છંટકાવ કરવો.
+  ans 0.704  चने की फासल में निर्गुड़ी करणी है
+
+### brinjal_fsb [kn] ಬದನೆಯಲ್ಲಿ ಕಾಯಿ ಮತ್ತು ಕುಡಿ ಕೊರಕ ಹುಳುವಿನ ನಿಯಂತ್ರಣ   crop@5=0.2 qtype@5=1.0 overlap_en=0.0
+  0.826  Q: control of sucking mite in bhindi  | A: Recommended to spray Thiodicarb 75 WP @ 30gm/ 15 litre of water for control of sucking mite in bhindi  (ODISHA)
+  0.81  Q: control of stem borer and sheath blight in paddy.  | A: SPRAY   FLUBENDIAMIDE 3.5 % + HEXACONAZOLE 5 % WDG @ 2 GM  / LIT OF WATER.  (WEST BENGAL)
+  0.804  Q: leaf eating caterpillar management in bhindi  | A: --క్లోరోఫైరిఫాస్   500 మిల్లి లీటర్లు  / 200 లీటర్ల నీటికి చొప్పున కలిపి  ఒక ఎకరాకు పిచికారి చేయాలి  (TELANGANA)
+  ans 0.778  मिरची पिकावरील चुरडा मुरडा या रोगाचे नियंत्रण करण्यासाठी आपण रोगग्रस्त झाडे उपटून नष्ट करावीत तसेच शेतामध्ये चिकट सापळे लावावे व किडींचे निय
+  ans 0.776  கேள்வி : பாகற்காய் பயிரில் பழ ஈ குளவி கட்டுப்பாடு .பதில் : விளக்கு பொறி அல்லது இனக்கவர்ச்சி பொறி அல்லது கருவாட்டு பொறி வைக்கவும் வைக்கவும் .
+
+### chilli_curl [en] chilli leaves curling   crop@5=1.0 qtype@5=0.8 overlap_en=1.0
+  0.892  Q: Chili leaf curling upwards -  | A: Advised to spray PROPARGITE 57% EC 600 ml/200 liter water/acre to control Chili thrips  (ODISHA)
+  0.862  Q: chillie leaf curl  disease  | A: मिर्ची में पत्ते मोड़ने की समस्या के लिए कॉपर ऑक्सीक्लोरॉयड २ ग्राम १ लीटर पानी में घोल बनाकर छिड़काव करे  (JHARKAND)
+  0.859  Q: Yellowing of leaves of chilli  | A: Advised to call after checking root health.  (ODISHA)
+  ans 0.741  To control the leaf curl of chilli leaves please apply Fipronil 5EC (Regent) @ 1-1.5 ml/litre of water .
+  ans 0.735  leaf red of paddy in tip due to temperature effect .
+
+### chilli_curl [hi] मिर्च की पत्ती मुड़ने का उपचार   crop@5=1.0 qtype@5=0.8 overlap_en=0.1
+  0.832  Q: how  to  manage leaf curl of chillies ?  | A: पत्तियों में नीचे की तरफ (थ्रिप्स )का आक्रमर्  होने पर फिप्रोनिल २५ एम . एल . दवा +बायरेक्स -H ५० एम .एल .दवा   (MADHYA PRADESH)
+  0.83  Q: How to Control leaf curl of Chilli ?  | A: मिर्च में पत्ता मुंडन के  नियंत्रण  के लिए  रोगोर  @ 200 मिली / 200 लीटर पानी में घोल बनाकर छिड़काव करे  है।  (HIMACHAL PRADESH)
+  0.806  Q: Asking about the control measure of curling of chilli leaf  | A: To control the leaf curl of chilli leaves please apply Fipronil 5EC (Regent) @ 1-1.5 ml/litre of water .  (MEGHALAYA)
+  ans 0.809  கேள்வி: மிளகாய் பின் கருகல் மற்றும் வேர் அழுகல் கட்டுப்பாடு பதில்: காய்ந்த கிளைகளை நீக்கி விடவும் வேர் பகுதியில் சூடோமோனாஸ் போட்டு விடவும்
+  ans 0.808  मिर्च में पत्ते मुड़ने की समस्या की रोकथाम के लिए साइपरमेथ्रिन 100 मिली 100 लीटर पानी के हिसाब से स्प्रे करें इसके 2 दिन बाद साफ़ (मेंकोजेब + 
+
+### chilli_curl [hi_roman] mirchi ki patti mudna   crop@5=1.0 qtype@5=1.0 overlap_en=0.1
+  0.84  Q: mirch ki patti sikudkar halki pili ho rahi hai ?  | A: श्रीमान जी आप अपने मिर्च की फसल में कार्बेंडाजिम 12 परसेंट + मैनकोज़ेब 63 परसेंट मात्रा 2 ग्राम प्लस  इमिडाक्ल  (UTTAR PRADESH)
+  0.837  Q: mirch me patti mudkar pili ho rahi hai ?  | A: इमिडाक्लोप्रिड १७.८ % यस यल / एकर + कार्बेन्डाजिम १२ % + मैंकोजेब ६३ % @  ४०० ग्राम / एकर २०० लीटर पानी में मि  (UTTAR PRADESH)
+  0.828  Q: Mirchi ki patti sikud rahi hain.....?  | A: किसान भाई कॉपर ऑक्सीचलोरिड [50wp]@3.०ग्राम /लीटर वाटर+त्रियजोफॉस [40ec]@2.०मिलिलिटर/.लीटर पानी में घोल से स्प्  (UTTAR PRADESH)
+  ans 0.725  mahoday papular ke khet me mirch laga sakte hai .. ap mirch ki pusa jwala, pusa chanchal , pant c1,
+  ans 0.723  મરચી ના છોડ ના મૂળ ચેક કરી જણાવો
+
+### chilli_curl [te] మిరపలో ఆకు ముడత నివారణ   crop@5=0.0 qtype@5=0.6 overlap_en=0.0
+  0.778  Q: Preventing spray for Brinjal  | A: Advised to spray Carbendazim 50 WP @ 2 g/L as preventive spray in Brinjal against fungal infections  (ODISHA)
+  0.778  Q: Provide information about prevention of brinjal leaves ?  | A: श्रीमान जी बैगन की पत्तियां नमी की कमी के कारण सूख रही है तो खेत की हल्की सिंचाई करें |  (UTTAR PRADESH)
+  0.773  Q: prevention from madhua insect in mango  | A: नीम तेल ४ मिली/लीटर पानी में मिलाकर स्प्रे करे  (BIHAR)
+  ans 0.786  शिमला मिर्च में मोज़ेक की रोकथाम हेतु मेलाथियान @ १ मिली प्रति लीटर पानी में घोल बनाकर छिड़काव करें |
+  ans 0.774  प्याज में खरपतवार की रोकथाम के लिए निराई गुड़ाई करे
+
+### paddy_zinc [en] zinc deficiency in paddy, leaves turning brown   crop@5=0.8 qtype@5=0.6 overlap_en=1.0
+  0.831  Q: YELLOWING OF LEAVES (ZINC DEFICIENCY)  | A: జింక్ సల్ఫేట్  2 గ్రాములు  / లీటర్ నీటిలో కలిపి పిచికారీ చేయాలి  (ANDHRA PRADESH)
+  0.82  Q: ZINC DEFICIENCY IN PADDY CROP?  | A: RECOMMENDED TO SPRAY ZINC SULPHATE 2 GRAM /1 LITER OF WATER. జింక్ సల్ఫేట్  2 గ్రాములు  / లీటర్ నీటిలో కలిపి ప  (ANDHRA PRADESH)
+  0.803  Q: rice Zn defficiency  | A: ZnSO4CHAMATHKAR ZINC 200GM/ACRE SPRAY OR 20KG ZNSO4 MUDI DHATHUVU.  (ANDHRA PRADESH)
+  ans 0.77  धान की पत्तियों में लाल धब्बे जिंक की कमी से होते हैं उसकी पूर्ति के लिए जिंक सल्फेट 25 किलोग्राम प्रति एकड़ की दर से उपयोग करें
+  ans 0.754  It is due to zinc deficiency , its recommended to go for soil test first and get the nutrient profile .  Then the nutrient management accord
+
+### paddy_zinc [hi] धान में जिंक की कमी का उपचार   crop@5=0.2 qtype@5=0.8 overlap_en=0.3
+  0.809  Q: Information regarding how to control Zinc Deficiency in BAJRA?  | A: ਬਾਜਰਾ ਵਿੱਚ ਜ਼ਿੰਕ ਘਾਟ ਪੂਰੀ ਕਰਨ ਲਈ 1 kg ਜ਼ਿੰਕ ਸਲਫ਼ੇਟ(21%) ਨੂੰ 200 ਲੀਟਰ ਪਾਣੀ ਵਿੱਚ ਮਿਲਾ ਕੇ ਪ੍ਰਤੀ ਏਕੜ ਦੇ ਹਿਸਾਬ ਨਾਲ ਸਪ੍  (PUNJAB)
+  0.808  Q: Information regarding control of zinc deficiency in wheat ?  | A: गेहूं की अच्छी पैदावार और पीलापन को कम करने  के  लिए क्या करें ? उत्तर:-आप 2.5  किलोग्राम यूरिया+ 500 ग्राम ज़ि  (HARYANA)
+  0.808  Q: Information regarding to control of zinc deficiency in wheat crop ?  | A: गेहूं की फसल में जिंक की कमी को पूरा करने के लिए आप खड़ी फसल में जस्ते की कमी के लक्षण प्रकट होने पर 0.5 प्रति  (HIMACHAL PRADESH)
+  ans 0.802  धान की पत्तियों में लाल धब्बे जिंक की कमी से होते हैं उसकी पूर्ति के लिए जिंक सल्फेट 25 किलोग्राम प्रति एकड़ की दर से उपयोग करें
+  ans 0.793  गेंहू की खड़ी फसल में यदि जिंक की कमी के लक्षण दिखाई दे तो 5 किग्रा० जिंक सल्फेट तथा 16 किग्रा० यूरिया को 800 लीटर पानी में घोलकर प्रति हे0 क
+
+### paddy_zinc [hi_roman] dhan me zinc ki kami   crop@5=0.8 qtype@5=0.8 overlap_en=0.3
+  0.833  Q: rice Zn defficiency  | A: ZnSO4CHAMATHKAR ZINC 200GM/ACRE SPRAY OR 20KG ZNSO4 MUDI DHATHUVU.  (ANDHRA PRADESH)
+  0.82  Q: ZINC DEFICIENCY IN PADDY CROP?  | A: RECOMMENDED TO SPRAY ZINC SULPHATE 2 GRAM /1 LITER OF WATER. జింక్ సల్ఫేట్  2 గ్రాములు  / లీటర్ నీటిలో కలిపి ప  (ANDHRA PRADESH)
+  0.812  Q: zinc and potassium deficiency  | A: Recommended to apply multiplex @  60 gm in 15 liter of water  to avoid zinc and potassium deficiency  (ODISHA)
+  ans 0.754  It is due to zinc deficiency , its recommended to go for soil test first and get the nutrient profile .  Then the nutrient management accord
+  ans 0.726  Zinc Required in 1 ha- 25 kg / ha
+
+### paddy_zinc [bn] ধানে দস্তার অভাব হলে কী করব   crop@5=0.0 qtype@5=0.6 overlap_en=0.0
+  0.755  Q: Asking about ferrous Deficiency management in sorghum  | A: கேள்வி: சோளத்தில் இரும்பு சத்து  பற்றாக்குறை ;பதில்:இரும்பு சல்பேட் 5 கிராம்ஒரு லிட்டர் நீரில் கரைதது இலைவழியா  (TAMILNADU)
+  0.746  Q: TELL ME Dry mustard pods, what to do even if we have grains  ?  | A: --सरसों की फलियां सुख कर दाना भी करने पर  ऐसी स्थिति में सरसों पकने पर समय पर काट लें अन्यथा तेज धूप होने पर फ  (RAJASTHAN)
+  0.746  Q: Farmer asked query on iron  deficiency  management in maize  | A: --RECOMMENDED TO SPRAY FERROUS SULPHATE 3GM +CITRIC ACID 1 GM / 1 LITER OF WATER/ ACRE.  (ANDHRA PRADESH)
+  ans 0.763  ਬਾਸਮਤੀ ਦੀ ਪਨੀਰੀ ਤੇ ਲੋਹੇ ਦੀ ਘਾਟ ਨੂੰ ਪੂਰਾ ਕਰਨ ਲਈ ਸਪਰੇ 5-7 ਗ੍ਰਾਮ ਫੈਰਸ ਸਲਫੇਟ ਇੱਕ ਲੀਟਰ ਪਾਣੀ ਦੇ ਹਿਸਾਬ ਨਾਲ ਪਾਓ ਜੀ |
+  ans 0.751  धान  में लोहे की कमी को पूरा करने के लिए आप फेरस सलफेट @5 ग्राम को प्रति लीटर पानी के हिसाब से छिड़काव करें
+
+### sugarcane_borer [en] top borer in sugarcane   crop@5=1.0 qtype@5=1.0 overlap_en=1.0
+  0.929  Q: top borer in sugar cane crop?  | A: किसान भाई आप गन्ना  की फसल में Cartap Hydrochloride 4G @ 8 किलोग्राम /एकर  की  दर  से  बिखेर  कर  प्रयोग  करे  (UTTAR PRADESH)
+  0.882  Q: Regarding top shoot borer infestation in sugarcane  | A: Weather forecast for Koraput district at Kunduru Block - There is possibilities of very light rainfall on 26-0  (ODISHA)
+  0.852  Q: borer attack in sugarcane  | A: कार्टैप हाइड्रोक्लोराइड 4% GR @ 10 किग्रा / एकड़ का उपयोग करें  (UTTARAKHAND)
+  ans 0.713  Recommended to spray Monocrotophos 36SL@600ml/acre(200 liter of water) to control Internode borer in sugancane.
+  ans 0.702  Recommended to spray Chloropyriphos 20 EC @ 30 ml per 15 litre of water ( 400 ml per 200 litre of water in acre )  and Keep Pheromone Trap 8
+
+### sugarcane_borer [hi] गन्ने में चोटी बेधक कीट   crop@5=1.0 qtype@5=0.8 overlap_en=0.4
+  0.852  Q: top borer in sugar cane crop?  | A: किसान भाई आप गन्ना  की फसल में Cartap Hydrochloride 4G @ 8 किलोग्राम /एकर  की  दर  से  बिखेर  कर  प्रयोग  करे  (UTTAR PRADESH)
+  0.838  Q: Problem of leaf biting insect in sugarcane crop?  | A: महोदय आप गन्ने की फसल में- Chlorpyrifos 50 % + Cypermethrin 5 % EC की मात्रा - 400 ml/ प्रति एकड़,200 लीटर पान  (UTTAR PRADESH)
+  0.831  Q: Regarding top shoot borer infestation in sugarcane  | A: Weather forecast for Koraput district at Kunduru Block - There is possibilities of very light rainfall on 26-0  (ODISHA)
+  ans 0.781  किसान महोदय गन्ने में पाईरिल्ला  कीट   निम्फ व प्रौढ़ पत्ती रस चूसकर शहद जैसा चिपचिपा पदार्थ स्त्राव करते है।
+ जिसमें काले रंग की परत विकसित 
+  ans 0.771  गन्ने की फसल में टिड्डा (ग्रास हॉपर) लगा है तो इसके रोकथाम के लिए किसान भाई आप  फेनवलरेट 0.4 प्रतिशत धूल 25 किग्रा प्रति हेक्टेयर बुरकाव करे
+
+### sugarcane_borer [hi_roman] ganne me choti bedhak   crop@5=1.0 qtype@5=1.0 overlap_en=0.0
+  0.74  Q: ganne me goab me keeda laga hai ?  | A: कार्टाप हाइड्रोक्लोराइड 4 G 8 -10  किग्रा./एकड़ की दर से खेत में सामान रूप से बिखेरकर सिचाई करे  (UTTAR PRADESH)
+  0.735  Q: ganne ki goab me sadan hai ?  | A: Cartap Hydrochloride 50 % SP @ 400 ग्राम प्रति एकड़ की दर से 200 लीटर पानी में घोलकर छिड़काव करें  (UTTAR PRADESH)
+  0.733  Q: ganne ki goab sad rahi hai ?  | A: कार्टाप हाइड्रोक्लोराइड 4 G 8 -10  किग्रा./एकड़ की दर से खेत में सामान रूप से बिखेरकर सिचाई करे  (UTTAR PRADESH)
+  ans 0.661  APNI GACHH LAGIYA CHHEN 3 MANTH HOYA GECCHE  TAI KONO AGACHHA NASHAK BABOHER KORTE PAREN NA .JODI APNI KICHU KORTE CHAN TAHOLE NIJER DAIETAY
+  ans 0.655  KISAN BHAI KHET KE CHARO TARAPH  KANTIL  GHERA LAGWAYE
+
+### groundnut_tikka [en] tikka leaf spot disease in groundnut   crop@5=1.0 qtype@5=1.0 overlap_en=1.0
+  0.885  Q: Tikka disease in groundnut crop  | A: Recommended to spray  1 g Carbendazim/lit.  or Combisafe ( Carbendism 12 % + Mancozeb 63 % wp ) Fungicide 2 gr  (KARNATAKA)
+  0.872  Q: THIKA LEAF SPOT IN GROUNDNUT  | A: టిబ్యుకొనజొల్   +  ట్రైప్లోక్సిస్త్రోబిన్ 160  గ్రాములు /200 లీటర్ల నీటికి చొప్పున కలిపి  ఒక ఎకరాకు పిచికారి చ  (ANDHRA PRADESH)
+  0.871  Q: TIKKA LEAF SPOT AND LEAF FOLDER  IN GROUNDNUT  | A: RECOMMENDED TO SPRAY  HEXACONAZOLE  (CONTAF) 300-400 ML /200 LITRES OF WATER / ACRE  
+హెక్సాకొనజోల్   400 మిల్  (ANDHRA PRADESH)
+  ans 0.781  Tikka disease
+On leaf black circular spots.
+
+When infestation noticed spray 1 g Carbendazim/lit. water. 200 - 250 lit spray solution require
+  ans 0.715  Recommended to spray SAAF(Carbendazim 12%+Mancozeb 63%) 30gm in 15 litres water to control Fussarium wilt in Groundnut.
+
+### groundnut_tikka [hi] मूंगफली में टिक्का रोग   crop@5=0.2 qtype@5=1.0 overlap_en=0.1
+  0.832  Q: Tikka disease in groundnut crop  | A: Recommended to spray  1 g Carbendazim/lit.  or Combisafe ( Carbendism 12 % + Mancozeb 63 % wp ) Fungicide 2 gr  (KARNATAKA)
+  0.804  Q: Mango leaf disease  | A: Hexaconazole 5% EC 750 – 1000 ML/hac  (BIHAR)
+  0.798  Q: mango insect infestation  | A: spray copper oxycloride 2 gram/ litre pani me 
+spray imidacloprid 1 ml / 3 litre pani me 
+PLANOFIX 1ML /3-4  L  (BIHAR)
+  ans 0.746  கேள்வி : நெல்லில் துங்ரோ நோய் பதில் : துங்ரோ நச்சுயிரி நோய் தத்துப்பூச்சி மற்றும் பச்சைத் தத்துப் பூச்சி  முலம் பரவக் கூடியவை.
+  ans 0.732  आपकी मूंगफली की फसल में फफूंद जनित रोग के नियंत्रण के लिए टेबुकोनाजोल 10% + सल्फर 65% डब्ल्यूजी @ 50 ग्राम  का  15 लीटर पानी में मिलाकर छिड़
+
+### groundnut_tikka [hi_roman] mungfali me tikka rog   crop@5=0.6 qtype@5=0.8 overlap_en=0.1
+  0.736  Q: Tikka disease in groundnut crop  | A: Recommended to spray  1 g Carbendazim/lit.  or Combisafe ( Carbendism 12 % + Mancozeb 63 % wp ) Fungicide 2 gr  (KARNATAKA)
+  0.721  Q: moongphali me pilapan hai .  | A: सर  आप  डाइमेथिओद  30% ec 2 मिली /लीटर  पानी  में  घोल  बनाकर  छिड़काव  करे  .  (UTTAR PRADESH)
+  0.716  Q: moongfali alternaria leaf disease?  | A: किसान भाई  प्रोपिकाज़ोले 25% EC  200 मिलीलीटर  / एकर को 200 लीटर पानी में मिलाकर स्प्रे करे  (UTTAR PRADESH)
+  ans 0.676  கேள்வி : மாவில் இலைகள் வாடி காணப்படுகின்றன 
+பதில்    : நோய் பாதிப்பை உறுதி செய்யவும்
+  ans 0.662  મગફળીમાં આન્તર પાક તરીકે મગફળી તુવેર અને તાલ ના પાક લાય શકો સો
+
+### groundnut_tikka [gu] મગફળીમાં ટિક્કા રોગ   crop@5=0.2 qtype@5=1.0 overlap_en=0.2
+  0.806  Q: Tikka disease in groundnut crop  | A: Recommended to spray  1 g Carbendazim/lit.  or Combisafe ( Carbendism 12 % + Mancozeb 63 % wp ) Fungicide 2 gr  (KARNATAKA)
+  0.782  Q: mango insect infestation  | A: spray copper oxycloride 2 gram/ litre pani me 
+spray imidacloprid 1 ml / 3 litre pani me 
+PLANOFIX 1ML /3-4  L  (BIHAR)
+  0.778  Q: Mango leaf disease  | A: Hexaconazole 5% EC 750 – 1000 ML/hac  (BIHAR)
+  ans 0.726  கேள்வி : மாவில் இலைகள் வாடி காணப்படுகின்றன 
+பதில்    : நோய் பாதிப்பை உறுதி செய்யவும்
+  ans 0.709  கேள்வி : நெல்லில் துங்ரோ நோய் பதில் : துங்ரோ நச்சுயிரி நோய் தத்துப்பூச்சி மற்றும் பச்சைத் தத்துப் பூச்சி  முலம் பரவக் கூடியவை.
+
+### potato_blight [en] late blight in potato   crop@5=0.8 qtype@5=0.8 overlap_en=1.0
+  0.92  Q: Query about late blight of potato  | A: --मैनकोज़ेब 2 ग्राम पर लीटर पानी में घोल बनाकर छिड़काव करें  (JHARKAND)
+  0.882  Q: Late blight problom in Potato………?  | A: आलू में Chlorothalonil 75 WP 400 gram /Acre 200 liter पानी की दर से स्प्रे करे  (UTTAR PRADESH)
+  0.873  Q: Information About in Late Blight of Potato  | A: श्रीमान जी मैनकोज़ेब 75 % 400 ग्राम   / एकड़ में 200 लीटर पानी में छिड़काव करें  (UTTAR PRADESH)
+  ans 0.718  Late blight disease in Tomato = Recommended to spray Propineb 70% WP @ 600 gm per 200 litre of water per 1 acre of land
+  ans 0.695  Disease name
+Blast, Sheath Blight, Fruit Rot/Die Back, Early Blight, Purple blotch
+Packaging Type
+Packs
+Crop
+Rice, Chili, Tomato, Potato, On
+
+### potato_blight [hi] आलू में पछेती झुलसा रोग   crop@5=0.8 qtype@5=0.8 overlap_en=0.0
+  0.815  Q: Potato leaf curl disease  | A: --मेंकोजेब @ 2 ग्राम प्रति लिटर पानी मे मिलाकर छिड़काव करे!  (BIHAR)
+  0.804  Q: Aalu ki fasal me jhulsa rog lag rha hai ?  | A: किसान भाई गेंदा की फसल में carbendazim 12% + mancozeb 63 % wp की 2.0 ग्राम मात्रा साथ में इमिडाक्लोरोपिड 17.8s  (UTTAR PRADESH)
+  0.803  Q: Fungal attack in potato crop  | A: आलू में  मैंकोजेब को 2 ग्राम प्रति लीटर पानी में मिलाकर स्प्रे करे |  (BIHAR)
+  ans 0.78  --आलू के पौधों में अधिक तापमान की वजह से पत्ते झुलसने की समस्या हो सकती है
+  ans 0.777  श्रीमान जी आलू की फसल में प्रारंभिक अवस्था में पर्ण संकुचन की समस्या संक्रमित बीज द्वारा फैल सकती है इससे बचाव के लिए स्वस्थ बीच का चुनाव कर
+
+### potato_blight [hi_roman] aloo me pacheti jhulsa   crop@5=1.0 qtype@5=0.8 overlap_en=0.0
+  0.762  Q: Alu Ki Fasal Me Jhulsha Ke Roktham Ki Jankari de..?  | A: श्रीमान जी आलू की फसल में अगेती झुलसा के रोकथाम के लिए दवा आलू में  मेटलैक्सिल  8% + मैंकोजेब  64% WP 600 ग्रा  (UTTAR PRADESH)
+  0.748  Q: aalu ki fasal me jhulsa se bachav ki jankari ?  | A: किसान भाई आप  कार्बेन्डाजिम 12%+ मैंकोजेब 63% WP 2g /लीटर पानी दवा का छिड़काव करे  (UTTAR PRADESH)
+  0.742  Q: aalu me jhulsa laga hai .  | A: श्रीमान जी कॉपर ऑक्सिक्लोराइड 50% wp  400 ग्राम / एकड़ में 200 लीटर पानी में घोल बनाकर स्प्रे करे |  (UTTAR PRADESH)
+  ans 0.686  महोदय, आलू की सफ़ेद किस्मे – कुफरी चंद्रमुखी (कच्चे आलू), कुफरी अशोक (कच्चे आलू)
+  ans 0.681  गाजर -जाती -पुसा केसर, पुसा मेधाली पुसा जमदग्नी
+
+### gram_podborer [en] pod borer in chickpea   crop@5=0.4 qtype@5=1.0 overlap_en=1.0
+  0.891  Q: Pod borer in chick pea crop ...?  | A: किसान भाई आप चने की फसल में मोनोक्रोटोफॉस 36% SL 350-500 ml/एकर की दर से उपयोग करे  (UTTAR PRADESH)
+  0.889  Q: Pod borer in chana  | A: Recommended to Neemazole 500ml+Fipronil 5%sc 500ml in 200 litres water per acre to control Pod borer in chana  (JHARKAND)
+  0.861  Q: Pod borer in Cowpea  | A: Recommended to spray Phosalone 35EC @ 400ml with 200 liter of water per acre for control of Pod borer in Cowpe  (ODISHA)
+  ans 0.709  Spotted pod borer in Cowpea- Recommended to spray Spinosad 45 SC @ 65 ml per 200 litre of water per 1 acre of land
+  ans 0.706  Recommended to Neemazole 500ml+Fipronil 5%sc 500ml in 200 litres water per acre to control Pod borer in chana
+
+### gram_podborer [hi] चने में फली छेदक कीट   crop@5=0.4 qtype@5=1.0 overlap_en=0.1
+  0.834  Q: Sucking pests in Cluster bean  | A: Recommended to spray Dimethoate 30 EC @ 400 ml per 200 litre of water per 1 acre of land(2 ml/L) to control Su  (ODISHA)
+  0.82  Q: Sucking pest infestation in Cluster Bean.  | A: Recommended to spray Dimethoate 30 ec @ 400 ml per acre in 200 Litre of water to control Sucking pest infestat  (ODISHA)
+  0.818  Q: Attack insect in Beans crop?  | A: Malathion 50 ec @ 2 मिली / लीटर पानी का घोल बनाकर स्प्रे करे  (UTTARAKHAND)
+  ans 0.742  Leaf eating insects and sucking pests in green gram
+  ans 0.737  चने की फसल को फली छेदक कीट से बचाव के लिए फली बनना शुरू होते ही बैसिलस थूरिनजिएन्सिस (बी.टी.) 1.0 किग्रा अथवा फेनवैलरेट 20 प्रतिशत ई.सी. 1.0
+
+### gram_podborer [hi_roman] chane me fali chedak   crop@5=0.4 qtype@5=0.6 overlap_en=0.0
+  0.773  Q: Chane ki fasal Mein faliyon Mein Kida Laga Hai..?  | A: श्रीमान जी चना की फसल में इमामेक्टिन बेंजोएट 5% WG @ 80 gm प्रति एकड़ 200 लीटर पानी में घोलकर स्प्रे करें|  (UTTAR PRADESH)
+  0.74  Q: chane me khad ki matra  | A: श्रीमान सभी प्रजातियों के लिए 20 किग्रा० नत्रजन, 60 किग्रा० फास्फोरस, 20 किग्रा० पोटाश एवं 20 किग्रा० गन्धक का  (UTTAR PRADESH)
+  0.739  Q: chare ki fasal me motha hai?  | A: किसान  भाई  अच्छी  तरह  से  निराई  गुड़ाई  करे  (UTTAR PRADESH)
+  ans 0.706  चने की फासल में निर्गुड़ी करणी है
+  ans 0.672  halma tame dungli nu vavetr kari shako cho.
+
+### gram_podborer [mr] हरभऱ्यावरील घाटे अळी नियंत्रण   crop@5=0.0 qtype@5=0.8 overlap_en=0.0
+  0.818  Q: control of borer  | A: सेम के पौधे में कीड़े लग रहे हैं तो इसका नियंत्रण करने के लिए क्विनलफोस@ दो एमएलए 1 लीटर पानी में घोल मिलाकर छ  (JHARKAND)
+  0.802  Q: preventive measures for controlling of Brown plant hopper  | A: Advised to spray neem oil @3ml in 1 litre of water as preventive measures for controlling of Brown plant hoppe  (ODISHA)
+  0.801  Q: Hairy caterpillar control in Mustard crop?  | A: श्रीमान जी आप अपनी सरसो की फसल में बालों वाली सुंडी के लिए  Quinalphos 25% EC @ 500 मिली. प्रति एकर की दर से 2  (UTTAR PRADESH)
+  ans 0.805  खरपतवार नियंत्रण के लिए हादसे निराई गुड़ाई करें
+  ans 0.8  हरभरा घाटे अळी नियंत्रण-क्लोरोपायरीफोस 30 मिलि /१५ लिटर पाण्यात घेवून फवारणी करावी.
+
+### maize_faw [en] fall armyworm in maize   crop@5=1.0 qtype@5=1.0 overlap_en=1.0
+  0.842  Q: Askinga bout fall army worm management in maize  | A: கேள்வி:மக்காசோளம் பயிரில் படை  புழு தாக்குதல் ; பதில்: ஒரு லிட்டர் நீருக்கு மெட்டாரைசியம் அனிசோபிலே  மருந்தினை  (TAMILNADU)
+  0.839  Q: fall army worm  problem in maize want solution  | A: मक्का की फसल में फॉल आर्मी वर्म कीट के नियंत्रण  के लिए 12.6% थियोमेथोक्सम और 9.5% लैम्ब्डा साइहलोथ्रिन  के सं  (BIHAR)
+  0.833  Q: farmer asked about fall army worm and borer control in maize ?  | A: RECOMMENDED TO SPRAY CHLORANTRANILIPROLE (CORAGIN) 60 ML/150 LITRES OF WATER / ACRE    క్లోరాంత్రనిలిప్రోల్  6  (ANDHRA PRADESH)
+  ans 0.719  मक्का की फसल में फॉल आर्मी वर्म कीट के नियंत्रण  के लिए 12.6% थियोमेथोक्सम और 9.5% लैम्ब्डा साइहलोथ्रिन  के संयोजन 100 मिली को प्रति एकड़ मे
+  ans 0.702  Corn worm/Earworm in maize ;Recommended to spray EMAMECTIN BENZOATE 5% SG 5 gram/10 liter of water
+
+### maize_faw [hi] मक्का में फॉल आर्मीवर्म   crop@5=1.0 qtype@5=1.0 overlap_en=0.7
+  0.812  Q: Askinga bout fall army worm management in maize  | A: கேள்வி:மக்காசோளம் பயிரில் படை  புழு தாக்குதல் ; பதில்: ஒரு லிட்டர் நீருக்கு மெட்டாரைசியம் அனிசோபிலே  மருந்தினை  (TAMILNADU)
+  0.807  Q: MAIZE FALL ARMY WORM INFESTATION  | A: मक्के में कीट के लिए डाईक्लोरोवोस 76 % EC  की 300  मिलीलीटर मात्रा प्रति एकड़ में स्प्रे करें  (UTTARAKHAND)
+  0.806  Q: farmer asked about fall army worm and borer control in maize ?  | A: RECOMMENDED TO SPRAY CHLORANTRANILIPROLE (CORAGIN) 60 ML/150 LITRES OF WATER / ACRE    క్లోరాంత్రనిలిప్రోల్  6  (ANDHRA PRADESH)
+  ans 0.749  मक्का की फसल में फॉल आर्मी वर्म कीट के नियंत्रण  के लिए 12.6% थियोमेथोक्सम और 9.5% लैम्ब्डा साइहलोथ्रिन  के संयोजन 100 मिली को प्रति एकड़ मे
+  ans 0.72  प्रिय किसान भाई ,आप अपनी मक्का की फसल में फॉल आर्मी वर्म के नियंत्रण के लिए Emamectin benzoate 5% SG  की १० ग्राम मात्रा १५ लीटर पानी में घो
+
+### maize_faw [hi_roman] makka me sainik keet   crop@5=0.8 qtype@5=1.0 overlap_en=0.0
+  0.703  Q: Makka  me kida laga hai  ?  | A: मिथाइल ओडिमेटान-25% ई.सी. या डाईमेथोएट 30% ई.सी. मात्रा का एक लीटर प्रति हे, कोराजेन 400 से 500 मिली. प्रति हे  (UTTAR PRADESH)
+  0.69  Q: asked about attack of armywarm on maize ?  | A: कोराजन 4मिली/१५ लिटर पाण्यामध्ये घेऊन फवारणी करावी.(क्लोरअॅनट्रानिलीप्रोल १५.८% EC)  (MAHARASHTRA)
+  0.688  Q: Makke ki fasal me jangali suaar lag rahe hai  | A: सर  आप  अपने  मक्के  की  फसल  के  चारो   तरफ  फोरते  10 G को  बिखेर  दे |  (UTTAR PRADESH)
+  ans 0.647  मक्यावरील अमेरिकन लष्करी अळीचे नियंत्रण- इमामेक्टीन बेन्झोएट (५ %एस.जी.) ७ ग्रॅम/ १५ लिटर पाण्यामध्ये घेऊन फवारणी करावी. धन्यवाद!
+  ans 0.641  मका लष्करी अळी नियंत्रण - इमामेक्टीन बेन्झोएट 5% SG 66 ग्रॅम/200 लिटर पाण्यामध्ये घेऊन /एकर फवारणी करावी
+
+### maize_faw [kn] ಮೆಕ್ಕೆಜೋಳದಲ್ಲಿ ಸೈನಿಕ ಹುಳು   crop@5=0.8 qtype@5=1.0 overlap_en=0.1
+  0.729  Q: Maize shoot borer attack?  | A: मका खोडकीड नियंत्रण -ट्रायकोग्रामा चिलोनिस ह्या मित्रकिडी १.५ लाखप्रतिहेक्टरी याप्रमाणात उगवणीनंतर दोन आठवड्या  (MAHARASHTRA)
+  0.728  Q: MAIZE FALL ARMY WORM INFESTATION  | A: मक्के में कीट के लिए डाईक्लोरोवोस 76 % EC  की 300  मिलीलीटर मात्रा प्रति एकड़ में स्प्रे करें  (UTTARAKHAND)
+  0.725  Q: maize foll army worm management  | A: ఎమామెక్టిన్  బెంజోయేట్  90 గ్రాములు   /150 లీటర్ల నీటికి చొప్పున కలిపి  ఒక ఎకరాకు పిచికారి చేయాలి  (TELANGANA)
+  ans 0.688  ઘાસ ચારા ની મકાઈ ના પાકમાં આવતી લશ્કરી  ઇયળ ના નિયંત્રણ માટે ઈમામેકટીન બેન્ઝોએટ ૫% SC 10 ગ્રામ/પંપ છંટકાવ કરવો
+  ans 0.677  मक्यावरील अमेरिकन लष्करी अळीचे नियंत्रण- इमामेक्टीन बेन्झोएट (५ %एस.जी.) ७ ग्रॅम/ १५ लिटर पाण्यामध्ये घेऊन फवारणी करावी. धन्यवाद!
+
+### mango_fruitdrop [en] fruit drop in mango   crop@5=1.0 qtype@5=None overlap_en=1.0
+  0.876  Q: fruit drop on mango tree ?  | A: आंबा फुल गळ थांबवण्यासाठी 
+कॅल्सीबोर ३० ग्रॅम / १५ लिटर पाण्यात घेऊन फवारणी करणे
+निंबोळि अर्क(10000ppm) ३० मिल  (MAHARASHTRA)
+  0.871  Q: flower and fruit dropping in mango  | A: --दंगल नामक आपको जो कीटनाशक दिया गया है उसका उपयोग आप हम पर ना करें इससे आपके आम में के प्रांगण में बाधा उत्पन  (JHARKAND)
+  0.853  Q: Mango fruit is falling..?  | A: श्रीमान जी आप आम के पौधे पर Planofix 1ml दवा/4 लीटर पानी घोल बनाकर स्प्रे कराएं  (UTTAR PRADESH)
+  ans 0.731  fruitfly control in mango : Collect fallen infested fruits and dispose them by dumping in a pit and Recommended to spray Dimthoate 30% EC @ 
+  ans 0.698  પપૈયાં માં ફળ માં ફળ માખી નું નુકસાન છે કે નહીં  એ જોઈને ફરી ફોન કરો.
+
+### mango_fruitdrop [hi] आम के फल झड़ रहे हैं   crop@5=0.6 qtype@5=None overlap_en=0.4
+  0.857  Q: Mango fruit is falling..?  | A: श्रीमान जी आप आम के पौधे पर Planofix 1ml दवा/4 लीटर पानी घोल बनाकर स्प्रे कराएं  (UTTAR PRADESH)
+  0.846  Q: fruit drop on mango tree ?  | A: आंबा फुल गळ थांबवण्यासाठी 
+कॅल्सीबोर ३० ग्रॅम / १५ लिटर पाण्यात घेऊन फवारणी करणे
+निंबोळि अर्क(10000ppm) ३० मिल  (MAHARASHTRA)
+  0.823  Q: bitter gourd fruits are falling down ?  | A: करेले की फसल में copper oxychloride 50%WP 2 -2.5 ग्राम/लिटर पानी+  Imidachloprid 17.8% SL 0.5 मिली/लिटर  पानी   (UTTAR PRADESH)
+  ans 0.741  પપૈયાં માં ફળ માં ફળ માખી નું નુકસાન છે કે નહીં  એ જોઈને ફરી ફોન કરો.
+  ans 0.721  পাতা গুলো কেটে দিন।  ফল পেকে যাচ্ছে কি না লক্ষ্য রাখুন । সময় মতো ফল সংগ্রহ করুন।
+
+### mango_fruitdrop [hi_roman] aam ke fal jhad rahe hai   crop@5=1.0 qtype@5=None overlap_en=0.0
+  0.835  Q: aam ka fal gir raha hai ?  | A: pilanofix 1 ml/4 लीटर  पानी  के  साथ  स्प्रे  करे 
+ किसान भाई आपके क्षेत्र में आंशिक बादल बने है तथा 30 अप्रैल  (UTTAR PRADESH)
+  0.802  Q: aam ka fal bohot jyada gir raha hai ?  | A: श्रीमान जी आम को गिरने से रोकने के लिए प्लानोफिक्स दवा 15 लीटर की पानी की टंकी में 4ml के हिसाब से गोल बनाकर क  (UTTAR PRADESH)
+  0.797  Q: Aam ke paudhe me jaale lag rahe hai?  | A: सर, आम में  Diafenthiuron 50% WP @ 1.5 ग्राम  को  प्रति लीटर  पानी  में  घोलकर स्प्रे  करे  (UTTAR PRADESH)
+  ans 0.717  चने की फासल में निर्गुड़ी करणी है
+  ans 0.7  आम के पेड़ में नियमित सिचाई करे
+
+### paddy_variety [en] high yielding paddy varieties   crop@5=0.8 qtype@5=0.4 overlap_en=1.0
+  0.898  Q: High yielding hybrid paddy varieties  | A: High yielding hybrid paddy varieties - PAN 804 , Sampada, Arise Dhani,Sadhana  (ODISHA)
+  0.868  Q: Information regarding the highest yield variety of paddy ?  | A: The highest yield variety of paddy is PR 122 , its average yield is 31.5 quintal per acre.  (PUNJAB)
+  0.833  Q: ASKING ABOUT SOME HIGH YIELDING VARIETIES OF PADDY.  | A: SOW VARIETIES LIKE RANJIT, MASHOORI, BAHADUR ETC.  (ASSAM)
+  ans 0.823  High yielding hybrid paddy varieties - PAN 804 , Sampada, Arise Dhani,Sadhana
+  ans 0.795  The highest yield variety of paddy is PR 122 , its average yield is 31.5 quintal per acre.
+
+### paddy_variety [hi] धान की अधिक उपज वाली किस्में   crop@5=0.8 qtype@5=0.4 overlap_en=0.7
+  0.836  Q: High yielding hybrid paddy varieties  | A: High yielding hybrid paddy varieties - PAN 804 , Sampada, Arise Dhani,Sadhana  (ODISHA)
+  0.83  Q: Information regarding the highest yield variety of paddy ?  | A: The highest yield variety of paddy is PR 122 , its average yield is 31.5 quintal per acre.  (PUNJAB)
+  0.816  Q: Fodder maize varieties and yield  | A: Advised Fodder maize varities:AfricanTall,Bijay composite,Jawahar Fodder yield:350 quintal per hectare  (ODISHA)
+  ans 0.8  उन्नत किस्में
+धान की खेती के लिए अपने क्षेत्र विशेष के लिए उन्नत किस्मों का ही प्रयोग करना चाहिए, जिससे कि अधिक से अधिक पैदावार ली जा सके| इ
+  ans 0.796  High yielding hybrid paddy varieties - PAN 804 , Sampada, Arise Dhani,Sadhana
+
+### paddy_variety [hi_roman] dhan ki zyada paidawar wali kisme   crop@5=0.8 qtype@5=0.0 overlap_en=0.0
+  0.81  Q: dhan ki baal pili ho jaati hai ?  | A: श्रीमान जी धान की फसल में प्रॉपिकॉनाजोल 25% ec मात्रा 250-300 ml 200 लीटर पानी में मिलाकर के प्रति एकड़ की दर   (UTTAR PRADESH)
+  0.793  Q: khad jyada paise ka de rahe hai ?  | A: श्रीमान जी आप खाद विक्रेता के खिलाफ कंप्लेंट दर्ज करवाएं 1076 पर  (UTTAR PRADESH)
+  0.787  Q: Dhan ki jad me kida laga hai?  | A: किसान  भाई   मोनोक्रोटोफॉस  36% SL  250-500 मिलीलीटर  /एकर  का  स्प्रे  करे  (UTTAR PRADESH)
+  ans 0.664  विरतको का इस्तेमाल धन की खेत में करें
+  ans 0.657  கேள்வி நெல் மற்றும் உளுந்து இவற்றில் எது சாகுபடிக்கு அதிக செலவு ஆகும் பதில்: நெல் பயிருக்கு சாகுபடி அதிக செலவாகும்
+
+### paddy_variety [ta] அதிக மகசூல் தரும் நெல் ரகங்கள்   crop@5=0.6 qtype@5=0.4 overlap_en=0.4
+  0.806  Q: High yielding hybrid paddy varieties  | A: High yielding hybrid paddy varieties - PAN 804 , Sampada, Arise Dhani,Sadhana  (ODISHA)
+  0.803  Q: farmer asked about high yielding varieties for  rabi ground nut?  | A: recommended to go for K-6,K-7 BOLD,K-8  (ANDHRA PRADESH)
+  0.803  Q: information about high yield of wheat crops  | A: गेहूं की फसल में अच्छी किल्ले के लिए 35 किलोग्राम यूरिया तथा 5- 7 किलोग्राम मोनो जिंक प्रति एकड़ की दर से प्रय  (UTTAR PRADESH)
+  ans 0.775  கேள்வி :பின் சம்பா பருவத்திற்கு பயிரிட ஏற்ற நெல் ரகங்கள் .பதில் :VGD 1, TKM 13, CO 52,  Imp.White Ponni, ASD 19, TNAU Rice ADT  49, CO (R) 5
+  ans 0.769  கேள்வி :நெல் வெள்ளைப்பொன்னி ரக சிறப்பியல்புகள்  பதில்; 135-140 நாட்கள் மற்றும் ஏக்கருக்கு 1800 கிலோ மகசூல் கிடைக்கும்
