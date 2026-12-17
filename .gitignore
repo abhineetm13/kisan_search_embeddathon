@@ -19,3 +19,5 @@ data/**
 __pycache__/
 *.pyc
 submission_instructions.txt
+# local-only notes (kept out of the repository)
+docs/
