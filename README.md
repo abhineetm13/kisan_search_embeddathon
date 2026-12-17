@@ -20,52 +20,72 @@ Contents: [1. How it works](#1-how-it-works) · [2. Every model call](#2-every-m
 
 ## 1. How it works
 
+The work is split in two. **Offline**, once before serving, the pipeline cleans the data, embeds every document
+with Param 2 and builds the indexes and the classifier. Its results are files in `data/demo/`. **Online**, for
+each query, the server makes **one** Param 2 call to embed the query. Everything else is a lookup in the prepared
+files.
+
+### 1.1 Offline: build once (`pipeline/`)
+
 ```
-                    offline (once)                                    online (per query)
- KCC logs 2019-21 ─ clean ─ exact dedup ─ pool ─ embed ─ near-dup merge ─┐
-                                                                         ├─ FAISS indexes ─┐
- Vikaspedia (en/hi/mr/te) + TNAU PDF ─ chunk (title+heading+text) ─ embed┘                 │
-                                                                                           ▼
- taxonomy.json (10 topic groups, 60 crops) ─┐                 query ─ Param 2 (1 call) ─ query vector
- labelled KCC questions / answers ──────────┴─ classifier ─────────────────────────────────┤
-                                                                                           ▼
-                        similarity  +  small crop / topic boost  →  fold duplicates  →  two panels
+ KCC call logs 2019-21 ─ clean ─ exact dedup ─ 40k pool ─ embed ─ near-duplicate merge ─ 10k question groups ─┐
+ Vikaspedia en/hi/mr/te + TNAU PDF ─ chunk into passages ─ embed ──────────────────────────── 19.8k passages ─┤
+ taxonomy.json (10 topics, 60 crops) + labelled KCC texts ─ embed ─ classifier ─ topic/crop label per document ┤
+                                                                                                              ▼
+                     data/demo/: texts, vectors, FAISS indexes, classifier, document labels, boost weights, floors
 ```
 
-1. **Data cleaning** (`clean_kcc.py`). Drop weather, market-price and garbled (`????`) rows and very short or very
-   long rows. Strip agent boilerplate and greetings, mask mobile numbers, collapse exact duplicates by a
-   normalised key, and hold out 3,000 questions for testing.
-2. **Deduplication.** First exact, by normalised text. Then near-duplicate questions are merged with Param 2
-   vectors (`dedup_questions.py`): leader clustering at cosine ≥ 0.96, only between questions with compatible crop
-   labels. A *question group* keeps all its variants, answers, states and call counts. At display time, cards
-   whose questions are near-identical (≥ 0.93) or that gave the same main answer are folded into one card
-   ("also asked as …").
-3. **Reference corpus** (`vk_crawl.py`, `chunk_refs.py`, `tnau.py`). Pages are split along their headings into
-   passages of at most 1,100 characters. Each passage is embedded as *document title + heading + text*, so it keeps
-   its context. TNAU passages are titled with their crop chapter, taken from the PDF's large-type chapter titles.
-4. **Retrieval** (`search.py`). Every vector is L2-normalised and searched with FAISS HNSW (float16 storage, CPU).
-   The top 300 candidates are re-scored:
+1. **Clean the KCC logs** (`clean_kcc.py`). Drop weather, market-price, garbled (`????`), very short and very long
+   rows. Strip agent boilerplate and greetings and mask mobile numbers (`privacy.py`). Collapse exact duplicates
+   by a normalised key, and hold out 3,000 questions for testing.
+2. **Merge near-duplicate questions** (`dedup_questions.py`). Questions are clustered on their Param 2 vectors
+   (leader clustering at cosine ≥ 0.96, only between questions with compatible crops). A *question group* keeps
+   all its variants, answers, states and call counts. 10,000 groups form the demo corpus (`select_demo.py`).
+3. **Build the reference corpus** (`vk_crawl.py`, `chunk_refs.py`, `tnau.py`). Pages are split along their
+   headings into passages of at most 1,100 characters. Each passage is embedded as *document title + heading +
+   text*, so it keeps its context. TNAU passages are titled with their crop chapter, taken from the PDF's
+   large-type chapter titles.
+4. **Build the topic and crop classifier** (`classify.py`, `build_classifier.py`). It uses no word lists, so it
+   works across scripts, transliteration and spelling variants as far as the embeddings do. It stores:
+   * a bank of 71k labelled vectors: 40k KCC questions, 30k KCC answers including Telugu and Marathi ones, and
+     real weather questions labelled "other";
+   * one prototype per class: the topic's description, or the crop's names in 5 scripts.
+
+   **Every document is labelled with this classifier** (cards from question + answer, passages from their text),
+   so new documents need no metadata.
+5. **Tune and calibrate** (`tune_boosts.py`, `chance_floor.py`). The two boost weights (crop 0.02, topic 0.02)
+   were chosen on a *dev split* of held-out KCC questions, never on the evaluation queries. The "weak match" floor
+   is the 99th percentile of query-to-random-document similarity, computed without labels.
+6. **Index.** All vectors are L2-normalised and put in FAISS HNSW indexes (float16, CPU), one for the
+   call-centre cards and one per passage language. They are built on the server's first start.
+
+### 1.2 Online: per query (`app/server.py`, `pipeline/search.py`)
+
+```
+ query ─ Param 2 (1 call, cached) ─ query vector ─┬─ classifier ─ query topics / crops ───────┐
+                                                  └─ FAISS: top 300 cards, top passages ──────┤
+                                                                                              ▼
+                  score = similarity + crop / topic boost ─ fold duplicates ─ call-centre panel + reference panel
+```
+
+1. **Embed the query.** One API call, with the query instruction. A repeated query is served from a cache.
+2. **Recognise topics and crops.** The same vector goes to the classifier. Each class gets two scores, averaged: a
+   **kNN vote** (class shares among the 30 nearest bank items) and a **prototype score** (a softmax over
+   similarity to each class prototype). A crop is assigned only if it beats "no crop" and "other crop" as the
+   most likely class. A topic needs a minimum score calibrated on held-out questions. Up to 3 of each are kept
+   ("fertilizer dose for wheat and mustard").
+3. **Retrieve and re-score.** FAISS returns the top 300 candidates, which are re-scored:
    `score = similarity + 0.02 × [document's crop is among the query's crops] + 0.02 × [same for topic]`.
-   The two weights were chosen on a *dev split* of held-out KCC questions, never on the evaluation queries
-   (`tune_boosts.py`). The reference panel shows at most 2 passages per language and one per document.
-5. **Topic and crop recognition** (`classify.py`, `build_classifier.py`), with no word lists, so it works across
-   scripts, transliteration and spelling variants as far as the embeddings do. Each class gets two scores, averaged:
-   * a **kNN vote**: class shares among the 30 nearest labelled items (40k KCC questions, 30k KCC answers including
-     Telugu and Marathi ones, and real weather questions labelled "other");
-   * a **prototype score**: a softmax over the similarity to each class's description, or to the crop's names in
-     5 scripts.
+4. **Build the two panels.**
+   * Call-centre panel: cards whose questions are near-identical (≥ 0.93), or that gave the same main answer, are
+     folded into one card ("also asked as …").
+   * Reference panel: at most 2 passages per language and one per document.
 
-   A crop is assigned only if it beats "no crop" and "other crop" as the most likely class. A topic needs a minimum
-   score calibrated on held-out questions. Up to 3 crops or topics per query ("fertilizer dose for wheat and
-   mustard"). **Documents are labelled by the same classifier** (cards from question + answer, passages from their
-   text), so new documents need no metadata.
-6. **Display rules.** Answers in the query's language come first. Answers with no usable advice (only a masked
-   number, a referral or a few words) are dimmed and listed last. Results no more similar than a random document
-   are tagged "weak match"; that floor is the 99th percentile of query-to-random-document similarity, computed
-   without labels (`chance_floor.py`).
-7. **User refinement.** The detected topics and crops appear as editable chips. The user can remove them or add any
-   of the 10 topics and 60 crops, and the results update with no new model call (the query vector is cached).
-   A selected crop lists documents with that crop first; a selected topic gets the normal topic boost.
+   Answers in the query's language come first. Answers with no usable advice (only a masked number, a referral or
+   a few words) are dimmed and listed last. Results below the chance floor are tagged "weak match".
+5. **Let the user refine.** The detected topics and crops appear as editable chips. The user can remove them or
+   add any of the 10 topics and 60 crops, and the results update with no new model call. A selected crop lists
+   documents with that crop first; a selected topic gets the normal topic boost.
 
 ## 2. Every model call
 
