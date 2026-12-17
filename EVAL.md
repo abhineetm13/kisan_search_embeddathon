@@ -10,9 +10,11 @@ Two configurations are compared:
 * **plain**: cosine similarity only;
 * **tuned**: similarity plus the crop and topic boosts. These weights were chosen on a **dev split** of 305
   held-out KCC questions with known answers, which overlaps none of the evaluation queries (`tune_boosts.py`,
-  picking the smallest total weight within 0.002 MRR of the best). Tables §2–3 used call-centre document labels
-  with crop 0.06 and topic 0.04. The final system uses embedding document labels with crop 0.02 and topic 0.02
-  (see §4).
+  picking the smallest total weight within 0.002 MRR of the best): crop 0.02 and topic 0.02, with document labels
+  from the embedding classifier (§4).
+
+All tables are for the final product configuration. The test queries, the product's output for each query and the
+result files are in [evaluation/](evaluation/).
 
 ## 1. Evaluation sets
 
@@ -35,16 +37,16 @@ crop label matches the question's.
 
 | Language | Known answer at rank 1, plain / tuned | In top 5 | In top 10 | MRR | Right crop in top 5 |
 |---|---|---|---|---|---|
-| English | 0.25 / 0.23 | 0.43 / 0.43 | 0.50 / 0.48 | 0.32 / 0.30 | 0.55 → **0.66** |
-| Hindi | 0.20 / 0.20 | 0.30 / 0.30 | 0.38 / 0.35 | 0.24 / 0.25 | 0.25 → **0.43** |
-| Marathi | 0.15 / 0.15 | 0.30 / 0.30 | 0.30 / 0.30 | 0.20 / 0.21 | 0.28 → **0.34** |
-| Telugu | 0.13 / 0.18 | 0.28 / 0.33 | 0.38 / 0.38 | 0.20 / 0.23 | 0.24 → **0.37** |
-| Roman Hindi (13 with a known answer) | 0.00 / 0.15 | 0.15 / 0.15 | 0.15 / 0.23 | 0.06 / 0.16 | 0.30 → **0.46** |
+| English | 0.25 / 0.25 | 0.43 / 0.43 | 0.50 / 0.50 | 0.32 / 0.32 | 0.55 → **0.60** |
+| Hindi (machine-translated) | 0.20 / 0.20 | 0.30 / 0.30 | 0.38 / 0.43 | 0.24 / 0.25 | 0.25 → **0.30** |
+| Marathi (machine-translated) | 0.15 / 0.15 | 0.30 / 0.30 | 0.30 / 0.30 | 0.20 / 0.21 | 0.28 → 0.27 |
+| Telugu (machine-translated) | 0.13 / 0.15 | 0.28 / 0.25 | 0.38 / 0.40 | 0.20 / 0.21 | 0.24 → **0.28** |
+| Roman Hindi (13 with a known answer) | 0.00 / 0.00 | 0.15 / 0.15 | 0.15 / 0.15 | 0.06 / 0.06 | 0.30 → **0.36** |
 
-* Native-script queries find the known answer about 70% as often as English ones. All KCC questions are Latin
+* Native-script queries find the known answer about 60–70% as often as English ones. All KCC questions are Latin
   script, so these matches are purely cross-lingual.
-* The boosts mainly raise *same-crop* results, by 6–18 points. Strict recall changes little, by design: the boosts
-  are small.
+* The boosts mainly raise *same-crop* results (up to 6 points). Strict recall changes little, by design: the
+  boosts are small (0.02 each), so similarity decides the ranking.
 * Folding duplicate cards raised English top-5 recall from 0.35 to 0.43 against the earlier unfolded ranking,
   because five near-identical cards no longer crowd out the answer.
 
@@ -52,32 +54,40 @@ crop label matches the question's.
 
 | | Same top-5 cards (plain / tuned) | Same reference panel | Same crop predicted | Same topic predicted |
 |---|---|---|---|---|
-| Hindi (100) | 0.37 / 0.43 | 0.39 / 0.42 | 0.73 | 0.81 |
-| Telugu (100) | 0.20 / 0.30 | 0.24 / 0.30 | 0.60 | 0.84 |
+| Hindi (100) | 0.37 / 0.42 | 0.39 / 0.40 | 0.73 | 0.81 |
+| Telugu (100) | 0.20 / 0.25 | 0.24 / 0.27 | 0.60 | 0.84 |
 
 ## 3. Reference panel (graded relevance)
 
 The panel shows the 2 best passages in each of the 4 languages. Each (query, passage) pair the panel showed under
 either configuration was graded by an LLM judge (Claude Sonnet, evaluation only; the product uses no LLM). Grades:
 2 = relevant, 1 = partly relevant, 0 = not relevant. The judge was told that a correct passage in another language
-counts as relevant. Every passage was read in full. A skim-read pass and a full-read pass agreed on 96% of the
-relevant/not-relevant calls.
+counts as relevant. Judges read most passages in full; for some of the last pairs they judged on the first 300–450
+characters. A skim-read pass and a full-read pass agreed on 96% of the relevant/not-relevant calls.
 
 **Is the answer in our corpus?** For queries with no relevant passage in the panel, passages ranked 3–6 in every
 language were also judged. A query counts as **answerable** if any judged passage is relevant. **67% of queries are
 answerable** (Hindi 85%, Telugu 75%, English 70%, Marathi 50%, Roman Hindi 40%). The rest are coverage gaps, e.g.
-state schemes, pesticide licences, minor crops and livestock. 2,085 pairs were judged in total.
+state schemes, pesticide licences, minor crops and livestock. 2,087 pairs were judged in total.
 
 | Answerable queries | plain | tuned |
 |---|---|---|
-| At least one relevant passage in the panel | 0.68 | **0.82** |
-| A relevant passage in the query's own language | 0.47 | 0.43 |
-| First passage shown is relevant | 0.42 | 0.47 |
-| Share of shown passages that are relevant | 0.19 | 0.22 |
+| At least one relevant passage in the panel | 0.68 | **0.78** |
+| A relevant passage in the query's own language | 0.47 | 0.47 |
+| First passage shown is relevant | 0.42 | 0.48 |
+| Share of shown passages that are relevant | 0.18 | 0.20 |
 
-By query language, answerable queries only (share with at least one relevant passage in the panel, tuned): English
-0.93, Roman Hindi 1.00, Hindi 0.82, Telugu 0.73, Marathi 0.70. For Hindi and Telugu, the relevant passage is in the
-query's own language more than half the time (0.59 and 0.53). English and Marathi rely more on other languages.
+By query language, answerable queries only (at least one relevant passage in the panel, plain → tuned):
+
+| | English (14) | Hindi (17) | Marathi (10) | Telugu (15) | Roman Hindi (4) |
+|---|---:|---:|---:|---:|---:|
+| plain | 0.43 | 0.82 | 0.70 | 0.73 | 0.75 |
+| **tuned** | **0.79** | 0.82 | **0.80** | 0.73 | 0.75 |
+
+For Hindi and Telugu the relevant passage is in the query's own language more than half the time (0.59 and 0.67).
+English and Marathi queries rely more on passages in other languages: the boosts mostly help there, by bringing
+same-crop passages from other languages into the panel. Over all 90 queries (answerable or not), the panel has a
+relevant passage for 52% (plain 46%).
 
 **Cross-language check** (`eval/xling_eval.py`). 46 titles and headings of Vikaspedia pages that exist in several
 languages were used as queries. Ranking only the target language's passages, the translated page comes first for
@@ -103,7 +113,7 @@ What we tried for native-script crops (`experiments/`), kept as **negative resul
 | Hide results below a chance-level similarity floor | hid 30% of relevant passages (65–88% for English and Roman Hindi), so it only *tags* weak matches |
 
 The remaining gap is in ranking: the right crop is the classifier's first choice for 86% of English queries but
-only 50–64% of Marathi and Telugu ones. That is a property of the embeddings. Because a crop only adds +0.06 × its
+only 50–64% of Marathi and Telugu ones. That is a property of the embeddings. Because a crop only adds +0.02 × its
 weight to a score, a wrong crop nudges the ranking but cannot dominate it.
 
 ### User refinement (`eval/eval_selection.py`)
@@ -113,8 +123,9 @@ questions with and without a selection.
 
 | Selection | MRR | Known answer in top 5 | Questions better / worse |
 |---|---|---|---|
-| Topic, applied as a boost only | 0.264 → 0.263 | 0.308 → **0.341** | 26 / 14 |
-| Crop, applied as "list matching crop first" | 0.295 → 0.270 | 0.349 → 0.338 | 9 / 17 |
+| Topic, applied as a boost only | 0.262 → 0.260 | 0.328 → **0.334** | 18 / 10 |
+| Crop, applied as "list matching crop first" | 0.294 → 0.261 | 0.374 → 0.333 | 11 / 24 |
+| Crop + topic | 0.261 → 0.237 | 0.328 → 0.298 | 16 / 27 |
 
 The dev questions already name their crop, so selecting it adds little information here. The hard crop tier can
 push an identical answer below same-crop cards when that answer's group carries another or no crop label. We keep
@@ -151,21 +162,22 @@ single thread.
 
 | Backend | Median ms per query | Index size | Same top 5 as exact | Same reference panel |
 |---|---:|---:|---:|---:|
-| exact, 2048 dims | 43.7 | — (1.5 GB of float32 in RAM) | 1.00 | 1.00 |
-| **FAISS HNSW, float16, 2048 dims (used)** | **4.2** | 421 MB | 0.985 | 0.988 |
-| FAISS, truncated to 1024 dims | 2.7 | 224 MB | 0.80 | 0.71 |
-| FAISS, truncated to 512 dims | 1.9 | 125 MB | 0.69 | 0.58 |
+| exact, 2048 dims | 43.0 | — (1.5 GB of float32 in RAM) | 1.00 | 1.00 |
+| **FAISS HNSW, float16, 2048 dims (used)** | **4.3** | 421 MB | 0.988 | 0.988 |
+| FAISS, truncated to 1024 dims | 2.6 | 224 MB | 0.80 | 0.71 |
+| FAISS, truncated to 512 dims | 1.8 | 125 MB | 0.69 | 0.58 |
 
 HNSW keeps all vectors in RAM, about 4 KB per vector at 2048 dimensions in float16. Beyond a few million passages,
 IVF-PQ or memory-mapped IVF indexes trade a little accuracy for about 30× less memory. Boosts are applied only to
-the top 300 candidates: the largest boost is 0.1, so this re-ranking is safe.
+the top 300 candidates: a document gains at most 0.04 from boosts, so only a document within 0.04
+of the 300th candidate's similarity could be missed.
 
 ## 6. Disclosures
 
 * **IndicTrans2 machine translation** was used only to create the Hindi, Marathi and Telugu versions of evaluation
   queries and English glosses for the judge. It is not part of the product.
-* **The relevance grades come from an LLM** (Claude Sonnet) and are evaluation data only. Judging prompts and grade
-  files are in `data/demo/native/judge/`.
+* **The relevance grades come from an LLM** (Claude Sonnet) and are evaluation data only. The grades, the texts that were
+  judged and the panels each configuration showed are in `evaluation/judgments/`.
 * **Hand labels** for 60 reference passages and 30 FAQ queries (`pipeline/eval/cls_hand_labels.json`) were written
   by the assistant that built the pipeline and still need checking by the team.
 * **The 40 English KCC queries were also used during development** (they were inspected while iterating). The boost

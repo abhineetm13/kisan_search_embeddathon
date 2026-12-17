@@ -8,7 +8,8 @@ Model calls (the only AI model used by the product):
   pipeline/search.py over vectors computed offline with the same API.
 
 Usage: python app/server.py [--data data/demo] [--port 8000]
-Key: file named by $PARAM_KEY_FILE (default ./bharatgen_param2_embed); never printed or sent anywhere but the API.
+Key: $PARAM_API_KEY, or the file named by $PARAM_KEY_FILE (default ./bharatgen_param2_embed); see pipeline/apikey.py.
+     Never printed or sent anywhere but the API.
 """
 import argparse, json, os, sys, time, urllib.error, urllib.request
 from functools import lru_cache
@@ -21,6 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 from search import Index  # noqa: E402
+from apikey import load_key  # noqa: E402
 
 API_URL = os.environ.get("PARAM_API_URL", "https://api-3cf4b59f.bharatgen.com/v1/embeddings")
 INSTRUCTION = "Retrieve text based on user query."
@@ -31,7 +33,7 @@ ap.add_argument("--data", default=str(ROOT / "data" / "demo"))
 ap.add_argument("--port", type=int, default=8000)
 ap.add_argument("--host", default="127.0.0.1")
 args = ap.parse_args()
-KEY = open(os.environ.get("PARAM_KEY_FILE", ROOT / "bharatgen_param2_embed")).read().strip()
+KEY = load_key()
 
 D = Path(args.data)
 t0 = time.time()

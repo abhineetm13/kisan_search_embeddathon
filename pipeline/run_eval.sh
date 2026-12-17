@@ -6,7 +6,7 @@ set -e
 [ -n "$VENV" ] && . "$VENV/bin/activate"
 TAG=${TAG:-v1}
 D=data/demo
-R="data/refs_chunks.parquet $D/emb_refs.npy data/refs_chunks_mrte.parquet $D/emb_refs_mrte.npy"
+R="$D/refs_chunks.parquet $D/emb_refs.npy $D/refs_chunks_mrte.parquet $D/emb_refs_mrte.npy"
 export SEARCH_BACKEND=faiss
 echo "=== 1. classifier (bank, thresholds, card topics, reference passage labels)"; python -u build_classifier.py $D $R | grep -E "bank:|thresholds|card topics"
 echo "=== 2. boost weights on the dev split";                          python -u tune_boosts.py tune $D $R | tail -3

@@ -1,0 +1,10 @@
+# Demo app and search (CPU only; no GPU, no local model)
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+faiss-cpu>=1.8
+# Offline data pipeline only (reference crawl and TNAU PDF chunking)
+beautifulsoup4>=4.12
+pymupdf>=1.24
+# Evaluation data only (machine translation of evaluation queries, never used by the product):
+#   torch, transformers==4.46.3, IndicTransToolkit  (see pipeline/eval/translate_it2.py)

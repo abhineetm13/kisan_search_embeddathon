@@ -6,7 +6,7 @@ Model calls made here (list these in the README):
 
 Resumable: finished batches are cached in OUT.parts/, so a rerun only sends what is missing.
 Usage: python embed_api.py IN_PARQUET_OR_JSONL TEXT_COLUMN OUT_NPY [--query] [--instruction TEXT]
-Key: read from the file named by $PARAM_KEY_FILE (default ./bharatgen_param2_embed); never printed.
+Key: $PARAM_API_KEY, or the file named by $PARAM_KEY_FILE (default ./bharatgen_param2_embed); never printed.
 """
 import json, os, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -14,6 +14,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from apikey import load_key  # noqa: E402
 
 API_URL = os.environ.get("PARAM_API_URL", "https://api-3cf4b59f.bharatgen.com/v1/embeddings")
 MODEL = "param2-embedding"
@@ -23,7 +26,7 @@ BATCH, WORKERS = 64, 8
 src, col, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 is_query = "--query" in sys.argv
 instruction = sys.argv[sys.argv.index("--instruction") + 1] if "--instruction" in sys.argv else (INSTRUCTION if is_query else None)
-KEY = open(os.environ.get("PARAM_KEY_FILE", "bharatgen_param2_embed")).read().strip()
+KEY = load_key()
 
 df = pd.read_json(src, lines=True) if src.suffix == ".jsonl" else pd.read_parquet(src)
 texts = df[col].fillna("").astype(str).tolist()

@@ -1,18 +1,20 @@
-# Kisan Search: multilingual farmer Q&A search with Param 2 Embedding
+# Kisan Search
 
+**Multilingual farmer question search built only on BharatGen Param 2 Embedding.**
 BharatGen Embeddathon 2026 (Techfest, IIT Bombay), problem statement 1.
 
-A farmer asks a question in English, Hindi, Marathi, Telugu or Roman-script Hindi. Two panels appear side by side:
+| | |
+|---|---|
+| **Problem statement** | Farmers ask the same practical questions again and again (pests, fertiliser doses, sowing, schemes), in their own language and script. Good answers already exist, in Kisan Call Centre (KCC) logs and in authoritative sources such as Vikaspedia, but they sit in different languages and are hard to search. |
+| **What we built** | A search page: a farmer types a question in English, Hindi, Marathi, Telugu or Roman-script Hindi and sees (1) the closest questions farmers already asked the Kisan Call Centre, with the answers they got, and (2) the most relevant passages from Vikaspedia and the TNAU Crop Production Guide **in every language**, so a Telugu question also surfaces Hindi, Marathi and English material. |
+| **Intended users** | Farmers; Kisan Call Centre agents and agricultural extension workers who answer farmers' questions. |
+| **Languages tested** | Queries: English, Hindi (Devanagari and Roman script), Marathi, Telugu. Documents: English, Hindi, Marathi, Telugu. |
+| **AI models in the product** | **Only Param 2 Embedding** (`param2-embedding`, through the event API). No LLMs, no other embedding models, no re-rankers. Everything after embedding is vector arithmetic and simple, documented rules. |
 
-* **Call centre results**: the closest questions farmers asked the Kisan Call Centre (KCC, 2019–21), each with
-  the answers the call centre gave.
-* **Generic information**: passages from authoritative sources (Vikaspedia in en/hi/mr/te, and the TNAU Crop
-  Production Guide). The panel shows the best passages *in every language*, so a Telugu question also surfaces
-  relevant Hindi, Marathi and English material.
-
-**The only AI model is BharatGen Param 2 Embedding** (`param2-embedding`, called through the competition API).
-There are no LLMs, no other embedding models and no re-rankers. Everything after embedding is vector arithmetic
-and simple, documented rules.
+Contents: [1. How it works](#1-how-it-works) · [2. Every model call](#2-every-model-call) ·
+[3. Results](#3-results-and-languages-tested) · [4. Setup and running](#4-setup-and-running) ·
+[5. Repository layout](#5-repository-layout) · [6. Data and licences](#6-data-and-licences) ·
+[7. Limitations](#7-limitations)
 
 ---
 
@@ -30,46 +32,40 @@ and simple, documented rules.
                         similarity  +  small crop / topic boost  →  fold duplicates  →  two panels
 ```
 
-1. **Data cleaning** (`clean_kcc.py`). Drop weather, market-price and destroyed (`????`) rows and very short or
-   very long rows. Strip agent boilerplate and greetings, mask personal mobile numbers, collapse exact duplicates
-   by a normalised key, and hold out 3,000 questions for testing.
-2. **Deduplication.** First exact, by normalised text. Then near-duplicates are merged with Param 2 vectors
-   (`dedup_questions.py`): leader clustering at cosine ≥ 0.96, only between questions with compatible crop labels.
-   A *question group* keeps all its variants, answers, states and call counts. At display time, cards whose
-   questions are near-identical (≥ 0.93) or that gave the same main answer are folded into one card ("also asked
-   as …").
+1. **Data cleaning** (`clean_kcc.py`). Drop weather, market-price and garbled (`????`) rows and very short or very
+   long rows. Strip agent boilerplate and greetings, mask personal mobile numbers, collapse exact duplicates by a
+   normalised key, and hold out 3,000 questions for testing.
+2. **Deduplication.** First exact, by normalised text. Then near-duplicate questions are merged with Param 2
+   vectors (`dedup_questions.py`): leader clustering at cosine ≥ 0.96, only between questions with compatible crop
+   labels. A *question group* keeps all its variants, answers, states and call counts. At display time, cards
+   whose questions are near-identical (≥ 0.93) or that gave the same main answer are folded into one card
+   ("also asked as …").
 3. **Reference corpus** (`vk_crawl.py`, `chunk_refs.py`, `tnau.py`). Pages are split along their headings into
    passages of at most 1,100 characters. Each passage is embedded as *document title + heading + text*, so it keeps
-   its context. TNAU passages are titled with their crop chapter, which is taken from the PDF's large-type chapter
-   titles.
-4. **Retrieval** (`search.py`). Every document vector is L2-normalised and searched with FAISS HNSW (vectors stored
-   as float16). The top 300 candidates are re-scored:
-   `score = similarity + crop_boost × [document's crop is among the query's crops] + group_boost × [same for topic]`.
-   Documents carry topic and crop labels from the same embedding classifier: call-centre cards from their question
-   and answer, passages from their text. So new documents need no metadata. The boost weights (crop 0.02,
-   topic 0.02) were chosen on a *dev split* of held-out KCC questions, never on the evaluation queries
-   (`tune_boosts.py`). Reference panel: at most 2 passages per language, at most one per
-   document.
-5. **Topic and crop recognition** (`classify.py`, `build_classifier.py`). There are no word lists, so this works
-   across scripts, transliteration and typos as far as the embeddings do. Each class gets two scores:
-   * a **kNN vote**: the class shares among the 30 nearest labelled items (40k KCC questions, 30k KCC answers
-     including Telugu and Marathi ones, and real weather questions labelled "other");
-   * a **prototype score**: a softmax over the similarity to each class's description or names in 5 scripts.
+   its context. TNAU passages are titled with their crop chapter, taken from the PDF's large-type chapter titles.
+4. **Retrieval** (`search.py`). Every vector is L2-normalised and searched with FAISS HNSW (float16 storage, CPU).
+   The top 300 candidates are re-scored:
+   `score = similarity + 0.02 × [document's crop is among the query's crops] + 0.02 × [same for topic]`.
+   The two weights were chosen on a *dev split* of held-out KCC questions, never on the evaluation queries
+   (`tune_boosts.py`). The reference panel shows at most 2 passages per language and one per document.
+5. **Topic and crop recognition** (`classify.py`, `build_classifier.py`), with no word lists, so it works across
+   scripts, transliteration and spelling variants as far as the embeddings do. Each class gets two scores, averaged:
+   * a **kNN vote**: class shares among the 30 nearest labelled items (40k KCC questions, 30k KCC answers including
+     Telugu and Marathi ones, and real weather questions labelled "other");
+   * a **prototype score**: a softmax over the similarity to each class's description, or to the crop's names in
+     5 scripts.
 
-   A crop is assigned only if it beats the "no crop" and "other crop" classes as the most likely class. A topic
-   group needs a minimum score calibrated on held-out questions. Up to 3 crops or topics are allowed, which handles
-   questions that touch several crops ("fertilizer dose for wheat and mustard").
+   A crop is assigned only if it beats "no crop" and "other crop" as the most likely class. A topic needs a minimum
+   score calibrated on held-out questions. Up to 3 crops or topics per query ("fertilizer dose for wheat and
+   mustard"). **Documents are labelled by the same classifier** (cards from question + answer, passages from their
+   text), so new documents need no metadata.
 6. **Display rules.** Answers in the query's language come first. Answers with no usable advice (only a masked
-   number, a referral or a few words) are dimmed and come last. Results no more similar than a random document are
-   tagged "weak match"; that floor is the 99th percentile of query-to-random-document similarity, computed without
-   labels (`chance_floor.py`).
-
-7. **User refinement.** The detected topics and crops appear as editable chips. A farmer can remove them or add
-   any of the 10 topics and 60 crops, and the results update with no new model call (the query vector is cached).
-   * A selected **crop** lists documents labelled with that crop first: the call centre's own crop labels for the
-     KCC panel, and the classifier's confident labels for passages.
-   * A selected **topic** only gets the normal topic boost, because topic labels are broad and noisy
-     (`eval/eval_selection.py`).
+   number, a referral or a few words) are dimmed and listed last. Results no more similar than a random document
+   are tagged "weak match"; that floor is the 99th percentile of query-to-random-document similarity, computed
+   without labels (`chance_floor.py`).
+7. **User refinement.** The detected topics and crops appear as editable chips. The user can remove them or add any
+   of the 10 topics and 60 crops, and the results update with no new model call (the query vector is cached).
+   A selected crop lists documents with that crop first; a selected topic gets the normal topic boost.
 
 ## 2. Every model call
 
@@ -79,91 +75,166 @@ in batches of 64 (`pipeline/embed_api.py`). *Documents* are sent without an inst
 
 | What | Texts | Instruction | Used for |
 |---|---:|---|---|
-| KCC pool questions (one per merged question group's variants) | 40,000 | none | index, dedup, classifier bank |
+| **Live query** (`app/server.py`) | **1 per new query** | query | both panels and classification (cached: a repeated query costs no call) |
+| KCC question pool (the 10k demo cards reuse their lead question's vector) | 40,000 | none | index, near-duplicate merge, classifier bank |
 | KCC demo answers | 10,000 | none | classifier bank |
 | KCC Telugu + Marathi answers | 20,000 | none | classifier bank (native script) |
 | Real KCC weather questions | 1,318 | none | classifier bank ("other" class) |
-| Topic-group and crop prototypes (descriptions, examples, names in 5 scripts) | 452 | none | classifier |
+| Topic and crop prototypes (descriptions; names in 5 scripts) | 452 | none | classifier |
 | Reference passages: Vikaspedia en/hi + TNAU | 9,812 | none | reference panel |
 | Reference passages: Vikaspedia mr/te | 10,000 | none | reference panel |
-| **Live query** | **1 per new query** | query instruction | both panels and classification |
-| Held-out KCC test questions | 3,000 | none | calibration of thresholds |
-| Dev-split questions | 305 | query | choosing boost weights |
-| Calibration queries (KCC + DigiGreen hi/te, not eval) | 1,800 | query | chance floors, experiments |
-| Evaluation queries (100 + 46 cross-language + 590 native-script) | 736 | query (the 100 also without) | evaluation |
-| Classification-instruction experiment (eval, test, weather probe) | ~3,200 | "classify" instruction | experiment, not used |
+| Held-out KCC test questions | 3,000 | none | classifier thresholds, near-duplicate check |
+| Dev-split questions | 305 | query | choosing the boost weights |
+| Calibration queries (KCC + real hi/te farmer questions, not evaluation) | 1,800 | query | chance floors |
+| Evaluation queries (100 + 46 cross-language + 590 native-script) | 736 | query (the 100 also without) | evaluation only |
+| Classification-instruction experiment | ~3,200 | "classify" instruction | experiment, not used in the product |
 
-The 10,000 demo question-group vectors reuse the pool vectors of each group's lead question, so they need no
-extra calls. Live queries are cached in memory, so a repeated query costs no call.
+## 3. Results and languages tested
 
-## 3. Languages tested and results
+Full methods and tables: [EVAL.md](EVAL.md). Test queries, the product's output for every query and all result
+files: [evaluation/](evaluation/). All numbers are for the final configuration.
 
-**Languages tested:**
-* queries in English, Hindi (Devanagari and Roman script), Marathi and Telugu;
-* documents in English, Hindi, Marathi and Telugu.
+**Languages tested:** queries in English, Hindi (Devanagari and Roman script), Marathi and Telugu; documents in
+English, Hindi, Marathi and Telugu. Queries come from held-out KCC questions, their IndicTrans2 machine
+translations (evaluation only), Vikaspedia FAQ headings, and **real Hindi and Telugu farmer questions** (DigiGreen
+Agri STT transcripts).
 
-Test queries, the product's output for every query, and all accuracy results are in [evaluation/](evaluation/);
-methods are in [EVAL.md](EVAL.md). Results for the final configuration:
+**Call-centre panel**: is the call centre's own answer to a held-out question shown? (40 questions per language;
+strict: only the identical answer text counts, so these are lower bounds.)
 
-* **Call-centre panel** (40 held-out KCC questions with a known answer, plus Hindi, Marathi and Telugu machine
-  translations of the same questions). Known answer in the top 5: English 0.43, Hindi 0.30, Marathi 0.30,
-  Telugu 0.25.
-* **Reference panel** (90 queries including real Hindi and Telugu farmer questions; 2,087 passages graded by an
-  LLM judge). 67% of queries have a relevant passage somewhere in our corpus. For those, the panel shows at least
-  one relevant passage for 78% of queries, against 68% with plain similarity: English 0.79, Hindi 0.82,
-  Marathi 0.80, Telugu 0.73.
-* **Topic labels:** the embedding classifier agrees with an independent judge on 85% of call-centre cards,
-  against 79% for the call centre's own labels.
-* **Scalability:** FAISS HNSW returns 98.8% the same top 5 as exact search, about 10× faster (4.3 ms per query
-  against 43 ms on 30k vectors). Index size is about 421 MB at 2048 dimensions.
+| Query language | Known answer at rank 1 | in top 5 | in top 10 | MRR |
+|---|---:|---:|---:|---:|
+| English | 0.25 | 0.43 | 0.50 | 0.32 |
+| Hindi | 0.20 | 0.30 | 0.43 | 0.25 |
+| Marathi | 0.15 | 0.30 | 0.30 | 0.21 |
+| Telugu | 0.15 | 0.25 | 0.40 | 0.21 |
+| Roman Hindi (13) | 0.00 | 0.15 | 0.15 | 0.06 |
 
-## 4. Running it
+**Reference panel**: 90 queries (20 each in English, Hindi, Marathi, Telugu, 10 Roman Hindi; the Hindi and Telugu
+ones are real farmer questions), 2,087 (query, passage) pairs graded by an LLM judge (evaluation only). A correct
+passage in another language counts as relevant. 67% of queries have a relevant passage somewhere in our corpus;
+for those:
+
+| | plain similarity | **final** |
+|---|---:|---:|
+| At least one relevant passage in the panel | 0.68 | **0.78** |
+| First passage shown is relevant | 0.42 | **0.48** |
+
+At least one relevant passage, by query language (final): English 0.79, Hindi 0.82, Marathi 0.80, Telugu 0.73,
+Roman Hindi 0.75.
+
+**Other checks**
+* **Same results across languages:** real Hindi farmer questions and their English translations share 42% of the
+  top-5 call-centre cards (Telugu 25%), and the same topic is detected for 81–84%.
+* **Topic labels:** on 200 random call-centre cards, the embedding classifier agrees with an independent judge 85%
+  of the time, against 79% for the call centre's own query-type field.
+* **Cross-language matching:** a Vikaspedia page's translation is ranked first for 60–100% of language pairs.
+* **Speed:** FAISS HNSW returns the same top 5 as exact search for 98.8% of queries, 10× faster (4.3 ms against
+  43 ms per query, one CPU thread). Index size is 421 MB.
+
+## 4. Setup and running
+
+Everything runs on a CPU; no GPU and no local model are needed. Tested with Python 3.12 on Linux.
+
+### 4.1 Install
 
 ```bash
-# demo app (needs data/demo/ built by the pipeline, and the API key file ./bharatgen_param2_embed)
-python3 app/server.py --port 8000          # open http://127.0.0.1:8000
+git clone https://github.com/abhineetm13/kisan_search_embeddathon.git
+cd kisan_search_embeddathon
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-The pipeline, in order (paths relative to the work directory; heavy steps ran as batch jobs on a compute cluster):
+### 4.2 API key
 
-| Stage | Script |
+The key is never stored in the repository. Give it in any of these ways (checked in this order,
+`pipeline/apikey.py`):
+
+```bash
+export PARAM_API_KEY='<your key>'                  # 1. the key itself, in an environment variable
+export PARAM_KEY_FILE=/path/to/key_file            # 2. a file that holds the key
+# 3. or save the key as ./bharatgen_param2_embed in the repository root (git-ignored)
+```
+
+`PARAM_API_URL` overrides the endpoint if needed.
+
+### 4.3 Data
+
+The repository includes all **text** data (`data/demo/`, ~63 MB): the 10,000 call-centre cards, 19,812 reference
+passages, the classifier's labelled texts and prototypes, the document labels and the tuned settings. Vectors
+(~430 MB) are not in the repository. Compute them once with the API (~95k texts, CPU only, resumable):
+
+```bash
+bash pipeline/embed_all.sh     # embeds the texts, then builds the classifier (data/demo/*.npy, data/demo/cls/*.npy)
+```
+
+### 4.4 Run the demo
+
+```bash
+python3 app/server.py --port 8000          # open http://127.0.0.1:8000   (--host 0.0.0.0 to serve on a network)
+```
+
+The first start builds the FAISS indexes once, in `data/demo/faiss/`; later starts load them in seconds. Each new
+query makes one API call. `SEARCH_BACKEND=exact` uses brute-force search instead of FAISS.
+
+HTTP API: `GET /api/search?q=<query>&k=5&per_lang=2[&topics=a|b][&crops=c]`, `GET /api/taxonomy`,
+`GET /api/health`.
+
+### 4.5 Rebuild from raw data (optional)
+
+The text in `data/demo/` was produced by these steps, in order. KCC raw data: Hugging Face mirror
+`AnmolNimmala0/kcc-farmer-query-transcripts` (from data.gov.in), as parquet files in `data/raw_kcc/`. Only
+`dedup_questions.py` uses a GPU (PyTorch, for the 40k × 40k similarity).
+
+| Stage | Command |
 |---|---|
-| crawl reference sources | `pipeline/vk_crawl.py`, TNAU PDF download |
-| chunk reference passages | `pipeline/chunk_refs.py` (uses `tnau.py`) |
-| clean KCC, hold out test | `pipeline/clean_kcc.py` |
-| demo-sized candidate pool | `pipeline/make_pool.py` |
-| embed (only model use) | `pipeline/embed_api.py` |
-| near-duplicate merge | `pipeline/dedup_questions.py` |
-| pick demo corpus | `pipeline/select_demo.py` |
-| classifier inputs / bank | `pipeline/prep_classify.py`, `pipeline/add_bank_answers.py` |
-| classifier + passage labels | `pipeline/build_classifier.py` |
-| boost weights (dev split) | `pipeline/tune_boosts.py` |
-| chance floors | `pipeline/chance_floor.py` |
-| all evaluations | `pipeline/run_eval.sh` (scripts in `pipeline/eval/`) |
+| crawl Vikaspedia, one language per process | `cd data/refs_raw && python ../../pipeline/vk_crawl.py en` (also `hi`, `mr`, `te`); TNAU PDF saved as `data/refs_raw/tnau_agriculture.pdf` |
+| chunk reference passages | `python pipeline/chunk_refs.py data/refs_raw data/demo/refs_chunks.parquet`; `python pipeline/chunk_refs.py data/refs_raw data/demo/refs_chunks_mrte.parquet --langs mr,te --no-tnau` |
+| clean KCC, hold out test questions | `python pipeline/clean_kcc.py data/raw_kcc data/index` |
+| demo-sized candidate pool | `python pipeline/make_pool.py data/index data/demo 40000` |
+| embed pool and test questions | `python pipeline/embed_api.py data/demo/pool.parquet text_clean data/demo/emb_pool.npy` (same for `test.parquet` → `emb_test.npy`) |
+| near-duplicate merge | `python pipeline/dedup_questions.py data/demo --thr 0.96` |
+| pick the demo corpus | `python pipeline/select_demo.py data/index data/demo experiments/handwritten_queries.json 10000` |
+| classifier texts | `python pipeline/prep_classify.py data/raw_kcc data/demo`; `python pipeline/add_bank_answers.py data/index data/demo` |
+| embed the rest, build the classifier | `bash pipeline/embed_all.sh` |
+| boost weights (dev split), chance floors | `python pipeline/tune_boosts.py prep data/index data/demo`, then `RETUNE=1 bash pipeline/embed_all.sh` |
+| all evaluations | `bash pipeline/run_eval.sh` (needs the evaluation query vectors; scripts in `pipeline/eval/`) |
 
-`experiments/` holds one-off analyses, including negative results reported in EVAL.md (see its README).
-The KCC data profile is in `docs/data_profile.md`; the original plan in `experiments/original_outline.md`.
+## 5. Repository layout
 
-## 5. Data and licences
+| Path | What |
+|---|---|
+| `app/server.py`, `app/static/index.html` | demo server (Python standard library + the search core) and the search page |
+| `pipeline/search.py` | search core: FAISS indexes, classifier, boosts, folding duplicates, panels |
+| `pipeline/classify.py`, `build_classifier.py`, `taxonomy.json` | topic and crop classifier; the 10 topics and 60 crops |
+| `pipeline/embed_api.py`, `embed_all.sh`, `apikey.py` | the only model use: Param 2 Embedding calls |
+| `pipeline/*.py` (others) | data cleaning, deduplication, crawling, chunking, tuning, calibration |
+| `pipeline/eval/` | evaluation scripts |
+| `data/demo/` | text data for the demo (vectors are computed locally) |
+| `evaluation/` | test queries, product outputs, accuracy results, relevance judgments |
+| `EVAL.md` | evaluation methods, full tables, negative results, disclosures |
+| `experiments/` | one-off analyses and negative results (see its README) |
+| `docs/data_profile.md` | profile of the KCC data |
 
-* **KCC call logs**: Government of India, Open Government Data (data.gov.in) and its Hugging Face mirror.
-  Personal mobile numbers are masked.
-* **Vikaspedia**: content from vikaspedia.in, crawled politely (robots.txt respected, 1 request/s), cited per
-  passage.
-* **TNAU Crop Production Guide 2020**: TNAU Agritech Portal, cited per page.
-* **Evaluation-only data** (not part of the product):
-  * DigiGreen Agri STT benchmark transcripts (CC-BY 4.0) as real Hindi and Telugu farmer questions;
-  * AI4Bharat IndicTrans2 translations of evaluation queries;
-  * relevance grades by an LLM judge (Claude Sonnet).
+## 6. Data and licences
 
-  See EVAL.md for how each was used.
+* **KCC call logs**: Government of India, Open Government Data (data.gov.in), via its Hugging Face mirror.
+  Personal mobile numbers are masked; official contact numbers given in answers (helplines, officers, research
+  stations) are kept as in the source.
+* **Vikaspedia** (vikaspedia.in): crawled politely (robots.txt respected, 1 request/s); every passage keeps its
+  source URL.
+* **TNAU Crop Production Guide 2020** (TNAU Agritech Portal): every passage keeps its page number.
+* **Evaluation-only data** (not part of the product): DigiGreen Agri STT benchmark transcripts (CC-BY 4.0) as real
+  Hindi and Telugu farmer questions; AI4Bharat IndicTrans2 translations of evaluation queries; relevance grades and
+  topic labels from an LLM judge (Claude Sonnet). See EVAL.md §6.
 
-## 6. Limitations
+## 7. Limitations
 
 * All KCC questions are in Latin script, so native-script queries reach the call-centre panel only through
-  cross-lingual similarity. Strict scores are lower for Hindi, Marathi and Telugu.
-* Crop recognition in Marathi and Telugu is weaker: the right crop is ranked first for 50–64% of such queries.
-  This is a model limitation, and calibrating thresholds did not fix it (EVAL.md). Wrong crops only nudge the
-  ranking (+0.06 × weight).
+  cross-lingual similarity; scores for Hindi, Marathi and Telugu are lower than for English.
+* Crop recognition is weaker in Marathi and Telugu: the right crop is ranked first for 50–64% of such queries
+  (86% in English). This is a property of the embeddings; calibration did not fix it (EVAL.md §4). A wrong crop
+  only adds 0.02 to a score, so it nudges the ranking but cannot dominate it, and the user can correct it.
 * About a third of judged queries have no relevant passage in our reference corpus (coverage, not retrieval).
-* Relevance in the call-centre panel is strict (the identical answer text), so equally good answers count as misses.
+* The call-centre relevance metric is strict (identical answer text), so equally good answers count as misses.
+* The demo corpus is a 10,000-card sample of KCC 2019–21.

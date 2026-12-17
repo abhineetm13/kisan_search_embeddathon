@@ -1,9 +1,21 @@
-# secrets
+# secrets: the API key never goes into the repository
 bharatgen_param2_embed
 *.key
 .env
-# data and built indexes (see README: rebuild with the pipeline)
-data/
-# python
+# data: only the text files are tracked; vectors (*.npy), FAISS indexes and intermediates are rebuilt locally
+data/**
+!data/**/
+!data/demo/*.parquet
+!data/demo/dev_queries.jsonl
+!data/demo/cls/*.parquet
+!data/demo/cls/boosts.json
+!data/demo/cls/chance_floor.json
+!data/demo/cls/clf_meta.json
+!data/demo/cls/bank_native.jsonl
+!data/demo/cls/bank_weather.jsonl
+!data/demo/cls/protos_crop.jsonl
+!data/demo/cls/protos_group.jsonl
+!data/demo/cls/calib_queries.jsonl
 __pycache__/
 *.pyc
+submission_instructions.txt
