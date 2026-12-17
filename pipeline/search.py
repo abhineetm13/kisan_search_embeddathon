@@ -141,15 +141,20 @@ class Classifier:
         return [classes[i] if (m >= thr and classes[i] not in UNASSIGNED) else None for i, m in zip(o[:, 0], margin)]
 
     @staticmethod
-    def _multi(S, classes, floor, rel=0.5, max_k=3):
-        """Up to max_k listed classes scoring >= max(floor, rel * best score), weighted by score / best listed score.
-        For queries about two or three crops / topics; empty when unsure (best listed class below `floor`, the
-        20% quantile of held-out KCC questions) or when the 'other' classes dominate."""
+    def _multi(S, classes, floor=None, rel=0.5, max_k=3):
+        """Up to max_k listed classes for queries about several crops / topics, weighted by score / best listed score.
+        floor None ("most likely class" rule, used for crops): assign only if a listed class is the single most likely
+          class, i.e. it beats the 'no crop' / 'other crop' classes of the kNN vote; add further listed classes
+          scoring >= rel x the first. No threshold to calibrate.
+        floor given (used for topic groups): listed classes scoring >= max(floor, rel x best class)."""
         out = []
         for row in S:
-            top = row.max()
             o = [i for i in np.argsort(-row) if classes[i] not in UNASSIGNED][:max_k]
-            keep = [i for i in o if row[i] >= max(floor, rel * top)]
+            if floor is None:
+                keep = o[:1] if o and classes[int(row.argmax())] not in UNASSIGNED else []
+                keep += [i for i in o[1:] if keep and row[i] >= rel * row[keep[0]]]
+            else:
+                keep = [i for i in o if row[i] >= max(floor, rel * row.max())]
             m = row[keep[0]] if keep else 1.0
             out.append({classes[i]: round(float(row[i] / m), 3) for i in keep})
         return out
@@ -166,7 +171,7 @@ class Classifier:
         if mode == "multi":
             scripts = scripts or [None] * len(Sg)
             g = [self._multi(Sg[i:i + 1], self.groups, self.floor_g_s.get(sc, self.floor_g))[0] for i, sc in enumerate(scripts)]
-            c = [self._multi(Sc[i:i + 1], self.crops, self.floor_c_s.get(sc, self.floor_c))[0] for i, sc in enumerate(scripts)]
+            c = self._multi(Sc, self.crops)                 # crops: "most likely class" rule, no floor
             return g, c
         g, c = self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
         return [{x: 1.0} if x else {} for x in g], [{x: 1.0} if x else {} for x in c]

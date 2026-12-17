@@ -67,7 +67,8 @@ meta["thr_crop"] = float(np.quantile(marg(Sc), 0.2))
 # (floor_sweep.py: groups 30%, crops 30% keep accuracy ~0.83 / ~0.91 and leave most "fits nothing" items unassigned)
 listed = lambda S, cls: S[:, [i for i, x in enumerate(cls) if x not in (OTHER_GROUP, OTHER_CROP, NO_CROP)]].max(1)
 meta["floor_group"] = float(np.quantile(listed(Sg, G_CLS), 0.3))
-meta["floor_crop"] = float(np.quantile(listed(Sc, C_CLS), 0.3))
+meta["floor_crop"] = float(np.quantile(listed(Sc, C_CLS), 0.3))   # single mode / reference only: multi mode assigns
+# crops by the "most likely class" rule (crop_rule_compare.py), which needs no threshold
 # (Per-script floors were tried -- quantiles of unlabelled real queries per script, and precision-targeted floors on
 #  labelled KCC answers per script -- and did not improve native-script crop matching: see diag_crop.py / EVAL notes.
 #  One floor per class type, calibrated on held-out KCC questions, is kept for simplicity.)
