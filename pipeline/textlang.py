@@ -28,3 +28,12 @@ def lang_of(text: str, state: str | None = None) -> str:
     if top == lat:
         return "hi_roman" if len(ROMAN_HI.findall(t)) >= 2 else "en"
     return "other"
+
+
+def script_of(text: str) -> str:
+    """Dominant script: latin / devanagari / telugu / other (character ranges only)."""
+    t = text or ""
+    n = dict(telugu=len(re.findall(r"[\u0C00-\u0C7F]", t)), devanagari=len(re.findall(r"[\u0900-\u097F]", t)),
+             latin=len(re.findall(r"[A-Za-z]", t)))
+    best = max(n, key=n.get)
+    return best if n[best] else "other"

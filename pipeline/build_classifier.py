@@ -68,6 +68,9 @@ meta["thr_crop"] = float(np.quantile(marg(Sc), 0.2))
 listed = lambda S, cls: S[:, [i for i, x in enumerate(cls) if x not in (OTHER_GROUP, OTHER_CROP, NO_CROP)]].max(1)
 meta["floor_group"] = float(np.quantile(listed(Sg, G_CLS), 0.3))
 meta["floor_crop"] = float(np.quantile(listed(Sc, C_CLS), 0.4))
+# (Per-script floors were tried -- quantiles of unlabelled real queries per script, and precision-targeted floors on
+#  labelled KCC answers per script -- and did not improve native-script crop matching: see diag_crop.py / EVAL notes.
+#  One floor per class type, calibrated on held-out KCC questions, is kept for simplicity.)
 json.dump(meta, open(C / "clf_meta.json", "w"), indent=1)
 clf = Classifier(C, backend="exact")
 print("thresholds", meta["thr_group"], meta["thr_crop"], "floors", meta["floor_group"], meta["floor_crop"])

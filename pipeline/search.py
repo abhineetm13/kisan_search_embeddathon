@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 from classify import UNASSIGNED, crop_label, group_label, load_taxonomy, softmax
-from textlang import lang_of
+from textlang import lang_of, script_of
 
 
 def trunc(X, dim=None):
@@ -98,6 +98,7 @@ class Classifier:
         self.groups, self.crops, self.k = m["groups"], m["crops"], m["k"]
         self.temp, self.w_knn, self.thr_g, self.thr_c = m["temp"], m["w_knn"], m["thr_group"], m["thr_crop"]
         self.floor_g, self.floor_c = m.get("floor_group", 0.2), m.get("floor_crop", 0.2)
+        self.floor_g_s, self.floor_c_s = m.get("floor_group_by_script", {}), m.get("floor_crop_by_script", {})
         lab = pd.read_parquet(C / "clf_bank_labels.parquet")
         tag = f"{dim or 'full'}_{len(lab)}"
         self.bank = ANN(lambda: trunc(np.load(C / "clf_bank.npy"), dim), C.parent / "faiss" / f"clf_bank_{tag}.index", backend)
@@ -108,18 +109,22 @@ class Classifier:
         self.Pc = trunc(np.load(C / "clf_crop_protos.npy"), dim)
         self.pc_owner = np.array(m["crop_proto_owner"])
 
-    def scores(self, X, chunk=1024):
+    def scores(self, X, chunk=1024, exclude=None):
+        """exclude: optional bank id per row to leave out of its kNN vote (calibration on bank items)."""
         X = trunc(X, self.dim)
         Sg = np.zeros((len(X), len(self.groups)), np.float32)
         Sc = np.zeros((len(X), len(self.crops)), np.float32)
+        extra = 1 if exclude is not None else 0
         for s in range(0, len(X), chunk):
-            V, nn = self.bank.search(X[s:s + chunk], self.k)
-            w = np.maximum(V, 0)
-            w = w / np.maximum(w.sum(1, keepdims=True), 1e-9)
+            V, nn = self.bank.search(X[s:s + chunk], self.k + extra)
             for r in range(len(nn)):
                 ok = nn[r] >= 0
-                np.add.at(Sg[s + r], self.yg[nn[r][ok]], w[r][ok])
-                np.add.at(Sc[s + r], self.yc[nn[r][ok]], w[r][ok])
+                if extra:
+                    ok &= nn[r] != exclude[s + r]
+                ids, w = nn[r][ok][:self.k], np.maximum(V[r][ok][:self.k], 0)
+                w = w / max(w.sum(), 1e-9)
+                np.add.at(Sg[s + r], self.yg[ids], w)
+                np.add.at(Sc[s + r], self.yc[ids], w)
         Sg = self.w_knn * Sg + (1 - self.w_knn) * softmax(X @ self.Pg.T, self.temp)
         # crop prototypes: max similarity over each crop's name texts; "other"/"no crop" only come from the kNN vote
         Sp = np.full((len(X), len(self.crops)), -1.0, np.float32)
@@ -154,11 +159,15 @@ class Classifier:
         Sg, Sc = self.scores(X)
         return self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
 
-    def classify(self, X, mode="single"):
-        """single: one class or None per row (margin rule). multi: {class: weight} per row (see _multi)."""
+    def classify(self, X, mode="single", scripts=None):
+        """single: one class or None per row (margin rule). multi: {class: weight} per row (see _multi), with the
+        confidence floor of each row's script (latin / devanagari / telugu) when `scripts` is given."""
         Sg, Sc = self.scores(X)
         if mode == "multi":
-            return self._multi(Sg, self.groups, self.floor_g), self._multi(Sc, self.crops, self.floor_c)
+            scripts = scripts or [None] * len(Sg)
+            g = [self._multi(Sg[i:i + 1], self.groups, self.floor_g_s.get(sc, self.floor_g))[0] for i, sc in enumerate(scripts)]
+            c = [self._multi(Sc[i:i + 1], self.crops, self.floor_c_s.get(sc, self.floor_c))[0] for i, sc in enumerate(scripts)]
+            return g, c
         g, c = self._decide(Sg, self.groups, self.thr_g), self._decide(Sc, self.crops, self.thr_c)
         return [{x: 1.0} if x else {} for x in g], [{x: 1.0} if x else {} for x in c]
 
@@ -200,8 +209,8 @@ class Index:
         self._idx = dict(kc=np.array([ci.get(x, -1) for x in self.kcc_crop]), kg=np.array([gi.get(x, -1) for x in self.kcc_group]),
                          rc=np.array([ci.get(x, -1) for x in self.ref_crop]), rg=np.array([gi.get(x, -1) for x in self.ref_group]))
 
-    def classify(self, cvec, mode="single"):
-        g, c = self.clf.classify(cvec, mode)
+    def classify(self, cvec, mode="single", script=None):
+        g, c = self.clf.classify(cvec, mode, [script])
         return g[0], c[0]
 
     def _boost(self, weights, classes, idx):
@@ -210,10 +219,10 @@ class Index:
             wv[classes.index(c)] = x
         return wv[idx]
 
-    def candidates(self, qvec, cvec=None, w: Weights = Weights(), mode="multi"):
+    def candidates(self, qvec, cvec=None, w: Weights = Weights(), mode="multi", script=None):
         """Top candidates with boosted scores: (kcc_ids, kcc_scores, {lang: (ref_ids, ref_scores)}, info).
         Boosts are at most crop_boost + group_boost, so re-ranking the top n_cand by similarity is safe."""
-        gw, cw = self.classify(qvec if cvec is None else cvec, mode)
+        gw, cw = self.classify(qvec if cvec is None else cvec, mode, script)
         q = trunc(qvec, self.dim)
         C, G, I = self.clf.crops, self.clf.groups, self._idx
 
@@ -233,9 +242,9 @@ class Index:
         top = lambda d: max(d, key=d.get) if d else None
         return kcc, refs, dict(group=top(gw), crop=top(cw), groups=gw, crops=cw)
 
-    def score(self, qvec, cvec=None, w: Weights = Weights(), mode="multi"):
+    def score(self, qvec, cvec=None, w: Weights = Weights(), mode="multi", script=None):
         """Full-length score arrays for evaluation (-inf outside the candidates). The app uses candidates()."""
-        (ki, ks), refs, info = self.candidates(qvec, cvec, w, mode)
+        (ki, ks), refs, info = self.candidates(qvec, cvec, w, mode, script)
         sk = np.full(len(self.kcc), -np.inf, np.float32); sk[ki] = ks
         sr = np.full(len(self.refs), -np.inf, np.float32)
         for ids, sc in refs.values():
@@ -253,7 +262,7 @@ class Index:
 
     def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = Weights(), query_text="", mode="multi"):
         """query_text is used only to put answers in the query's language first (rule-based label, no model)."""
-        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode)
+        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode, script_of(query_text) if query_text else None)
         o = np.argsort(-cks)[:k]
         ki, kscore = cki[o], dict(zip(cki[o].tolist(), cks[o].tolist()))
         qlang = lang_of(query_text)

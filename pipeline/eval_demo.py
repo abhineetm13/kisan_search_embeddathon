@@ -26,6 +26,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 from classify import crop_label, group_label, load_taxonomy  # noqa: E402
 from search import Index, Weights  # noqa: E402
+from textlang import script_of  # noqa: E402
 
 D = Path(sys.argv[1])
 idx = Index(D, list(zip(sys.argv[2::2], sys.argv[3::2])))
@@ -52,7 +53,7 @@ for variant in ("single", "multi"):
     for sname, w in settings.items():
         rows = []
         for i, r in ev.iterrows():
-            sk, sr, info = idx.score(Qi[i], None, w, variant)
+            sk, sr, info = idx.score(Qi[i], None, w, variant, script_of(r.query))
             if pd.notna(r.source_cid):
                 sr = sr.copy(); sr[int(r.source_cid)] = -9               # leave out the FAQ's own passage
             top, rtop = np.argsort(-sk)[:10], np.argsort(-sr)[:5]

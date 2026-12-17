@@ -53,6 +53,7 @@ def prep():
 def evaluate(pairs):
     from classify import crop_label, group_label, load_taxonomy
     from search import Index, Weights
+    from textlang import script_of
     idx = Index(D, pairs)
     Q = pd.read_json(N / "native_queries.jsonl", lines=True)
     E = np.load(N / "emb_native.npy").astype(np.float32)
@@ -67,7 +68,7 @@ def evaluate(pairs):
     res = {}          # (config, qid) -> dict
     for cname, (mode, w) in configs.items():
         for i, r in Q.iterrows():
-            sk, sr, info = idx.score(E[i], None, w, mode)
+            sk, sr, info = idx.score(E[i], None, w, mode, script_of(r.query))
             top = np.argsort(-sk)[:10]
             panel = np.concatenate([ii for _, ii in idx.refs_by_language(sr, 2)])
             res[(cname, r.qid)] = dict(top=top, panel=panel, info=info)
