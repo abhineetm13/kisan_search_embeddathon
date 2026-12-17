@@ -220,7 +220,8 @@ class Index:
         self.ref_group = rl.group.to_numpy(dtype=object)
         # boost weights chosen on the dev split (tune_boosts.py); chance floors (chance_floor.py) only tag weak matches
         bj = D / "cls" / "boosts.json"
-        self.weights = Weights(**{k: v for k, v in json.load(open(bj)).items() if k in ("crop_boost", "group_boost")}) if bj.exists() else Weights()
+        b = json.load(open(bj)) if bj.exists() else {}
+        self.weights = Weights(b.get("crop_boost", 0.05), b.get("group_boost", 0.03))
         cf = D / "cls" / "chance_floor.json"
         self.chance = json.load(open(cf))["floors"] if cf.exists() else {}
         # usable-answer flags (answer_quality.py) per KCC group
@@ -244,10 +245,16 @@ class Index:
             wv[classes.index(c)] = x
         return wv[idx]
 
-    def candidates(self, qvec, cvec=None, w: Weights = Weights(), mode="multi", script=None):
+    def candidates(self, qvec, cvec=None, w: Weights = Weights(), mode="multi", script=None, selected=None):
         """Top candidates with boosted scores: (kcc_ids, kcc_scores, {lang: (ref_ids, ref_scores)}, info).
-        Boosts are at most crop_boost + group_boost, so re-ranking the top n_cand by similarity is safe."""
-        gw, cw = self.classify(qvec if cvec is None else cvec, mode, script)
+        Boosts are at most crop_boost + group_boost, so re-ranking the top n_cand by similarity is safe.
+        selected: optional {"groups": [...], "crops": [...]} chosen by the user; replaces the classifier's guesses
+        (each selected class gets weight 1; an empty list means "none")."""
+        if selected is not None:
+            gw = {g: 1.0 for g in selected.get("groups", []) if g in self.clf.groups}
+            cw = {c: 1.0 for c in selected.get("crops", []) if c in self.clf.crops}
+        else:
+            gw, cw = self.classify(qvec if cvec is None else cvec, mode, script)
         q = trunc(qvec, self.dim)
         C, G, I = self.clf.crops, self.clf.groups, self._idx
 
@@ -265,7 +272,7 @@ class Index:
             gid = self.ref_ids[L][loc[0]]
             refs[L] = (gid, boosted(gid, V[0], "rc", "rg"))
         top = lambda d: max(d, key=d.get) if d else None
-        return kcc, refs, dict(group=top(gw), crop=top(cw), groups=gw, crops=cw)
+        return kcc, refs, dict(group=top(gw), crop=top(cw), groups=gw, crops=cw, user_selected=selected is not None)
 
     def score(self, qvec, cvec=None, w: Weights = Weights(), mode="multi", script=None):
         """Full-length score arrays for evaluation (-inf outside the candidates). The app uses candidates()."""
@@ -287,7 +294,8 @@ class Index:
 
     DUP_SIM = 0.93          # call-centre cards / passages this similar to one already shown are folded into it
 
-    def ranked(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, mode="multi", script=None, exclude_refs=()):
+    def ranked(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, mode="multi", script=None, exclude_refs=(),
+               selected=None):
         """What is shown, in order (used by the app and by the evaluations):
           kcc   [(group id, score, [folded duplicate ids])]: by boosted score; a card whose question is near-identical
                 (cosine >= DUP_SIM) to one already shown, or that gave the same main answer, is folded into it;
@@ -296,8 +304,8 @@ class Index:
                 near-identical to one already shown; languages ordered by their best score
         """
         w = w or self.weights
-        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode, script)
-        o = np.argsort(-cks)
+        (cki, cks), cref, info = self.candidates(qvec, cvec, w, mode, script, selected)
+        o = self._order(cki, cks, selected, self.kcc_crop, self.kcc_group)
         cki, cks = cki[o], cks[o]
         pool = cki[:max(4 * k, 40)]
         vec = dict(zip(pool.tolist(), self.kcc_ann.vectors(pool)))
@@ -317,7 +325,7 @@ class Index:
         kcc = [(i, sc, folded.get(i, [])) for i, sc in (good + rest)[:k]]
         refs = []
         for L, (ids, sc) in cref.items():
-            o = np.argsort(-sc)
+            o = self._order(ids, sc, selected, self.ref_crop, self.ref_group)
             cand = ids[o][:max(10 * per_lang, 20)]
             V = self.ref_ann[L].vectors([self.ref_ann_lookup[int(g)][1] for g in cand])
             pick, docs = [], set()
@@ -328,21 +336,32 @@ class Index:
                 pick.append(j); docs.add(d)
                 if len(pick) == per_lang:
                     break
-            refs.append((L, [int(cand[j]) for j in pick], float(sc[o][0])))
+            hit = bool(selected and selected.get("crops") and pick and self.ref_crop[int(cand[pick[0]])] in selected["crops"])
+            refs.append((L, [int(cand[j]) for j in pick], float(sc[o][0]) + (1.0 if hit else 0.0)))
         refs.sort(key=lambda t: -t[2])
         info["ref_scores"] = {int(i): float(x) for ids, sc in cref.values() for i, x in zip(ids, sc)}
         return kcc, [(L, ids) for L, ids, _ in refs], info
+
+    def _order(self, ids, sc, selected, crop_of, group_of):
+        """Ranking order of candidates. Without a user-selected crop: by score. With one: documents labelled with the
+        selected crop(s) first (KCC: the call centre's own crop label; passages: confident classifier labels), then
+        the rest; by score within each tier. A selected topic is not a tier (topic labels are broad and noisy,
+        eval/eval_selection.py); it only gets the normal topic boost, with weight 1."""
+        if not selected or not selected.get("crops"):
+            return np.argsort(-sc)
+        tier = np.array([crop_of[i] in selected["crops"] for i in ids]).astype(int)
+        return np.lexsort((-sc, -tier))
 
     def weak(self, raw_sim, script, target):
         """True when a result is no more similar than random documents typically are (chance_floor.py)."""
         f = self.chance.get(script if script in self.chance else "latin", {}).get(target)
         return f is not None and raw_sim < f
 
-    def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, query_text="", mode="multi"):
+    def search(self, qvec, cvec=None, k=5, per_lang=2, w: Weights = None, query_text="", mode="multi", selected=None):
         """query_text is used only for its script (confidence floors) and to put answers in the query's language
         first (rule-based labels, no model)."""
         script = script_of(query_text) if query_text else None
-        kranked, rranked, info = self.ranked(qvec, cvec, k, per_lang, w, mode, script)
+        kranked, rranked, info = self.ranked(qvec, cvec, k, per_lang, w, mode, script, selected=selected)
         ki, kscore = [i for i, _, _ in kranked], {i: sc for i, sc, _ in kranked}
         q = trunc(qvec, self.dim)[0]
         kv = dict(zip(ki, self.kcc_ann.vectors(ki))) if ki else {}
@@ -375,4 +394,4 @@ class Index:
             V = self.ref_ann[L].vectors([self.ref_ann_lookup[i][1] for i in ii])
             refs.append(dict(lang=L, passages=[ref(i, float(v @ q)) for i, v in zip(ii, V)]))
         return dict(group=info["group"], crop=info["crop"], groups=info["groups"], crops=info["crops"],
-                    query_lang=qlang, kcc=kcc, refs=refs)
+                    user_selected=info["user_selected"], query_lang=qlang, kcc=kcc, refs=refs)

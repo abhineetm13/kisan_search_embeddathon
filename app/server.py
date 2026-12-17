@@ -38,6 +38,9 @@ t0 = time.time()
 idx = Index(D, [(D / "refs_chunks.parquet", D / "emb_refs.npy"), (D / "refs_chunks_mrte.parquet", D / "emb_refs_mrte.npy")])
 TAX = json.load(open(ROOT / "pipeline" / "taxonomy.json", encoding="utf-8"))
 GROUP_NAMES = {g["id"]: dict(en=g["name"], hi=g.get("name_hi", g["name"])) for g in TAX["groups"]}
+# options for the topic / crop selectors: id + English name + one Indic name (from taxonomy.json)
+TAXONOMY = dict(topics=[dict(id=g["id"], en=g["name"], hi=g.get("name_hi", "")) for g in TAX["groups"]],
+                crops=[dict(id=c["label"], names=[c["names"][j] for j in (1, 3, 4) if j < len(c["names"])]) for c in TAX["crops"]])
 print(f"index loaded in {time.time() - t0:.1f}s: {len(idx.kcc)} KCC groups, {len(idx.refs)} reference passages", flush=True)
 
 
@@ -62,12 +65,13 @@ def embed_query(text: str) -> tuple:
     raise RuntimeError(f"embedding API unavailable ({last})")
 
 
-def do_search(q, k=5, per_lang=2):
+def do_search(q, k=5, per_lang=2, selected=None):
     t = time.time()
     v = np.asarray(embed_query(q), dtype=np.float32)
     t_embed = time.time() - t
     v /= np.linalg.norm(v)
-    res = idx.search(v, k=k, per_lang=per_lang, query_text=q)       # dev-tuned boost weights (cls/boosts.json)
+    # dev-tuned boost weights (cls/boosts.json); user-selected topics / crops replace the predicted ones
+    res = idx.search(v, k=k, per_lang=per_lang, query_text=q, selected=selected)
     res["group_name"] = GROUP_NAMES.get(res["group"]) if res["group"] else None
     res["group_names"] = [GROUP_NAMES[g] for g in res["groups"] if g in GROUP_NAMES]
     res["timing_ms"] = dict(embed=round(t_embed * 1000), total=round((time.time() - t) * 1000))
@@ -87,17 +91,23 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if u.path == "/api/search":
-            p = parse_qs(u.query)
+            p = parse_qs(u.query, keep_blank_values=True)
             q = (p.get("q") or [""])[0].strip()[:500]
             if not q:
                 return self._send(400, json.dumps({"error": "empty query"}), "application/json")
             try:
                 k = min(int((p.get("k") or ["5"])[0]), 20)
                 per = min(int((p.get("per_lang") or ["2"])[0]), 5)
-                res = do_search(q, k, per)
+                selected = None
+                if "topics" in p or "crops" in p:      # user refinement ("" = none selected)
+                    split = lambda x: [t for t in (p.get(x) or [""])[0].split("|") if t]
+                    selected = dict(groups=split("topics"), crops=split("crops"))
+                res = do_search(q, k, per, selected)
                 return self._send(200, json.dumps(res, ensure_ascii=False, default=str), "application/json; charset=utf-8")
             except Exception as e:
                 return self._send(503, json.dumps({"error": str(e)}), "application/json")
+        if u.path == "/api/taxonomy":
+            return self._send(200, json.dumps(TAXONOMY, ensure_ascii=False), "application/json; charset=utf-8")
         if u.path == "/api/health":
             return self._send(200, json.dumps({"ok": True, "kcc": len(idx.kcc), "refs": len(idx.refs)}), "application/json")
         f = STATIC / ("index.html" if u.path in ("/", "") else u.path.lstrip("/"))

@@ -27,6 +27,14 @@
   .status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; min-height: 28px; color: var(--muted); font-size: 14px; }
   .chip { background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; }
   .chip.unsure { background: #eee; color: var(--muted); font-weight: 500; }
+  .chip .x { margin-left: 6px; cursor: pointer; font-weight: 700; opacity: .6; }
+  .chip .x:hover { opacity: 1; }
+  .refine { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .refine label { font-size: 13px; color: var(--ink); font-weight: 600; margin-left: 6px; }
+  .refine select, .refine input { font: inherit; font-size: 13px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .refine input { width: 150px; }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .link { color: var(--accent); cursor: pointer; font-size: 13px; text-decoration: underline; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   h2 { font-size: 16px; margin: 0 0 2px; }
@@ -83,6 +91,7 @@
   Search uses only BharatGen Param 2 Embedding (one call per query). Call-centre answers are past advice for other farmers
   and may be out of date; check doses and products with your local Krishi Vigyan Kendra before applying.
 </footer>
+<datalist id="cropList"></datalist>
 <script>
 const EXAMPLES = [
   "stem borer attack in paddy, what to spray",
@@ -101,23 +110,56 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 $("ex").innerHTML = EXAMPLES.map(e => `<span>${esc(e)}</span>`).join("");
-$("ex").addEventListener("click", ev => { if (ev.target.tagName === "SPAN") { $("q").value = ev.target.textContent; run(); } });
-$("f").addEventListener("submit", ev => { ev.preventDefault(); run(); });
+$("ex").addEventListener("click", ev => { if (ev.target.tagName === "SPAN") { $("q").value = ev.target.textContent; run(false); } });
+$("f").addEventListener("submit", ev => { ev.preventDefault(); run(false); });
 document.addEventListener("click", ev => {
   const t = ev.target.closest(".toggle"); if (!t) return;
   const box = document.getElementById(t.dataset.for); const open = box.hidden;
   box.hidden = !open; t.textContent = open ? t.dataset.less : t.dataset.more;
 });
 
-function chips(r) {
-  const g = (r.group_names && r.group_names.length)
-    ? r.group_names.map(n => `<span class="chip">Topic: ${esc(n.en)} · ${esc(n.hi)}</span>`).join("")
-    : `<span class="chip unsure">Topic: not sure</span>`;
-  const crops = Object.keys(r.crops || {});
-  const c = crops.length ? crops.map(x => `<span class="chip">Crop: ${esc(x)}</span>`).join("")
-                         : `<span class="chip unsure">Crop: not detected</span>`;
-  return `${g}${c}<span title="Topic and crop come from Param 2 Embedding similarity to labelled call-centre questions; they slightly boost matching results.">ⓘ</span><span>· ${r.timing_ms.total} ms</span>`;
+let TAX = {topics: [], crops: []};
+let sel = null;            // null: use the topics / crops detected from the query; else {groups: [...], crops: [...]}
+let last = null;
+fetch("/api/taxonomy").then(r => r.json()).then(t => {
+  TAX = t;
+  $("cropList").innerHTML = t.crops.map(c => `<option value="${esc(c.id)}">${esc(c.names.join(" / "))}</option>`).join("");
+});
+const topicName = id => { const t = TAX.topics.find(x => x.id === id); return t ? `${t.en} · ${t.hi}` : id; };
+
+function refineBar(d) {
+  const topics = sel ? sel.groups : Object.keys(d.groups || {});
+  const crops = sel ? sel.crops : Object.keys(d.crops || {});
+  const chip = (kind, id, label) => `<span class="chip">${esc(label)}<span class="x" data-kind="${kind}" data-id="${esc(id)}" title="remove">×</span></span>`;
+  const tchips = topics.length ? topics.map(t => chip("groups", t, topicName(t))).join("") : `<span class="chip unsure">none</span>`;
+  const cchips = crops.length ? crops.map(c => chip("crops", c, c)).join("") : `<span class="chip unsure">none</span>`;
+  const topt = TAX.topics.filter(t => !topics.includes(t.id)).map(t => `<option value="${esc(t.id)}">${esc(t.en)} · ${esc(t.hi)}</option>`).join("");
+  const note = sel ? `Your selection · <span class="link" id="reset">reset to detected</span>`
+                   : `Detected from your question; edit to refine the results`;
+  return `<div class="refine"><label>Topic:</label>${tchips}<select id="addTopic"><option value="">+ topic</option>${topt}</select>
+    <label>Crop:</label>${cchips}<input id="addCrop" list="cropList" placeholder="+ crop (type to search)">
+    <span class="note">· ${note} · ${d.timing_ms.total} ms</span></div>`;
 }
+
+function current() {
+  return sel || {groups: Object.keys(last.groups || {}), crops: Object.keys(last.crops || {})};
+}
+function refineWith(change) {
+  const s0 = current(); sel = {groups: [...s0.groups], crops: [...s0.crops]};
+  change(sel); run(true);
+}
+document.addEventListener("click", ev => {
+  const x = ev.target.closest(".chip .x");
+  if (x) refineWith(s => { s[x.dataset.kind] = s[x.dataset.kind].filter(v => v !== x.dataset.id); });
+  if (ev.target.id === "reset") { sel = null; run(true); }
+});
+document.addEventListener("change", ev => {
+  if (ev.target.id === "addTopic" && ev.target.value) refineWith(s => { if (!s.groups.includes(ev.target.value)) s.groups.push(ev.target.value); });
+  if (ev.target.id === "addCrop") {
+    const v = ev.target.value.trim(), c = TAX.crops.find(x => x.id === v);
+    if (c) refineWith(s => { if (!s.crops.includes(c.id)) s.crops.push(c.id); });
+  }
+});
 
 function kccCard(it, i) {
   const [first, ...rest] = it.answers;
@@ -143,14 +185,17 @@ function refCard(p, id) {
     <div class="rfoot">${esc(p.source)}${upd} · <a href="${esc(p.url)}" target="_blank" rel="noopener">source</a>${flag}</div></div>`;
 }
 
-async function run() {
+async function run(refine = false) {
   const q = $("q").value.trim(); if (!q) return;
+  if (!refine) sel = null;
   $("go").disabled = true; $("status").textContent = "Searching…";
   try {
-    const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const extra = sel ? `&topics=${encodeURIComponent(sel.groups.join("|"))}&crops=${encodeURIComponent(sel.crops.join("|"))}` : "";
+    const r = await fetch(`/api/search?q=${encodeURIComponent(q)}${extra}`);
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || r.statusText);
-    $("status").innerHTML = chips(d);
+    if (!sel) last = d;
+    $("status").innerHTML = refineBar(d);
     $("kcc").innerHTML = d.kcc.length ? d.kcc.map(kccCard).join("") : `<div class="empty">No call-centre matches.</div>`;
     $("refs").innerHTML = d.refs.map((g, gi) => `<div class="langhead">${esc(LANG[g.lang] || g.lang)}</div>` +
       g.passages.map((p, pi) => refCard(p, `r${gi}_${pi}`)).join("")).join("");
@@ -160,7 +205,7 @@ async function run() {
   } finally { $("go").disabled = false; }
 }
 const q0 = new URLSearchParams(location.search).get("q");
-if (q0) { $("q").value = q0; run(); }
+if (q0) { $("q").value = q0; run(false); }
 </script>
 </body>
 </html>
