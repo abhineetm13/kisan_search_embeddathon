@@ -76,6 +76,31 @@ json.dump(meta, open(C / "clf_meta.json", "w"), indent=1)
 clf = Classifier(C, backend="exact")
 print("thresholds", meta["thr_group"], meta["thr_crop"], "floors", meta["floor_group"], meta["floor_crop"])
 
+# topic of every demo KCC card from its question + answer vectors (scores averaged); the card's own question variants
+# and answer are left out of the kNN vote. (The KCC query type, e.g. the catch-all "Cultural Practices", agreed less
+# with independent judgments: eval/topic_label_check.py.) Crops keep the KCC crop field.
+poolq = pd.read_parquet(D / "pool.parquet", columns=["qid", "pid"])
+Gm = pd.read_parquet(D / "groups.parquet", columns=["gid", "member_qids"]).set_index("gid").member_qids
+qid2pid = dict(zip(poolq.qid, poolq.pid))
+Kg = pd.read_parquet(D / "kcc_demo.parquet", columns=["gid"])
+own = [frozenset({qid2pid[q] for q in Gm[g] if q in qid2pid} | {len(pool) + len(Ew) + i}) for i, g in enumerate(Kg.gid)]
+gq, cq_ = clf.scores(np.load(D / "emb_kcc_q.npy"), exclude=own)
+ga, ca_ = clf.scores(np.load(D / "emb_kcc_a.npy"), exclude=own)
+kg = clf._decide((gq + ga) / 2, clf.groups, -1.0)            # always the top class ("other" -> no topic)
+# card crops the same way, with the "most likely class" rule used for queries (no crop when no-crop / other wins)
+kc = [next(iter(d), None) for d in clf._multi((cq_ + ca_) / 2, clf.crops, max_k=1)]
+pd.DataFrame(dict(group=kg, crop=kc)).to_parquet(C / "kcc_labels.parquet")
+kq = pd.Series([group_label(q, q2g) for q in K.qtype])
+kcr = pd.Series([crop_label(c, crops) for c in K.crop])
+print("card topics: agree with KCC query type", round(float((pd.Series(kg).fillna("other") == kq).mean()), 3),
+      pd.Series(kg).value_counts(dropna=False).to_dict())
+listed = kcr.isin(crops).to_numpy()
+kcs = pd.Series(kc)
+print("card crops: KCC crop in our list", round(float(listed.mean()), 3),
+      "| embedding crop assigned for those", round(float(kcs[listed].notna().mean()), 3),
+      "| equals KCC crop when assigned", round(float((kcs[listed] == kcr[listed])[kcs[listed].notna()].mean()), 3),
+      "| KCC no/other crop left without crop", round(float(kcs[~listed].isna().mean()), 3))
+
 # label the reference passages (document vectors, no instruction)
 Er = np.concatenate([np.load(e) for _, e in ref_pairs])
 refs = pd.concat([pd.read_parquet(p, columns=["lang", "doc_id"]) for p, _ in ref_pairs], ignore_index=True)

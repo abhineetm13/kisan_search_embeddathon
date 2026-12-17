@@ -45,8 +45,10 @@ and simple, documented rules.
 4. **Retrieval** (`search.py`). Every document vector is L2-normalised and searched with FAISS HNSW (vectors stored
    as float16). The top 300 candidates are re-scored:
    `score = similarity + crop_boost × [document's crop is among the query's crops] + group_boost × [same for topic]`.
-   The boost weights (0.06 for crop, 0.04 for topic) were chosen on a *dev split* of held-out KCC questions, never
-   on the evaluation queries (`tune_boosts.py`). Reference panel: at most 2 passages per language, at most one per
+   Documents carry topic and crop labels from the same embedding classifier: call-centre cards from their question
+   and answer, passages from their text. So new documents need no metadata. The boost weights (crop 0.02,
+   topic 0.02) were chosen on a *dev split* of held-out KCC questions, never on the evaluation queries
+   (`tune_boosts.py`). Reference panel: at most 2 passages per language, at most one per
    document.
 5. **Topic and crop recognition** (`classify.py`, `build_classifier.py`). There are no word lists, so this works
    across scripts, transliteration and typos as far as the embeddings do. Each class gets two scores:
@@ -115,7 +117,7 @@ Results are reported per language, on queries whose answer exists in our data. T
 python3 app/server.py --port 8000          # open http://127.0.0.1:8000
 ```
 
-The pipeline, in order (paths relative to the work directory; heavy steps ran on the IITB prajna cluster):
+The pipeline, in order (paths relative to the work directory; heavy steps ran as batch jobs on a compute cluster):
 
 | Stage | Script |
 |---|---|

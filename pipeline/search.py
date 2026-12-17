@@ -118,17 +118,20 @@ class Classifier:
         self.pc_owner = np.array(m["crop_proto_owner"])
 
     def scores(self, X, chunk=1024, exclude=None):
-        """exclude: optional bank id per row to leave out of its kNN vote (calibration on bank items)."""
+        """exclude: optional per-row bank id, or set of bank ids, to leave out of that row's kNN vote (labelling or
+        calibrating items that are themselves in the bank)."""
         X = trunc(X, self.dim)
         Sg = np.zeros((len(X), len(self.groups)), np.float32)
         Sc = np.zeros((len(X), len(self.crops)), np.float32)
-        extra = 1 if exclude is not None else 0
+        if exclude is not None:
+            exclude = [e if isinstance(e, (set, frozenset)) else {int(e)} for e in exclude]
+        extra = max((len(e) for e in exclude), default=0) if exclude is not None else 0
         for s in range(0, len(X), chunk):
             V, nn = self.bank.search(X[s:s + chunk], self.k + extra)
             for r in range(len(nn)):
                 ok = nn[r] >= 0
                 if extra:
-                    ok &= nn[r] != exclude[s + r]
+                    ok &= ~np.isin(nn[r], list(exclude[s + r]))
                 ids, w = nn[r][ok][:self.k], np.maximum(V[r][ok][:self.k], 0)
                 w = w / max(w.sum(), 1e-9)
                 np.add.at(Sg[s + r], self.yg[ids], w)
@@ -213,7 +216,20 @@ class Index:
         _, _, q2g, crops, _, _ = load_taxonomy()
         # KCC items carry their own call-centre labels, mapped onto the fixed groups / crop list
         self.kcc_crop = np.array([crop_label(c, crops) for c in self.kcc.crop], dtype=object)
-        self.kcc_group = np.array([group_label(q, q2g) for q in self.kcc.qtype], dtype=object)
+        self.kcc_crop_kcc = self.kcc_crop                     # the call centre's own crop field (kept for evaluation)
+        # card topics: from the embedding classifier (question + answer, own entries left out; build_classifier.py),
+        # which agrees better with independent judgments than the KCC query type (eval/topic_label_check.py)
+        # document labels from embeddings (doc_labels="embedding", default): card topics AND crops come from the
+        # classifier on question + answer (build_classifier.py), as for reference passages, so new documents need no
+        # metadata. doc_labels="kcc" uses the call centre's own fields instead (for comparison).
+        kl = D / "cls" / "kcc_labels.parquet"
+        self.doc_labels = os.environ.get("DOC_LABELS", "embedding")
+        if kl.exists() and self.doc_labels == "embedding":
+            L_ = pd.read_parquet(kl)
+            self.kcc_group = L_.group.fillna("").to_numpy(dtype=object)
+            self.kcc_crop = L_.crop.fillna("").to_numpy(dtype=object)
+        else:
+            self.kcc_group = np.array([group_label(q, q2g) for q in self.kcc.qtype], dtype=object)
         rl = pd.read_parquet(D / "cls" / "ref_labels.parquet")
         assert len(rl) == len(self.refs), "rerun build_classifier.py with the same reference files"
         self.ref_crop = rl.crop.to_numpy(dtype=object)

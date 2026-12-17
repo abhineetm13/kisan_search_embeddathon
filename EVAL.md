@@ -8,9 +8,11 @@ precomputed with Param 2 Embedding.
 Two configurations are compared:
 
 * **plain**: cosine similarity only;
-* **tuned**: similarity plus the crop and topic boosts (crop 0.06, topic 0.04). These weights were chosen on a
-  **dev split** of 305 held-out KCC questions with known answers, which overlaps none of the evaluation queries
-  (`tune_boosts.py`, picking the smallest weights within 0.002 MRR of the best).
+* **tuned**: similarity plus the crop and topic boosts. These weights were chosen on a **dev split** of 305
+  held-out KCC questions with known answers, which overlaps none of the evaluation queries (`tune_boosts.py`,
+  picking the smallest total weight within 0.002 MRR of the best). Tables §2–3 used call-centre document labels
+  with crop 0.06 and topic 0.04. The final system uses embedding document labels with crop 0.02 and topic 0.02
+  (see §4).
 
 ## 1. Evaluation sets
 
@@ -118,6 +120,29 @@ The dev questions already name their crop, so selecting it adds little informati
 push an identical answer below same-crop cards when that answer's group carries another or no crop label. We keep
 the crop tier because it does what a farmer asks for ("show me tomato"). It helps most on vague questions ("leaves
 are turning yellow"), which these strict, crop-naming dev questions cannot measure.
+
+### Document labels from embeddings (`eval/topic_label_check.py`, `experiments/compare_doc_labels.sh`)
+
+Call-centre cards come with the call centre's own topic (query type) and crop fields. We now label cards the same
+way as reference passages: with the embedding classifier on the card's question and answer, leaving the card's own
+entries out of the kNN vote. New documents then need no metadata.
+
+* **Topics.** On 200 random cards labelled blind by an independent LLM judge, embedding topics agree **85%**,
+  against 79% for the call centre's query type. The call-centre field is noisy mainly because "Cultural Practices"
+  is a catch-all type.
+* **Crops.** The embedding crop equals the call centre's crop field for 90% of cards when assigned. It is assigned
+  for 94% of cards whose crop is on our list, and 59% of cards with no listed crop stay without one.
+* **Retrieval** (boosts re-tuned on the dev split for each label source; known-answer MRR, tuned):
+
+| Document labels | Dev MRR (no boost 0.212) | English | Hindi | Marathi | Telugu | Roman Hindi (13) |
+|---|---|---|---|---|---|---|
+| Call centre's fields | 0.222 | 0.30 | 0.25 | 0.21 | 0.23 | 0.16 |
+| **Embedding classifier (used)** | 0.217 | **0.32** | 0.25 | 0.21 | 0.21 | 0.06 |
+
+The differences are small and go both ways, within noise at these sample sizes. The strict metric is also defined
+by the call centre's own data (the identical answer text), which slightly favours its fields. We use embedding
+labels: about the same retrieval quality, more accurate topics, and no dependence on metadata. Boosts with
+embedding labels are crop 0.02 and topic 0.02 (`cls/boosts.json`).
 
 ## 5. Scalability
 

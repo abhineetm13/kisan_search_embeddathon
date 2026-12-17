@@ -1,6 +1,6 @@
 # Kisan Call Centre data: profile
 
-Profiled on prajna, 16 Dec 2026. Scripts and full numbers: `prajna:~/work/kcc_profile/` (`profile.py`, `profile.json`).
+Profiled on 16 Dec 2026 over the full KCC dump (profiling script and full numbers kept outside the repository).
 
 ## Sources
 
