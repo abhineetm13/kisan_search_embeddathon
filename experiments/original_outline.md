@@ -45,7 +45,7 @@ Param 2 covers English and 22 Indian languages. We claim only the languages we t
 
 ## Data
 
-KCC query and answer logs from data.gov.in (GODL-India). Full profile: [data_profile.md](data_profile.md).
+KCC query and answer logs from data.gov.in (GODL-India).
 
 - Official set: 48.4 M records. Working copy: 17.5 M records, 2017 to 2021, from a Hugging Face mirror (credit both).
 - **Questions are almost all Latin script** (99.8%): English plus much romanised Hindi. **Answers are mostly in native scripts.** A farmer's Hindi question therefore matches English stored questions and Hindi answers, which is what a cross-lingual model is for.

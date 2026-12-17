@@ -278,7 +278,6 @@ The text in `data/demo/` was produced by these steps, in order. KCC raw data: Hu
 | `evaluation/` | test queries, product outputs, accuracy results, relevance judgments |
 | `EVAL.md` | evaluation methods, full tables, negative results, disclosures |
 | `experiments/` | one-off analyses and negative results (see its README) |
-| `docs/data_profile.md` | profile of the KCC data |
 
 ## 6. Data and licences
 
