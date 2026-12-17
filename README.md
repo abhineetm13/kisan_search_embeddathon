@@ -62,6 +62,13 @@ and simple, documented rules.
    tagged "weak match"; that floor is the 99th percentile of query-to-random-document similarity, computed without
    labels (`chance_floor.py`).
 
+7. **User refinement.** The detected topics and crops appear as editable chips. A farmer can remove them or add
+   any of the 10 topics and 60 crops, and the results update with no new model call (the query vector is cached).
+   * A selected **crop** lists documents labelled with that crop first: the call centre's own crop labels for the
+     KCC panel, and the classifier's confident labels for passages.
+   * A selected **topic** only gets the normal topic boost, because topic labels are broad and noisy
+     (`eval/eval_selection.py`).
+
 ## 2. Every model call
 
 All calls go to `POST https://api-3cf4b59f.bharatgen.com/v1/embeddings` with `{"model": "param2-embedding", ...}`,

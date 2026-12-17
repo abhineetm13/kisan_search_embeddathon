@@ -104,6 +104,21 @@ The remaining gap is in ranking: the right crop is the classifier's first choice
 only 50–64% of Marathi and Telugu ones. That is a property of the embeddings. Because a crop only adds +0.06 × its
 weight to a score, a wrong crop nudges the ranking but cannot dominate it.
 
+### User refinement (`eval/eval_selection.py`)
+
+The farmer is simulated as selecting each dev-split question's true KCC crop or topic. Results compare the same
+questions with and without a selection.
+
+| Selection | MRR | Known answer in top 5 | Questions better / worse |
+|---|---|---|---|
+| Topic, applied as a boost only | 0.264 → 0.263 | 0.308 → **0.341** | 26 / 14 |
+| Crop, applied as "list matching crop first" | 0.295 → 0.270 | 0.349 → 0.338 | 9 / 17 |
+
+The dev questions already name their crop, so selecting it adds little information here. The hard crop tier can
+push an identical answer below same-crop cards when that answer's group carries another or no crop label. We keep
+the crop tier because it does what a farmer asks for ("show me tomato"). It helps most on vague questions ("leaves
+are turning yellow"), which these strict, crop-naming dev questions cannot measure.
+
 ## 5. Scalability
 
 `eval/bench_search.py`: 590 queries against 10k KCC question groups, 19.8k passages and a 71k-item classifier bank,
