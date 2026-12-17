@@ -16,4 +16,5 @@ echo "=== 5. 100-query eval (KCC en / Roman Hindi, Vikaspedia FAQ hi/mr/te)"; py
 echo "=== 5b. user topic / crop selection (dev split)";                 python -u $V/eval_selection.py $D $R
 echo "=== 5c. product outputs for every evaluation query";            python -u $V/dump_outputs.py $D ${OUT:-evaluation_out} $R
 echo "=== 6. judging pool for new panels";                              python -u $V/deep_pool.py $D _$TAG $R
+echo "=== 6b. keyword search (BM25) baseline";                      python -u $V/keyword_baseline.py $D evaluation
 echo "=== 7. exact vs FAISS benchmark";                                 OMP_NUM_THREADS=1 python -u $V/bench_search.py $D $R

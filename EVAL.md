@@ -57,6 +57,11 @@ crop label matches the question's.
 | Hindi (100) | 0.37 / 0.42 | 0.39 / 0.40 | 0.73 | 0.81 |
 | Telugu (100) | 0.20 / 0.25 | 0.24 / 0.27 | 0.60 | 0.84 |
 
+**Keyword search baseline.** BM25 over the same texts, with the same display rules
+(`eval/keyword_baseline.py`; table in [evaluation/README.md](evaluation/README.md#comparison-with-keyword-search-bm25)):
+known answer in the top 5 for 33% of English questions (Param 2: 43%) and 3% of Hindi, Marathi and Telugu ones
+(Param 2: 25–30%). For 90% of native-script questions it finds no card at all.
+
 ## 3. Reference panel (graded relevance)
 
 The panel shows the 2 best passages in each of the 4 languages. Each (query, passage) pair the panel showed under

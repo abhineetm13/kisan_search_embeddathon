@@ -174,6 +174,13 @@ strict: only the identical answer text counts, so these are lower bounds.)
 | Telugu | 0.15 | 0.25 | 0.40 | 0.21 |
 | Roman Hindi (13) | 0.00 | 0.15 | 0.15 | 0.06 |
 
+**Against simple keyword search** (BM25 over the same cards and passages, same display rules;
+`pipeline/eval/keyword_baseline.py`). Known answer in the top 5: English 0.33 for keywords against **0.43**;
+Hindi, Marathi and Telugu 0.03 against **0.25–0.30**, because keyword search finds no card at all for 90% of
+native-script questions (all KCC questions are in Latin script). Keyword search does better on Hindi and Marathi
+FAQ headings, which use the exact words of their own page (1.00 against 0.90 / 0.80). Full table:
+[evaluation/README.md](evaluation/README.md#comparison-with-keyword-search-bm25).
+
 **Reference panel**: 90 queries (20 each in English, Hindi, Marathi, Telugu, 10 Roman Hindi; the Hindi and Telugu
 ones are real farmer questions), 2,087 (query, passage) pairs graded by an LLM judge (evaluation only). A correct
 passage in another language counts as relevant. 67% of queries have a relevant passage somewhere in our corpus;

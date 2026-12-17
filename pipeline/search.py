@@ -283,6 +283,12 @@ class Index:
                 near-identical to one already shown; languages ordered by their best score
         """
         (cki, cks), cref, info = self.candidates(qvec, w, selected)
+        return self.display((cki, cks), cref, info, k, per_lang, selected, exclude_refs)
+
+    def display(self, kcc_cand, cref, info, k=5, per_lang=2, selected=None, exclude_refs=()):
+        """The display rules of ranked() applied to any scored candidates (also used by the keyword baseline,
+        eval/keyword_baseline.py, so that both are shown and measured the same way)."""
+        cki, cks = kcc_cand
         o = self._order(cki, cks, selected, self.kcc_crop, self.kcc_group)
         cki, cks = cki[o], cks[o]
         pool = cki[:max(4 * k, 40)]

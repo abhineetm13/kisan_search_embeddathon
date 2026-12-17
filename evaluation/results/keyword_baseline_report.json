@@ -1,0 +1,123 @@
+{
+ "faq/hi": {
+  "R@1": null,
+  "R@5": null,
+  "R@10": null,
+  "MRR": null,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": 1.0,
+  "no_result": 1.0,
+  "n": 10.0
+ },
+ "faq/mr": {
+  "R@1": null,
+  "R@5": null,
+  "R@10": null,
+  "MRR": null,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": 1.0,
+  "no_result": 1.0,
+  "n": 10.0
+ },
+ "faq/te": {
+  "R@1": null,
+  "R@5": null,
+  "R@10": null,
+  "MRR": null,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": 0.4,
+  "no_result": 0.9,
+  "n": 10.0
+ },
+ "kcc_mt/en": {
+  "R@1": 0.175,
+  "R@5": 0.325,
+  "R@10": 0.425,
+  "MRR": 0.245,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": null,
+  "no_result": 0.0,
+  "n": 40.0
+ },
+ "kcc_mt/hi": {
+  "R@1": 0.0,
+  "R@5": 0.025,
+  "R@10": 0.025,
+  "MRR": 0.006,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": null,
+  "no_result": 0.9,
+  "n": 40.0
+ },
+ "kcc_mt/mr": {
+  "R@1": 0.0,
+  "R@5": 0.025,
+  "R@10": 0.025,
+  "MRR": 0.006,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": null,
+  "no_result": 0.9,
+  "n": 40.0
+ },
+ "kcc_mt/te": {
+  "R@1": 0.0,
+  "R@5": 0.025,
+  "R@10": 0.025,
+  "MRR": 0.006,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": null,
+  "no_result": 0.9,
+  "n": 40.0
+ },
+ "roman/hi_roman": {
+  "R@1": 0.0,
+  "R@5": 0.0,
+  "R@10": 0.23076923076923078,
+  "MRR": 0.032,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": null,
+  "no_result": 0.0,
+  "n": 30.0
+ },
+ "stt/hi": {
+  "R@1": null,
+  "R@5": null,
+  "R@10": null,
+  "MRR": null,
+  "kcc_overlap@5": 0.0,
+  "panel_overlap": 0.002,
+  "ref_samedoc@panel": null,
+  "no_result": 1.0,
+  "n": 100.0
+ },
+ "stt/te": {
+  "R@1": null,
+  "R@5": null,
+  "R@10": null,
+  "MRR": null,
+  "kcc_overlap@5": 0.002,
+  "panel_overlap": 0.0,
+  "ref_samedoc@panel": null,
+  "no_result": 0.99,
+  "n": 100.0
+ },
+ "stt_en/en": {
+  "R@1": null,
+  "R@5": null,
+  "R@10": null,
+  "MRR": null,
+  "kcc_overlap@5": null,
+  "panel_overlap": null,
+  "ref_samedoc@panel": null,
+  "no_result": 0.0,
+  "n": 200.0
+ }
+}

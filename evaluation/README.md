@@ -21,6 +21,7 @@ The outputs are produced by the same `Index.search()` the app uses. Everything w
 | `outputs/outputs_eval_100.jsonl`, `outputs/outputs_native_590.jsonl` | **product output per query**: detected topics and crops, the top-5 call-centre cards (question, crop, calls, folded duplicates, first answer) and the reference panel (best passages per language) |
 | `results/native_report.json`, `results/eval_100_report.json` | per-language metrics, plain similarity vs tuned |
 | `results/reference_panel_judged_report.{json,txt}` | reference-panel precision and hit rate from graded relevance |
+| `results/keyword_baseline_report.json`, `results/keyword_baseline_comparison.md` | keyword search (BM25) on the same queries, compared with the product |
 | `results/crosslingual_report.json`, `results/topic_check_report.txt`, `results/eval_100_examples.txt` | cross-language check; topic-label accuracy; readable examples |
 | `judgments/reference_panel_grades.jsonl`, `judgments/pool_pairs.jsonl`, `judgments/panels_shown.json` | 2,087 graded (query, passage) pairs, their texts, and which passages each configuration showed |
 | `judgments/topic_check_judged.jsonl` | independent topic labels for the 200 cards |
@@ -54,6 +55,39 @@ across language:
 |---|---:|---:|---:|---:|
 | Hindi | 0.42 | 0.40 | 0.73 | 0.81 |
 | Telugu | 0.25 | 0.27 | 0.60 | 0.84 |
+
+### Comparison with keyword search (BM25)
+
+`pipeline/eval/keyword_baseline.py` ranks the same cards and passages with BM25 (no model; words split at spaces and
+punctuation in any script, no stemming) and passes its results through the same display rules. Only the ranker
+differs. Same queries and labels as above; results in `results/keyword_baseline_report.json`.
+
+| Query language | Keyword (BM25) top 5 / MRR | Param 2, plain top 5 / MRR | **Param 2, final** top 5 / MRR | Keyword: no card found |
+|---|---|---|---|---|
+| English | 0.33 / 0.24 | 0.42 / 0.32 | **0.42 / 0.32** | 0.00 |
+| Hindi | 0.03 / 0.01 | 0.30 / 0.24 | **0.30 / 0.25** | 0.90 |
+| Marathi | 0.03 / 0.01 | 0.30 / 0.20 | **0.30 / 0.21** | 0.90 |
+| Telugu | 0.03 / 0.01 | 0.28 / 0.20 | **0.25 / 0.21** | 0.90 |
+| Roman Hindi | 0.00 / 0.03 | 0.15 / 0.06 | **0.15 / 0.06** | 0.00 |
+
+| Real farmer questions vs their English translation | Keyword: same top-5 cards / same panel | **Param 2, final**: same top-5 cards / same panel |
+|---|---|---|
+| Hindi | 0.00 / 0.00 | **0.42 / 0.40** |
+| Telugu | 0.00 / 0.00 | **0.25 / 0.27** |
+
+| Vikaspedia FAQ heading: own page in the panel | Keyword (BM25) | Param 2, plain | **Param 2, final** |
+|---|---|---|---|
+| Hindi | 1.00 | 0.90 | **0.90** |
+| Marathi | 1.00 | 0.80 | **0.80** |
+| Telugu | 0.40 | 0.50 | **0.40** |
+
+* **Across scripts, keyword search fails.** All call-centre questions are in Latin script, so it finds no card at
+  all for 90% of Hindi, Marathi and Telugu questions, and real farmer questions share none of their results with
+  their English translation. Param 2 finds the known answer for 25–30% of them.
+* **In English, Param 2 is better** (known answer in the top 5 for 43% against 33%).
+* **Keyword search wins when the words match exactly in the same language:** a Hindi or Marathi FAQ heading finds
+  its own page 100% of the time, against 90% / 80% for Param 2. The panel shows passages in all four languages,
+  so Param 2 spends some of its slots on other languages.
 
 ### Reference panel: graded relevance
 
